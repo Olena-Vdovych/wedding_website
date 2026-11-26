@@ -160,7 +160,7 @@ export default function Rsvp({ lang = 'ua' }) {
 
     if (isDeadlinePassed()) {
         return (
-            <section className="max-w-2xl mx-auto px-6 py-12">
+            <section id="rsvp" className="max-w-2xl mx-auto px-6 py-12">
                 <div className="bg-white rounded-2xl border border-[#CBD5CC]/60 p-6 md:p-10 shadow-sm text-center space-y-4">
                     <h2 className="text-2xl md:text-3xl font-serif text-[#2C352B]">{t.closedTitle}</h2>
                     <p className="text-sm text-[#2C352B]/80 leading-relaxed">{t.closedText}</p>
@@ -174,7 +174,7 @@ export default function Rsvp({ lang = 'ua' }) {
 
     if (submitted) {
         return (
-            <div role="status" className="max-w-xl mx-auto p-8 bg-white rounded-2xl border border-[#CBD5CC] shadow-md text-center space-y-4">
+            <div id="rsvp" role="status" className="max-w-xl mx-auto p-8 bg-white rounded-2xl border border-[#CBD5CC] shadow-md text-center space-y-4">
                 <div className="w-12 h-12 bg-[#556652]/10 text-[#556652] rounded-full flex items-center justify-center mx-auto">
                     <Check size={24} />
                 </div>
@@ -184,7 +184,7 @@ export default function Rsvp({ lang = 'ua' }) {
     }
 
     return (
-        <section className="max-w-2xl mx-auto px-6 py-12">
+        <section id="rsvp" className="max-w-2xl mx-auto px-6 py-12">
             <div className="bg-white rounded-2xl border border-[#CBD5CC]/60 p-6 md:p-10 shadow-sm space-y-6">
                 <div className="text-center space-y-2">
                     <h2 className="text-2xl md:text-3xl font-serif text-[#2C352B]">

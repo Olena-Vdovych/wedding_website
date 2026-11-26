@@ -31,7 +31,7 @@ export default function PhotoShare({ lang = 'ua' }) {
     const t = translations[lang] || translations.ua;
 
     return (
-        <section className="max-w-xl mx-auto px-6 py-12 text-center space-y-5" aria-labelledby="photos-title">
+        <section id="photos" className="max-w-xl mx-auto px-6 py-12 text-center space-y-5" aria-labelledby="photos-title">
             <div className="w-12 h-12 bg-[#E2E8E1]/70 border border-[#CBD5CC] rounded-full flex items-center justify-center text-[#556652] shadow-xs mx-auto">
                 <Camera size={22} strokeWidth={1.8} aria-hidden="true" />
             </div>

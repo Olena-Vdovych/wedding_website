@@ -16,7 +16,8 @@ import {
   Sun,
   Waves,
   Car,
-  Mail
+  Mail,
+  ChevronDown
 } from "lucide-react";
 import couplePhoto from "./assets/couple.webp";
 import ScrollReveal from "./ScrollReveal";
@@ -25,6 +26,7 @@ import Travel from "./Travel";
 import Faq from "./Faq";
 import PhotoShare from "./PhotoShare";
 import CalendarButton from "./CalendarButton";
+import SiteNav from "./SiteNav";
 import CountdownTimer from "./CountdownTimer";
 
 const translations = {
@@ -108,6 +110,9 @@ export default function WeddingSite({ lang = "ua", setLang }) {
 
   return (
     <div className="min-h-screen bg-[#F7F8F6] text-[#2C352B] font-sans antialiased selection:bg-[#8A9A86] selection:text-white relative overflow-x-hidden">
+
+      {/* ПЛАВАЮЧА НАВІГАЦІЯ: меню розділів і кнопка «Нагору» */}
+      <SiteNav lang={lang} />
 
       {/* М'які бохо-плями з плавним мерехтінням вздовж усього сайту */}
       <div className="fixed inset-0 pointer-events-none z-0 opacity-40">
@@ -200,14 +205,24 @@ export default function WeddingSite({ lang = "ua", setLang }) {
           </div>
         </div>
 
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-[11px] uppercase tracking-widest text-[#556652] animate-bounce flex items-center gap-1 font-medium">
+        <button
+          type="button"
+          onClick={() => {
+            const next = document.getElementById('story');
+            if (!next) return;
+            const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            next.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+          }}
+          className="absolute bottom-4 left-1/2 -translate-x-1/2 text-[11px] uppercase tracking-widest text-[#556652] animate-bounce flex flex-col items-center gap-1 font-medium"
+        >
           <span>{t.scrollDown}</span>
-        </div>
+          <ChevronDown size={18} aria-hidden="true" />
+        </button>
       </header>
 
       {/* OUR STORY — ПЛАВНЕ ПРОЯВЛЕННЯ ТА ВИПЛИВАННЯ */}
       <ScrollReveal>
-        <section className="max-w-2xl mx-auto px-6 py-20 text-center space-y-6 relative">
+        <section id="story" className="max-w-2xl mx-auto px-6 py-20 text-center space-y-6 relative">
           <div className="relative inline-block">
             <div className="p-3 rounded-full bg-[#E2E8E1]/60 text-[#556652] mb-2 shadow-xs animate-pulse">
               <Heart size={20} strokeWidth={1.5} />
@@ -229,7 +244,7 @@ export default function WeddingSite({ lang = "ua", setLang }) {
 
       {/* PROGRAM (TIMELINE) */}
       <ScrollReveal>
-        <section className="bg-white/70 backdrop-blur-md py-20 border-y border-[#E2E8E1] relative shadow-xs">
+        <section id="program" className="bg-white/70 backdrop-blur-md py-20 border-y border-[#E2E8E1] relative shadow-xs">
           <div className="max-w-xl mx-auto px-6">
             <h2 className="text-3xl font-serif text-center text-[#2C352B] mb-12 flex justify-center items-center gap-3">
               <Clock size={24} className="text-[#556652] animate-spin-slow" /> {t.programTitle}
@@ -314,7 +329,7 @@ export default function WeddingSite({ lang = "ua", setLang }) {
 
       {/* VENUE & MAP SECTION */}
       <ScrollReveal>
-        <section className="max-w-5xl mx-auto px-6 py-20">
+        <section id="venue" className="max-w-5xl mx-auto px-6 py-20">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div className="space-y-6 text-center md:text-left">
               <h2 className="text-3xl font-serif text-[#2C352B] flex items-center justify-center md:justify-start gap-2">
@@ -375,7 +390,7 @@ export default function WeddingSite({ lang = "ua", setLang }) {
 
       {/* DRESS CODE */}
       <ScrollReveal>
-        <section className="max-w-3xl mx-auto px-6 py-20 text-center space-y-8">
+        <section id="dresscode" className="max-w-3xl mx-auto px-6 py-20 text-center space-y-8">
           <h2 className="text-3xl font-serif text-[#2C352B] flex justify-center items-center gap-3">
             <Shirt size={24} className="text-[#556652]" /> {t.dressCodeTitle}
           </h2>

@@ -117,7 +117,7 @@ export default function Faq({ lang = 'ua', isPartyOnly = false }) {
     const items = t.items.filter((item) => item.id !== 'photos' || PHOTO_UPLOAD_URL);
 
     return (
-        <section className="max-w-2xl mx-auto px-6 py-16" aria-labelledby="faq-title">
+        <section id="faq" className="max-w-2xl mx-auto px-6 py-16" aria-labelledby="faq-title">
             <h2 id="faq-title" className="text-3xl font-serif text-[#2C352B] text-center mb-8">
                 {t.title}
             </h2>

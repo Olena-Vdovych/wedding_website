@@ -48,6 +48,7 @@ While `vite.config.js` has `base: '/wedding_website/'`, the local address is:
     ├── Faq.jsx           # Frequently asked questions (expandable)
     ├── PhotoShare.jsx    # QR code + button for the shared photo album
     ├── CalendarButton.jsx# "Add to calendar" (Google + .ics for Apple/Outlook)
+    ├── SiteNav.jsx       # Floating section menu and "back to top" button
     ├── Rsvp.jsx          # RSVP form (closes automatically after the deadline)
     ├── ContactLinks.jsx  # Clickable phone numbers (from config.js)
     ├── CountdownTimer.jsx# Countdown to the ceremony
@@ -80,6 +81,7 @@ While `vite.config.js` has `base: '/wedding_website/'`, the local address is:
 | Couple photo | replace `src/assets/couple.webp` |
 | Link previews in messengers | `index.html` (`og:` and `twitter:` tags) and `public/og-image.jpg` |
 | Font | `src/main.jsx` (imports) and `src/index.css` (`--font-serif`) |
+| Floating menu items | `src/SiteNav.jsx`. Each item scrolls to the section with the same `id` (`program`, `venue`, `travel`, `dresscode`, `photos`, `faq`, `rsvp`) |
 
 > Every text exists in three versions (UA / NL / DE). When you change one, check the others.
 > German and Dutch use the informal form of address (du/ihr, je/jullie).

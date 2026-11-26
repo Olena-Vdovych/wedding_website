@@ -98,7 +98,7 @@ export default function Travel({ lang = 'ua' }) {
     ];
 
     return (
-        <section className="max-w-5xl mx-auto px-6 py-16" aria-labelledby="travel-title">
+        <section id="travel" className="max-w-5xl mx-auto px-6 py-16" aria-labelledby="travel-title">
             <h2 id="travel-title" className="text-3xl font-serif text-[#2C352B] text-center mb-10">
                 {t.title}
             </h2>
