@@ -7,13 +7,13 @@ export const RSVP_DEADLINE = "2027-05-01";
 // Контакти, які показуються в формі, FAQ і розділі «Як дістатися».
 // tel — для кліку «зателефонувати» (міжнародний формат), display — як виглядає на сайті.
 export const CONTACTS = [
-    { name: "Olena", tel: "+380966440534", display: "+380 96 644 0534" },
+    { name: "Olena", tel: "+380966440534, +31638975024", display: "+380 96 644 0534, +31 6 389 750 24" },
     { name: "Dennis", tel: "+31622348217", display: "+31 6 22348217" },
 ];
 
 // Посилання на спільний альбом для фото гостей (Google Photos, Dropbox, Google Drive тощо).
 // Поки порожньо, розділ з QR-кодом на сайті НЕ показується.
-export const PHOTO_UPLOAD_URL = "";
+export const PHOTO_UPLOAD_URL = "https://photos.app.goo.gl/FJKzc61EUFhD9EhF8";
 
 // Подія для кнопки «Додати в календар». Час у UTC; влітку Нідерланди = UTC+2.
 // startUtc — збір гостей (13:30), partyStartUtc — збір вечірніх гостей (19:30), endUtc — завершення (00:00).
