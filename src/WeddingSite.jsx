@@ -249,6 +249,13 @@ export default function WeddingSite({ lang = "ua", setLang }) {
             <h2 className="text-3xl font-serif text-center text-[#2C352B] mb-12 flex justify-center items-center gap-3">
               <Clock size={24} className="text-[#556652] animate-spin-slow" /> {t.programTitle}
             </h2>
+            <p className="text-center text-xs text-gray-600 font-light -mt-8 mb-12">
+              {lang === "de"
+                ? "Voraussichtlicher Ablauf, die Zeiten können sich leicht verschieben."
+                : lang === "nl"
+                  ? "Indicatief programma, tijden kunnen iets verschuiven."
+                  : "Орієнтовний розклад, час може трохи змінитися."}
+            </p>
 
             <div className="relative border-l-2 border-[#CBD5CC] ml-6 md:ml-32 space-y-10">
               <div className="absolute top-0 -left-[2px] w-[2px] h-full bg-gradient-to-b from-[#8A9A86] via-[#D8C2A8] to-transparent animate-pulse" />
@@ -273,7 +280,7 @@ export default function WeddingSite({ lang = "ua", setLang }) {
                   forPartyOnly: false
                 },
                 {
-                  time: "17:00",
+                  time: "17:30",
                   title: lang === "de" ? "Festliches Strand-BBQ" : lang === "nl" ? "Feestelijk Beach BBQ" : "Святковий Beach BBQ",
                   icon: Utensils,
                   forPartyOnly: false
@@ -291,9 +298,29 @@ export default function WeddingSite({ lang = "ua", setLang }) {
                   forPartyOnly: true
                 },
                 {
-                  time: "20:45",
+                  time: "20:30",
                   title: lang === "de" ? "Eröffnungstanz & Party" : lang === "nl" ? "Openingsdans & Feest" : "Перший танець & Вечірка",
                   icon: Music,
+                  forPartyOnly: true
+                },
+                {
+                  time: "21:30",
+                  approx: true,
+                  title: lang === "de" ? "Abendsnacks" : lang === "nl" ? "Avondhapjes" : "Вечірні закуски",
+                  note: lang === "de" ? "Ungefähr um 21:30, 22:15 und 23:00 Uhr." : lang === "nl" ? "Ongeveer om 21:30, 22:15 en 23:00 uur." : "Приблизно о 21:30, 22:15 та 23:00.",
+                  icon: Utensils,
+                  forPartyOnly: true
+                },
+                {
+                  time: "23:30",
+                  approx: true,
+                  title: lang === "de" ? "Gemeinsamer Tanz der beiden Familien" : lang === "nl" ? "Gezamenlijke dans van twee families" : "Спільний танець двох родин",
+                  note: lang === "de"
+                    ? "Nach ukrainischer Hochzeitstradition tanzen wir alle zusammen einen gemeinsamen Tanz als Symbol für die Verbindung zweier Familien und verschiedener Länder."
+                    : lang === "nl"
+                      ? "Volgens de Oekraïense huwelijkstraditie dansen we allemaal samen een gezamenlijke dans, als symbool van de verbinding tussen twee families en verschillende landen."
+                      : "За українською весільною традицією всі разом танцюємо спільний танець як символ обʼєднання двох родин і різних країн.",
+                  icon: Sparkles,
                   forPartyOnly: true
                 },
                 {
@@ -313,12 +340,17 @@ export default function WeddingSite({ lang = "ua", setLang }) {
                       </div>
 
                       <time className="block md:absolute md:-left-28 md:top-1 text-sm font-mono tracking-wider font-semibold text-[#556652] mb-1 md:mb-0 md:text-right md:w-20 group-hover:text-[#2C352B] transition-colors">
-                        {item.time}
+                        {item.approx ? `~${item.time}` : item.time}
                       </time>
 
                       <h3 className="text-lg font-serif text-[#2C352B] group-hover:translate-x-1 transition-transform">
                         {item.title}
                       </h3>
+                      {item.note && (
+                        <p className="text-xs md:text-sm text-gray-600 font-light leading-relaxed mt-1">
+                          {item.note}
+                        </p>
+                      )}
                     </div>
                   );
                 })}

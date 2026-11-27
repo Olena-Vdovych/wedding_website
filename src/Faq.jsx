@@ -16,9 +16,9 @@ const translations = {
             {
                 id: 'schedule',
                 q: 'О котрій починається і коли закінчується свято?',
-                a: 'Збір гостей о 13:30 на терасі, церемонія на пляжі о 14:00. Далі привітання, фото й borrel, а о 17:00 святковий beach BBQ. Свято завершується о 00:00.',
+                a: 'Збір гостей о 13:30 на терасі, церемонія на пляжі о 14:00. Далі привітання, фото й borrel, а о 17:30 святковий beach BBQ. О 19:30 до нас приєднаються вечірні гості, потім торт, перший танець і вечірка із закусками. Близько 23:30 ми всі разом станцюємо спільний танець, а о 00:00 свято завершується.',
                 aParty:
-                    'Вечірні гості збираються о 19:30, о 20:00 різання торта, о 20:45 перший танець і вечірка. Завершення о 00:00.',
+                    'Вечірні гості збираються о 19:30, о 20:00 різання торта, о 20:30 перший танець і вечірка із закусками (приблизно о 21:30, 22:15 та 23:00). Близько 23:30 усі разом танцюємо спільний танець, завершення о 00:00.',
             },
             { id: 'travel', q: 'Як дістатися та де заночувати?', a: 'Усе потрібне — у розділі «Як дістатися та де зупинитися» вище.' },
             {
@@ -50,9 +50,9 @@ const translations = {
             {
                 id: 'schedule',
                 q: 'Hoe laat begint en eindigt het feest?',
-                a: 'Ontvangst om 13:30 op het terras, ceremonie op het strand om 14:00. Daarna felicitaties, foto’s en borrel, en om 17:00 een feestelijke beach BBQ. Het feest eindigt om 00:00.',
+                a: 'Ontvangst om 13:30 op het terras, ceremonie op het strand om 14:00. Daarna felicitaties, foto’s en borrel, en om 17:30 een feestelijke beach BBQ. Om 19:30 sluiten de avondgasten aan, daarna volgen de taart, de openingsdans en het feest met hapjes. Rond 23:30 dansen we allemaal samen een gezamenlijke dans en om 00:00 eindigt het feest.',
                 aParty:
-                    'Avondgasten worden om 19:30 verwacht, om 20:00 wordt de bruidstaart aangesneden en om 20:45 volgen de openingsdans en het feest. Einde om 00:00.',
+                    'Avondgasten worden om 19:30 verwacht, om 20:00 wordt de bruidstaart aangesneden en om 20:30 volgen de openingsdans en het feest met hapjes (ongeveer om 21:30, 22:15 en 23:00). Rond 23:30 dansen we allemaal samen een gezamenlijke dans, einde om 00:00.',
             },
             { id: 'travel', q: 'Hoe kom ik er en waar kan ik slapen?', a: 'Alles staat in het onderdeel “Route & overnachten” hierboven.' },
             {
@@ -84,9 +84,9 @@ const translations = {
             {
                 id: 'schedule',
                 q: 'Wann beginnt und endet die Feier?',
-                a: 'Empfang um 13:30 auf der Terrasse, Zeremonie am Strand um 14:00. Danach Glückwünsche, Fotos und Borrel, um 17:00 folgt ein festliches Beach-BBQ. Die Feier endet um 00:00.',
+                a: 'Empfang um 13:30 auf der Terrasse, Zeremonie am Strand um 14:00. Danach Glückwünsche, Fotos und Borrel, um 17:30 folgt ein festliches Beach-BBQ. Um 19:30 stoßen die Abendgäste dazu, danach folgen Torte, Eröffnungstanz und Party mit Snacks. Gegen 23:30 tanzen wir alle zusammen einen gemeinsamen Tanz, um 00:00 endet die Feier.',
                 aParty:
-                    'Die Abendgäste werden um 19:30 erwartet, um 20:00 wird die Hochzeitstorte angeschnitten, um 20:45 folgen Eröffnungstanz und Party. Ende um 00:00.',
+                    'Die Abendgäste werden um 19:30 erwartet, um 20:00 wird die Hochzeitstorte angeschnitten, um 20:30 folgen Eröffnungstanz und Party mit Snacks (ungefähr um 21:30, 22:15 und 23:00). Gegen 23:30 tanzen wir alle zusammen einen gemeinsamen Tanz, Ende um 00:00.',
             },
             { id: 'travel', q: 'Wie komme ich hin und wo kann ich übernachten?', a: 'Alles Wichtige steht oben unter „Anreise & Übernachtung“.' },
             {
