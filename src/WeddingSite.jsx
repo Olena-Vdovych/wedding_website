@@ -122,7 +122,7 @@ export default function WeddingSite({ lang = "ua", setLang }) {
       </div>
 
       {/* HERO SECTION */}
-      <header className="relative min-h-screen flex flex-col md:flex-row items-center justify-center px-4 md:px-12 max-w-6xl mx-auto py-12 gap-8 md:gap-4 bg-gradient-to-b from-[#E2E8E1]/40 via-transparent to-transparent z-10">
+      <header className="relative min-h-screen flex flex-col md:flex-row items-center justify-center px-4 md:px-12 max-w-6xl mx-auto pt-12 pb-24 md:pb-20 gap-8 md:gap-4 bg-gradient-to-b from-[#E2E8E1]/40 via-transparent to-transparent z-10">
 
         {/* Анімовані падаючі та покачувані пелюстки */}
         <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
@@ -213,7 +213,7 @@ export default function WeddingSite({ lang = "ua", setLang }) {
             const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             next.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
           }}
-          className="absolute bottom-4 left-1/2 -translate-x-1/2 text-[11px] uppercase tracking-widest text-[#556652] animate-bounce flex flex-col items-center gap-1 font-medium"
+          className="absolute bottom-3 md:bottom-2 left-1/2 -translate-x-1/2 text-[11px] uppercase tracking-widest text-[#556652] animate-bounce flex flex-col items-center gap-1 font-medium"
         >
           <span>{t.scrollDown}</span>
           <ChevronDown size={18} aria-hidden="true" />
@@ -309,6 +309,18 @@ export default function WeddingSite({ lang = "ua", setLang }) {
                   title: lang === "de" ? "Abendsnacks" : lang === "nl" ? "Avondhapjes" : "Вечірні закуски",
                   note: lang === "de" ? "Ungefähr um 21:30, 22:15 und 23:00 Uhr." : lang === "nl" ? "Ongeveer om 21:30, 22:15 en 23:00 uur." : "Приблизно о 21:30, 22:15 та 23:00.",
                   icon: Utensils,
+                  forPartyOnly: true
+                },
+                {
+                  time: "23:10",
+                  approx: true,
+                  title: lang === "de" ? "20 Minuten Hardcore für Dennis" : lang === "nl" ? "20 minuten hardcore voor Dennis" : "20 хвилин hardcore для Dennis",
+                  note: lang === "de"
+                    ? "Extra für Dennis: Am Ende der Party gibt es 20 Minuten Hardcore. Tanzt mit oder gönnt euch eine kleine Pause, ihr entscheidet."
+                    : lang === "nl"
+                      ? "Speciaal voor Dennis: aan het eind van het feest 20 minuten hardcore. Doe mee of neem even een pauze, jullie kiezen."
+                      : "Спеціально для Dennis: наприкінці вечірки 20 хвилин hardcore. Приєднуйтесь або перепочиньте з напоєм, вибір за вами.",
+                  icon: Music,
                   forPartyOnly: true
                 },
                 {
