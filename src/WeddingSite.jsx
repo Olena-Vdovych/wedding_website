@@ -186,7 +186,7 @@ export default function WeddingSite({ lang = "ua" }) {
               px/py у спанах — запас для розчерків літер, які інакше обрізав би overflow-hidden анімації */}
           <h1
             aria-label={t.names}
-            className="text-5xl min-[400px]:text-6xl md:text-7xl lg:text-8xl font-script font-normal text-[#2C352B] leading-none drop-shadow-sm flex flex-wrap items-baseline justify-center md:justify-start gap-x-1"
+            className="text-5xl min-[400px]:text-6xl md:text-[3.5rem] lg:text-[5.25rem] xl:text-8xl font-script font-normal text-[#2C352B] leading-none drop-shadow-sm flex flex-wrap items-baseline justify-center md:justify-start gap-x-1"
           >
             {t.names.split(" ").map((word, wordIdx) => (
               <span key={wordIdx} aria-hidden="true" className="inline-block overflow-hidden px-1.5 pt-3 pb-4">
