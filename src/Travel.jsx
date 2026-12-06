@@ -63,7 +63,7 @@ const translations = {
             'Vom Flughafen Schiphol sind es etwa 35 km, von Leiden etwa 7 km. Das Parken am Pavillon ist oben beschrieben (ca. 10 € pro Tag, bitte vor Ort prüfen).',
         trainTitle: 'Mit Zug und Bus',
         trainText:
-            'Katwijk hat keinen Bahnhof. Fahrt mit dem Zug nach Leiden Centraal (ab Schiphol etwa 15–20 Minuten) und weiter mit dem R-net-Bus nach Katwijk aan Zee, das dauert nochmal etwa 15–20 Minuten. Die aktuelle Verbindung findet ihr auf 9292.nl.',
+            'Katwijk hat keinen Bahnhof. Fahrt mit dem Zug nach Leiden Centraal (ab Schiphol etwa 15–20 Minuten) und weiter mit dem R-net-Bus nach Katwijk aan Zee, das dauert noch einmal etwa 15–20 Minuten. Die aktuelle Verbindung findet ihr auf 9292.nl.',
         nightTitle: 'Späte Rückfahrt',
         nightText:
             'Die Feier dauert bis Mitternacht und der Nachtverkehr ab Katwijk ist eingeschränkt. Prüft vorab die letzte Verbindung oder organisiert ein Taxi bzw. eine Unterkunft in der Nähe.',
@@ -72,7 +72,7 @@ const translations = {
             'Der Juli ist Hochsaison an der Küste, bucht also rechtzeitig. Ein paar Ideen ganz in der Nähe der Strandpromenade:',
         stayMore:
             'Mehr Auswahl gibt es in Leiden (etwa 7 km) und im benachbarten Noordwijk. Wir buchen keine Unterkünfte, bitte prüft Verfügbarkeit und Preise selbst.',
-        help: 'Brauchst du einen Tipp? Ruf uns an:',
+        help: 'Braucht ihr einen Tipp? Ruft uns an:',
         onMap: 'Auf der Karte',
         hotels: [
             { name: 'Hotel Noordzee', address: 'Boulevard 72', note: 'Hotel am Strand' },

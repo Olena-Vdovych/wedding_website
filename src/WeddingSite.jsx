@@ -35,12 +35,12 @@ const translations = {
   ua: {
     names: "Денніс & Олена",
     scrollDown: "Прокрутіть вниз",
-    date: "10 Липня 2027",
-    location: "Katwijk, Нідерланди",
+    date: "10 липня 2027",
+    location: "Katwijk aan Zee, Нідерланди",
     storyTitle: "Як усе починалося",
     storyText:
-      "Часом доля обирає найнесподіваніші маршрути, щоб з'єднати серця українки та нідерландця. Ми знайшли один в одному свій дім. І для нас немає більшої радості, ніж зібрати найрідніших людей на солоному узбережжі Північного моря, щоб разом розпочати нову главу нашого життя.",
-    programTitle: "Програма Дня",
+      "Часом доля обирає найнесподіваніші маршрути, щоб зʼєднати серця українки та нідерландця. Ми знайшли один в одному свій дім. І для нас немає більшої радості, ніж зібрати найрідніших людей на солоному узбережжі Північного моря, щоб разом розпочати нову главу нашого життя.",
+    programTitle: "Програма дня",
     locationTitle: "Де все відбуватиметься",
     venueName: "Пляжний павільйон «Surf en Beach»",
     venueAddress: "Katwijk aan Zee, Нідерланди",
@@ -48,20 +48,20 @@ const translations = {
     parkingText:
       "Рекомендований підземний паркінг прямо біля пляжу: Parkeergarage Boulevard Zeezijde. Звідти до павільйону всього кілька хвилин пішки.",
     googleMapsBtn: "Відкрити в Google Maps",
-    calendarBtn: "Додати в Календар",
-    dressCodeTitle: "Дрес-код & Палітра",
+    calendarBtn: "Додати в календар",
+    dressCodeTitle: "Дрес-код і палітра",
     dressCodeText:
       "Стиль: Beach Boho Chic. Оскільки церемонія буде прямо на піску, залиште підбори вдома! Обирайте легкі тканини та зручне взуття.",
   },
   nl: {
     names: "Dennis & Olena",
     scrollDown: "Scroll naar beneden",
-    date: "10 Juli 2027",
+    date: "10 juli 2027",
     location: "Katwijk aan Zee, Nederland",
     storyTitle: "Hoe het allemaal begon",
     storyText:
       "Soms kiest het lot de meest onverwachte wegen om de harten van een Oekraïense en een Nederlander te verbinden. We hebben ons thuis in elkaar gevonden. Er is voor ons geen groter geluk dan onze dierbaarsten te verzamelen aan de kust van de Noordzee om samen aan dit nieuwe hoofdstuk van ons leven te beginnen.",
-    programTitle: "Programma van de Dag",
+    programTitle: "Dagprogramma",
     locationTitle: "Locatie & Parkeren",
     venueName: "Strandpaviljoen «Surf en Beach»",
     venueAddress: "Katwijk aan Zee, Nederland",
@@ -69,7 +69,7 @@ const translations = {
     parkingText:
       "We raden aan om te parkeren in 'Parkeergarage Boulevard Zeezijde', die direct aan het strand ligt. Vanaf daar is het slechts een paar minuten lopen naar het paviljoen.",
     googleMapsBtn: "Open in Google Maps",
-    calendarBtn: "In Agenda zetten",
+    calendarBtn: "Zet in je agenda",
     dressCodeTitle: "Dresscode & Palet",
     dressCodeText:
       "Stijl: Beach Boho Chic. Omdat de ceremonie direct op het strand plaatsvindt, laat de hakken thuis! Kies voor luchtige stoffen en comfortabele schoenen.",
@@ -77,7 +77,7 @@ const translations = {
   de: {
     names: "Dennis & Olena",
     scrollDown: "Nach unten scrollen",
-    date: "10 Juli 2027",
+    date: "10. Juli 2027",
     location: "Katwijk aan Zee, Niederlande",
     storyTitle: "Wie alles begann",
     storyText:
@@ -118,12 +118,13 @@ const translations = {
   }
 };
 
+// Палітра дрес-коду: назва кожною мовою + клас кольору фону
 const colors = [
-  { name: "Sage Green", hex: "bg-[#8A9A86]" },
-  { name: "Sand Beige", hex: "bg-[#D8C2A8]" },
-  { name: "Soft Olive", hex: "bg-[#71826D]" },
-  { name: "Warm Linen", hex: "bg-[#E2D8C9]" },
-  { name: "Dusty Beige", hex: "bg-[#C2B29F]" }
+  { name: { ua: "Шавлієвий", nl: "Saliegroen", de: "Salbeigrün", en: "Sage Green" }, bg: "bg-[#8A9A86]" },
+  { name: { ua: "Пісочний", nl: "Zandbeige", de: "Sandbeige", en: "Sand Beige" }, bg: "bg-[#D8C2A8]" },
+  { name: { ua: "Оливковий", nl: "Zacht olijf", de: "Sanftes Oliv", en: "Soft Olive" }, bg: "bg-[#71826D]" },
+  { name: { ua: "Льняний", nl: "Warm linnen", de: "Warmes Leinen", en: "Warm Linen" }, bg: "bg-[#E2D8C9]" },
+  { name: { ua: "Димчастий беж", nl: "Stoffig beige", de: "Staubbeige", en: "Dusty Beige" }, bg: "bg-[#C2B29F]" }
 ];
 
 export default function WeddingSite({ lang = "ua" }) {
@@ -137,7 +138,7 @@ export default function WeddingSite({ lang = "ua" }) {
       {/* ПЛАВАЮЧА НАВІГАЦІЯ: меню розділів і кнопка «Нагору» */}
       <SiteNav lang={lang} />
 
-      {/* М'які бохо-плями з плавним мерехтінням вздовж усього сайту */}
+      {/* Мʼякі бохо-плями з плавним мерехтінням вздовж усього сайту */}
       <div className="fixed inset-0 pointer-events-none z-0 opacity-40">
         <div className="absolute top-[-5%] left-[-5%] w-96 h-96 bg-[#D8C2A8]/30 rounded-full blur-3xl animate-pulse" />
         <div className="absolute top-[35%] right-[-10%] w-[30rem] h-[30rem] bg-[#8A9A86]/20 rounded-full blur-3xl animate-pulse" style={{ animationDuration: '8s' }} />
@@ -261,7 +262,8 @@ export default function WeddingSite({ lang = "ua" }) {
           <h2 className="text-3xl font-serif text-[#2C352B] tracking-wide">{t.storyTitle}</h2>
 
           <p className="text-gray-600 leading-relaxed font-light md:text-lg italic px-4">
-            "{t.storyText}"
+            {/* Лапки за правилами кожної мови: «…» UA, “…” NL/EN, „…“ DE */}
+            {tr(lang, { ua: "«", nl: "“", de: "„", en: "“" })}{t.storyText}{tr(lang, { ua: "»", nl: "”", de: "“", en: "”" })}
           </p>
 
           <div className="flex justify-center items-center gap-2 text-[#D8C2A8] pt-2">
@@ -304,13 +306,13 @@ export default function WeddingSite({ lang = "ua" }) {
                 },
                 {
                   time: "15:00",
-                  title: tr(lang, { ua: "Привітання, спільні фото & Borrel", nl: "Felicitaties, foto's & Borrel", de: "Glückwünsche, Fotos & Borrel", en: "Congratulations, photos & drinks" }),
+                  title: tr(lang, { ua: "Привітання, спільні фото й аперитив", nl: "Felicitaties, foto's & borrel", de: "Glückwünsche, Fotos & Umtrunk", en: "Congratulations, photos & drinks" }),
                   icon: Camera,
                   forPartyOnly: false
                 },
                 {
                   time: "17:30",
-                  title: tr(lang, { ua: "Святковий Beach BBQ", nl: "Feestelijk Beach BBQ", de: "Festliches Strand-BBQ", en: "Festive beach BBQ" }),
+                  title: tr(lang, { ua: "Святковий Beach BBQ", nl: "Feestelijke strand-BBQ", de: "Festliches Strand-BBQ", en: "Festive beach BBQ" }),
                   icon: Utensils,
                   forPartyOnly: false
                 },
@@ -322,13 +324,13 @@ export default function WeddingSite({ lang = "ua" }) {
                 },
                 {
                   time: "20:00",
-                  title: tr(lang, { ua: "Урочистий торт", nl: "Aansnijden van de bruidstaart", de: "Anschnitt der Hochzeitstorte", en: "Cutting the wedding cake" }),
+                  title: tr(lang, { ua: "Розрізання весільного торта", nl: "Aansnijden van de bruidstaart", de: "Anschnitt der Hochzeitstorte", en: "Cutting the wedding cake" }),
                   icon: Cake,
                   forPartyOnly: true
                 },
                 {
                   time: "20:30",
-                  title: tr(lang, { ua: "Перший танець & Вечірка", nl: "Openingsdans & Feest", de: "Eröffnungstanz & Party", en: "First dance & party" }),
+                  title: tr(lang, { ua: "Перший танець і вечірка", nl: "Openingsdans & feest", de: "Eröffnungstanz & Party", en: "First dance & party" }),
                   icon: Music,
                   forPartyOnly: true
                 },
@@ -343,9 +345,9 @@ export default function WeddingSite({ lang = "ua" }) {
                 {
                   time: "23:10",
                   approx: true,
-                  title: tr(lang, { ua: "20 хвилин hardcore для Dennis", nl: "20 minuten hardcore voor Dennis", de: "20 Minuten Hardcore für Dennis", en: "20 minutes of hardcore for Dennis" }),
+                  title: tr(lang, { ua: "20 хвилин hardcore для Денніса", nl: "20 minuten hardcore voor Dennis", de: "20 Minuten Hardcore für Dennis", en: "20 minutes of hardcore for Dennis" }),
                   note: tr(lang, {
-                    ua: "Спеціально для Dennis: наприкінці вечірки 20 хвилин hardcore. Приєднуйтесь або перепочиньте з напоєм, вибір за вами.",
+                    ua: "Спеціально для Денніса: наприкінці вечірки 20 хвилин hardcore. Приєднуйтесь або перепочиньте з напоєм, вибір за вами.",
                     nl: "Speciaal voor Dennis: aan het eind van het feest 20 minuten hardcore. Doe mee of neem even een pauze, jullie kiezen.",
                     de: "Extra für Dennis: Am Ende der Party gibt es 20 Minuten Hardcore. Tanzt mit oder gönnt euch eine kleine Pause, ihr entscheidet.",
                     en: "Especially for Dennis: at the end of the party, 20 minutes of hardcore. Join in on the dance floor or take a little break with a drink, it's up to you.",
@@ -356,7 +358,7 @@ export default function WeddingSite({ lang = "ua" }) {
                 {
                   time: "23:30",
                   approx: true,
-                  title: tr(lang, { ua: "Спільний танець двох родин", nl: "Gezamenlijke dans van twee families", de: "Gemeinsamer Tanz der beiden Familien", en: "A dance for both families" }),
+                  title: tr(lang, { ua: "Спільний танець двох родин", nl: "Gezamenlijke dans van de twee families", de: "Gemeinsamer Tanz der beiden Familien", en: "A dance for both families" }),
                   note: tr(lang, {
                     ua: "За українською весільною традицією всі разом танцюємо спільний танець як символ обʼєднання двох родин і різних країн.",
                     nl: "Volgens de Oekraïense huwelijkstraditie dansen we allemaal samen een gezamenlijke dans, als symbool van de verbinding tussen twee families en verschillende landen.",
@@ -368,7 +370,7 @@ export default function WeddingSite({ lang = "ua" }) {
                 },
                 {
                   time: "00:00",
-                  title: tr(lang, { ua: "Завершення святкування", nl: "Afsluiting van de feest", de: "Abschluss der Feier", en: "End of the celebration" }),
+                  title: tr(lang, { ua: "Завершення святкування", nl: "Afsluiting van het feest", de: "Abschluss der Feier", en: "End of the celebration" }),
                   icon: Clock,
                   forPartyOnly: true
                 }
@@ -479,7 +481,7 @@ export default function WeddingSite({ lang = "ua" }) {
             {colors.map((color, index) => (
               <div key={index} className="flex flex-col items-center gap-1.5 flex-shrink-0">
                 <div
-                  className={`w-11 h-11 sm:w-14 sm:h-14 rounded-full relative overflow-hidden shadow-sm transform hover:scale-110 transition duration-300 border border-[#E6D5BC] ${color.hex}`}
+                  className={`w-11 h-11 sm:w-14 sm:h-14 rounded-full relative overflow-hidden shadow-sm transform hover:scale-110 transition duration-300 border border-[#E6D5BC] ${color.bg}`}
                 >
                   <div
                     className="absolute inset-0 opacity-40 mix-blend-overlay bg-repeat"
@@ -489,8 +491,8 @@ export default function WeddingSite({ lang = "ua" }) {
                     }}
                   />
                 </div>
-                <span className="text-[10px] sm:text-xs tracking-tight text-gray-600 text-center whitespace-nowrap">
-                  {color.name}
+                <span className="text-[10px] sm:text-xs tracking-tight text-gray-600 text-center leading-tight max-w-[4.5rem] sm:max-w-none">
+                  {tr(lang, color.name)}
                 </span>
               </div>
             ))}
@@ -503,7 +505,7 @@ export default function WeddingSite({ lang = "ua" }) {
               {tr(lang, {
                 ua: "Прохання від нареченої: будь ласка, залишіть білий, айворі (Ivory) та світло-кремові відтінки виключно для головної героїні свята 🤍",
                 nl: "Verzoek van de bruid: laat wit, ivory en lichte crèmetinten alsjeblieft exclusief voor de bruid 🤍",
-                de: "Bitte der Braut: Bitte überlasst Weiß, Ivory und helle Cremetöne ausschließlich der Braut 🤍",
+                de: "Wunsch der Braut: Bitte überlasst Weiß, Ivory und helle Cremetöne ausschließlich der Braut 🤍",
                 en: "A little wish from the bride: please leave white, ivory and light cream shades for the bride only 🤍",
               })}
             </p>
@@ -579,7 +581,14 @@ export default function WeddingSite({ lang = "ua" }) {
           <Heart size={12} fill="currentColor" />
           <Sparkles size={12} className="animate-spin-slow" />
         </div>
-        <p>© 2027 • Made with ♥ for Dennis &amp; Olena</p>
+        <p>
+          {tr(lang, {
+            ua: "© 2027 • Створено з ♥ для Денніса та Олени",
+            nl: "© 2027 • Met ♥ gemaakt voor Dennis & Olena",
+            de: "© 2027 • Mit ♥ gemacht für Dennis & Olena",
+            en: "© 2027 • Made with ♥ for Dennis & Olena",
+          })}
+        </p>
       </footer>
     </div>
   );

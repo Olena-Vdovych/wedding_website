@@ -1,11 +1,40 @@
 import React, { useState, useEffect } from 'react';
 
+// Підписи з правильними формами множини для кожної мови.
+// Категорії Intl.PluralRules: one (1), few (2–4 в укр.), many (5–20 в укр.), other (решта).
 const timerTranslations = {
-    ua: { days: 'Днів', hours: 'Годин', minutes: 'Хвилин', seconds: 'Секунд' },
-    nl: { days: 'Dagen', hours: 'Uren', minutes: 'Minuten', seconds: 'Seconden' },
-    de: { days: 'Tage', hours: 'Stunden', minutes: 'Minuten', seconds: 'Sekunden' },
-    en: { days: 'Days', hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds' }
+    ua: {
+        locale: 'uk',
+        days: { one: 'День', few: 'Дні', many: 'Днів', other: 'Дня' },
+        hours: { one: 'Година', few: 'Години', many: 'Годин', other: 'Години' },
+        minutes: { one: 'Хвилина', few: 'Хвилини', many: 'Хвилин', other: 'Хвилини' },
+        seconds: { one: 'Секунда', few: 'Секунди', many: 'Секунд', other: 'Секунди' },
+    },
+    nl: {
+        locale: 'nl',
+        days: { one: 'Dag', other: 'Dagen' },
+        hours: { one: 'Uur', other: 'Uur' },
+        minutes: { one: 'Minuut', other: 'Minuten' },
+        seconds: { one: 'Seconde', other: 'Seconden' },
+    },
+    de: {
+        locale: 'de',
+        days: { one: 'Tag', other: 'Tage' },
+        hours: { one: 'Stunde', other: 'Stunden' },
+        minutes: { one: 'Minute', other: 'Minuten' },
+        seconds: { one: 'Sekunde', other: 'Sekunden' },
+    },
+    en: {
+        locale: 'en',
+        days: { one: 'Day', other: 'Days' },
+        hours: { one: 'Hour', other: 'Hours' },
+        minutes: { one: 'Minute', other: 'Minutes' },
+        seconds: { one: 'Second', other: 'Seconds' },
+    },
 };
+
+// Обирає форму слова для числа n: 1 година, 2 години, 5 годин…
+const pluralLabel = (forms, locale, n) => forms[new Intl.PluralRules(locale).select(n)] ?? forms.other;
 
 // targetDate — момент у форматі ISO з часовим поясом (напр. EVENT.ceremonyUtc з config.js).
 // Без поясу браузер рахував би час за місцевим часом гостя і помилявся б на 1+ годину.
@@ -37,12 +66,10 @@ export default function CountdownTimer({ lang = 'ua', targetDate }) {
         return () => clearInterval(timer);
     }, [targetDate]);
 
-    const timerItems = [
-        { label: t.days, value: timeLeft.days },
-        { label: t.hours, value: timeLeft.hours },
-        { label: t.minutes, value: timeLeft.minutes },
-        { label: t.seconds, value: timeLeft.seconds }
-    ];
+    const timerItems = ['days', 'hours', 'minutes', 'seconds'].map((unit) => {
+        const value = timeLeft[unit] || 0;
+        return { label: pluralLabel(t[unit], t.locale, value), value };
+    });
 
     return (
         <div className="py-6 flex justify-center items-center gap-3 md:gap-6">
@@ -50,7 +77,7 @@ export default function CountdownTimer({ lang = 'ua', targetDate }) {
                 <div key={index} className="flex flex-col items-center">
                     <div className="w-16 h-16 md:w-20 md:h-20 bg-white/90 backdrop-blur-sm rounded-2xl border border-[#CBD5CC] flex items-center justify-center shadow-sm">
                         <span className="text-xl md:text-2xl font-serif text-[#556652] font-semibold">
-                            {String(item.value || 0).padStart(2, '0')}
+                            {String(item.value).padStart(2, '0')}
                         </span>
                     </div>
                     <span className="text-[10px] md:text-xs uppercase tracking-widest text-[#2C352B]/70 mt-2 font-medium">

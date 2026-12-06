@@ -16,9 +16,9 @@ const translations = {
             {
                 id: 'schedule',
                 q: 'О котрій починається і коли закінчується свято?',
-                a: 'Збір гостей о 13:30 на терасі, церемонія на пляжі о 14:00. Далі привітання, фото й borrel, а о 17:30 святковий beach BBQ. О 19:30 до нас приєднаються вечірні гості, потім торт, перший танець і вечірка із закусками. Наприкінці вечора ми всі разом станцюємо спільний танець, а о 00:00 свято завершується.',
+                a: 'Збір гостей о 13:30 на терасі, церемонія на пляжі о 14:00. Далі привітання, фото й аперитив, а о 17:30 святковий beach BBQ. О 19:30 до нас приєднаються вечірні гості, потім торт, перший танець і вечірка із закусками. Наприкінці вечора ми всі разом станцюємо спільний танець, а о 00:00 свято завершується.',
                 aParty:
-                    'Вечірні гості збираються о 19:30, о 20:00 різання торта, о 20:30 перший танець і вечірка із закусками (приблизно о 21:30, 22:15 та 23:00). Наприкінці вечора усі разом танцюємо спільний танець, завершення о 00:00.',
+                    'Вечірні гості збираються о 19:30, о 20:00 розрізання торта, о 20:30 перший танець і вечірка із закусками (приблизно о 21:30, 22:15 та 23:00). Наприкінці вечора усі разом танцюємо спільний танець, завершення о 00:00.',
             },
             { id: 'travel', q: 'Як дістатися та де заночувати?', a: 'Усе потрібне — у розділі «Як дістатися та де зупинитися» вище.' },
             {
@@ -84,7 +84,7 @@ const translations = {
             {
                 id: 'schedule',
                 q: 'Wann beginnt und endet die Feier?',
-                a: 'Empfang um 13:30 auf der Terrasse, Zeremonie am Strand um 14:00. Danach Glückwünsche, Fotos und Borrel, um 17:30 folgt ein festliches Beach-BBQ. Um 19:30 stoßen die Abendgäste dazu, danach folgen Torte, Eröffnungstanz und Party mit Snacks. Am Ende des Abends tanzen wir alle zusammen einen gemeinsamen Tanz, um 00:00 endet die Feier.',
+                a: 'Empfang um 13:30 auf der Terrasse, Zeremonie am Strand um 14:00. Danach Glückwünsche, Fotos und ein Umtrunk, um 17:30 folgt ein festliches Beach-BBQ. Um 19:30 stoßen die Abendgäste dazu, danach folgen Torte, Eröffnungstanz und Party mit Snacks. Am Ende des Abends tanzen wir alle zusammen einen gemeinsamen Tanz, um 00:00 endet die Feier.',
                 aParty:
                     'Die Abendgäste werden um 19:30 erwartet, um 20:00 wird die Hochzeitstorte angeschnitten, um 20:30 folgen Eröffnungstanz und Party mit Snacks (ungefähr um 21:30, 22:15 und 23:00). Am Ende des Abends tanzen wir alle zusammen einen gemeinsamen Tanz, Ende um 00:00.',
             },

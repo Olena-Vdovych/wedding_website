@@ -27,7 +27,7 @@ export default function ScrollReveal({ children, delay = 0 }) {
     <div
       ref={ref}
       style={{
-        transitionDuration: "1200ms", // Тривалість анімації (робить її дуже м'якою)
+        transitionDuration: "1200ms", // Тривалість анімації (робить її дуже мʼякою)
         transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)", // Елегантна бохо-крива плавності
         transitionDelay: `${delay}ms`,
       }}
