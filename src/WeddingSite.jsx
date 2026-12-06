@@ -159,11 +159,16 @@ export default function WeddingSite({ lang = "ua", setLang }) {
             <Sparkles size={18} className="animate-spin-slow opacity-70" />
           </div>
 
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-serif tracking-wide text-[#2C352B] font-light leading-tight drop-shadow-sm overflow-hidden flex flex-wrap justify-center md:justify-start gap-x-4">
+          {/* Імена каліграфією (font-script). aria-label — щоб екранні читачі читали імена з пробілами.
+              px/py у спанах — запас для розчерків літер, які інакше обрізав би overflow-hidden анімації */}
+          <h1
+            aria-label={t.names}
+            className="text-5xl min-[400px]:text-6xl md:text-7xl lg:text-8xl font-script font-normal text-[#2C352B] leading-none drop-shadow-sm flex flex-wrap items-baseline justify-center md:justify-start gap-x-1"
+          >
             {t.names.split(" ").map((word, wordIdx) => (
-              <span key={wordIdx} className="inline-block overflow-hidden py-1">
+              <span key={wordIdx} aria-hidden="true" className="inline-block overflow-hidden px-1.5 pt-3 pb-4">
                 <span
-                  className="inline-block opacity-0 animate-[slideUpElegant_1.8s_cubic-bezier(0.25,1,0.5,1)_both]"
+                  className={`inline-block opacity-0 animate-[slideUpElegant_1.8s_cubic-bezier(0.25,1,0.5,1)_both] ${word === "&" ? "names-amp" : ""}`}
                   style={{ animationDelay: `${0.4 + wordIdx * 0.3}s` }}
                 >
                   {word}
@@ -485,7 +490,10 @@ export default function WeddingSite({ lang = "ua", setLang }) {
       <ScrollReveal>
         <section className="text-center py-12 relative">
           <div className="max-w-xl mx-auto px-6 py-8 bg-white/60 rounded-3xl border border-[#E2E8E1] backdrop-blur-xs shadow-xs hover:shadow-md transition-shadow">
-            <h2 className="font-serif text-3xl text-[#2C352B]">Olena &amp; Dennis</h2>
+            {/* Той самий порядок і шрифт імен, що й у героблоці та на конверті */}
+            <h2 className="font-script text-5xl text-[#2C352B] leading-tight">
+              {t.names.split(" & ")[0]} <span className="names-amp">&amp;</span> {t.names.split(" & ")[1]}
+            </h2>
             <p className="text-xs text-gray-600 tracking-widest uppercase mt-2">10.07.2027 • Beach Wedding</p>
             <div className="mt-6">
               <CountdownTimer lang={lang} targetDate={isPartyOnly ? EVENT.partyStartUtc : EVENT.ceremonyUtc} />

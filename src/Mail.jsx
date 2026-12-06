@@ -78,11 +78,13 @@ function MailScreen({ onOpen, lang = "ua" }) {
             fill="none"
             className="drop-shadow-md animate-pulse"
           >
-            <path d="M12 12C9 4 3 5 4 10C5 13 9 13 12 12Z" fill="#D4B26F" />
-            <path d="M12 12C9 15 5 19 6 21C8 22 10 17 12 12Z" fill="#8A9A86" />
-            <path d="M12 12C15 4 21 5 20 10C19 13 15 13 12 12Z" fill="#D4B26F" />
-            <path d="M12 12C15 15 19 19 18 21C16 22 14 17 12 12Z" fill="#8A9A86" />
-            <path d="M12 6V18" stroke="#374336" strokeWidth="1.5" strokeLinecap="round" />
+            {/* Великі верхні крила (золото), менші нижні (шавлія), тільце й вусики — як на превʼю */}
+            <path d="M12 11.5C10.5 6.5 5.5 3 3.2 5.2C1.4 7 3.6 11.4 12 12.2Z" fill="#D4B26F" />
+            <path d="M12 11.5C13.5 6.5 18.5 3 20.8 5.2C22.6 7 20.4 11.4 12 12.2Z" fill="#D4B26F" />
+            <path d="M12 12.2C8 12.4 5.2 14.6 6.4 17.4C7.4 19.6 10.6 17.8 12 13.6Z" fill="#8A9A86" />
+            <path d="M12 12.2C16 12.4 18.8 14.6 17.6 17.4C16.6 19.6 13.4 17.8 12 13.6Z" fill="#8A9A86" />
+            <path d="M12 8.6V17.2" stroke="#374336" strokeWidth="1.3" strokeLinecap="round" />
+            <path d="M12 8.8C11.6 6.8 10.8 5.6 9.6 5M12 8.8C12.4 6.8 13.2 5.6 14.4 5" stroke="#374336" strokeWidth="0.8" strokeLinecap="round" />
           </svg>
         </div>
 
@@ -98,8 +100,8 @@ function MailScreen({ onOpen, lang = "ua" }) {
           <span className="text-[10px] uppercase tracking-[0.25em] text-[#556652] font-semibold mb-1">
             {t.invitation}
           </span>
-          <h1 className="text-2xl md:text-3xl font-serif text-[#2C352B] my-2 font-normal">
-            {t.names}
+          <h1 aria-label={t.names} className="text-4xl md:text-5xl font-script text-[#2C352B] my-1 font-normal leading-tight">
+            {t.names.split(" & ")[0]} <span className="names-amp">&amp;</span> {t.names.split(" & ")[1]}
           </h1>
           <div className="w-12 h-[1px] bg-[#8A9A86] my-2 opacity-60" />
           <p className="text-xs tracking-widest text-gray-600 font-light uppercase">
