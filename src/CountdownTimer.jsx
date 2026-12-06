@@ -72,19 +72,23 @@ export default function CountdownTimer({ lang = 'ua', targetDate }) {
     });
 
     return (
-        <div className="py-6 flex justify-center items-center gap-3 md:gap-6">
-            {timerItems.map((item, index) => (
-                <div key={index} className="flex flex-col items-center">
-                    <div className="w-16 h-16 md:w-20 md:h-20 bg-white/90 backdrop-blur-sm rounded-2xl border border-[#CBD5CC] flex items-center justify-center shadow-sm">
-                        <span className="text-xl md:text-2xl font-serif text-[#556652] font-semibold">
-                            {String(item.value).padStart(2, '0')}
+        <div className="py-6 flex justify-center items-start gap-2.5 md:gap-5">
+            {timerItems.map((item, index) => {
+                const display = String(item.value).padStart(2, '0');
+                return (
+                    <div key={index} className="flex flex-col items-center">
+                        {/* Картка, що «перегортається»: при зміні числа span монтується заново (key) і програє анімацію */}
+                        <div className="cd-card w-[4.25rem] h-20 md:w-20 md:h-24 rounded-xl flex items-center justify-center">
+                            <span key={display} className="cd-digit text-[2rem] md:text-[2.6rem] font-serif text-[#2C352B] leading-none tabular-nums">
+                                {display}
+                            </span>
+                        </div>
+                        <span className="text-[10px] md:text-xs uppercase tracking-widest text-[#2C352B]/70 mt-2.5 font-medium">
+                            {item.label}
                         </span>
                     </div>
-                    <span className="text-[10px] md:text-xs uppercase tracking-widest text-[#2C352B]/70 mt-2 font-medium">
-                        {item.label}
-                    </span>
-                </div>
-            ))}
+                );
+            })}
         </div>
     );
 }

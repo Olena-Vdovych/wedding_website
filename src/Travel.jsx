@@ -175,7 +175,7 @@ export default function Travel({ lang = 'ua' }) {
 
                     <p className="text-xs text-gray-600 font-light leading-relaxed">{t.stayMore}</p>
                     <p className="text-xs text-[#2C352B]">
-                        {t.help} <ContactLinks />
+                        {t.help} <ContactLinks lang={lang} />
                     </p>
                 </div>
             </div>

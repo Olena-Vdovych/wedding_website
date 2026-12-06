@@ -28,6 +28,8 @@ import PhotoShare from "./PhotoShare";
 import CalendarButton from "./CalendarButton";
 import SiteNav from "./SiteNav";
 import CountdownTimer from "./CountdownTimer";
+import RouteMap from "./RouteMap";
+import Butterfly from "./Butterfly";
 import { EVENT } from "./config";
 import { tr, HTML_LANG } from "./i18n";
 
@@ -140,20 +142,23 @@ export default function WeddingSite({ lang = "ua" }) {
 
       {/* Мʼякі бохо-плями з плавним мерехтінням вздовж усього сайту */}
       <div className="fixed inset-0 pointer-events-none z-0 opacity-40">
-        <div className="absolute top-[-5%] left-[-5%] w-96 h-96 bg-[#D8C2A8]/30 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute top-[35%] right-[-10%] w-[30rem] h-[30rem] bg-[#8A9A86]/20 rounded-full blur-3xl animate-pulse" style={{ animationDuration: '8s' }} />
-        <div className="absolute top-[70%] left-[-10%] w-[28rem] h-[28rem] bg-[#D4B26F]/15 rounded-full blur-3xl animate-pulse" style={{ animationDuration: '10s' }} />
+        <div className="absolute top-[-5%] left-[-5%] w-96 h-96 bg-[#D8C2A8]/30 rounded-full blur-3xl" />
+        <div className="absolute top-[35%] right-[-10%] w-[30rem] h-[30rem] bg-[#8A9A86]/20 rounded-full blur-3xl" />
+        <div className="absolute top-[70%] left-[-10%] w-[28rem] h-[28rem] bg-[#D4B26F]/15 rounded-full blur-3xl" />
       </div>
 
       {/* HERO SECTION */}
-      <header className="relative min-h-screen flex flex-col md:flex-row items-center justify-center px-4 md:px-12 max-w-6xl mx-auto pt-12 pb-24 md:pb-20 gap-8 md:gap-4 bg-gradient-to-b from-[#E2E8E1]/40 via-transparent to-transparent z-10">
+      <header className="relative min-h-screen flex flex-col md:flex-row items-center justify-center px-4 md:px-12 max-w-6xl mx-auto pt-12 pb-48 md:pb-52 gap-8 md:gap-4 z-10">
 
-        {/* Анімовані падаючі та покачувані пелюстки */}
+        {/* Тло на всю ширину екрана: шавлієве вгорі, теплий пісок унизу, біля моря */}
+        <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-screen -z-10 bg-gradient-to-b from-[#E2E8E1]/40 via-[#F7F8F6]/0 to-[#EDE4D3]/80 pointer-events-none" aria-hidden="true" />
+
+        {/* Падаючі пелюстки: лише 4 і повільніше, бо внизу вже рухаються хвилі */}
         <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
-          {[...Array(10)].map((_, i) => {
-            const randomLeft = [8, 22, 35, 48, 62, 73, 88, 15, 55, 80][i];
-            const randomDelay = i * 2.2;
-            const randomDuration = 9 + (i % 3) * 3;
+          {[...Array(4)].map((_, i) => {
+            const randomLeft = [12, 38, 64, 86][i];
+            const randomDelay = i * 3.5;
+            const randomDuration = 14 + (i % 2) * 4;
             const petalShape = i % 2 === 0 ? "rounded-[100%_0_60%_30%]" : "rounded-[50%_0_50%_0]";
 
             return (
@@ -173,13 +178,15 @@ export default function WeddingSite({ lang = "ua" }) {
           })}
         </div>
 
-        <div className="space-y-6 text-center md:text-left md:flex-1 flex flex-col items-center md:items-start z-20 md:-mr-12 lg:-mr-16">
+        <div className="relative space-y-6 text-center md:text-left md:flex-1 flex flex-col items-center md:items-start z-20 md:-mr-12 lg:-mr-16">
+          {/* Метелик-провідник №1: прилітає до імен */}
+          <Butterfly size={40} delay={2200} className="absolute top-0 left-4 md:left-40 md:-top-4" />
           <div className="flex items-center gap-2 text-[#8A9A86] opacity-0 animate-[fadeInElegant_1.5s_cubic-bezier(0.25,1,0.5,1)_0.2s_both]">
-            <Sparkles size={18} className="animate-spin-slow opacity-70" />
-            <div className="animate-bounce">
+            <Sparkles size={18} className="opacity-70" />
+            <div className="animate-breathe">
               <Heart size={28} strokeWidth={1.2} fill="currentColor" />
             </div>
-            <Sparkles size={18} className="animate-spin-slow opacity-70" />
+            <Sparkles size={18} className="opacity-70" />
           </div>
 
           {/* Імена каліграфією (font-script). aria-label — щоб екранні читачі читали імена з пробілами.
@@ -224,7 +231,8 @@ export default function WeddingSite({ lang = "ua" }) {
           className="md:flex-1 w-full max-w-[340px] md:max-w-[420px] lg:max-w-[460px] z-10 flex justify-center opacity-0 animate-[scaleUpElegant_2.2s_cubic-bezier(0.25,1,0.5,1)_both]"
           style={{ animationDelay: "0.6s" }}
         >
-          <div className="relative w-full aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl border-[8px] md:border-[12px] border-white bg-white group transform transition-all duration-700 hover:scale-[1.02]">
+          {/* Аркова рамка (бохо): заокруглений верх, мʼякі нижні кути */}
+          <div className="relative w-full aspect-[3/4] rounded-t-[999px] rounded-b-2xl overflow-hidden shadow-2xl border-[8px] md:border-[12px] border-white bg-white group transform transition-all duration-700 hover:scale-[1.02]">
             <img
               src={couplePhoto}
               alt={tr(lang, { ua: 'Фото: Денніс і Олена', nl: 'Foto van Dennis en Olena', de: 'Foto von Dennis und Olena', en: 'Photo of Dennis and Olena' })}
@@ -242,21 +250,35 @@ export default function WeddingSite({ lang = "ua" }) {
             const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             next.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
           }}
-          className="absolute bottom-3 md:bottom-2 left-1/2 -translate-x-1/2 text-[11px] uppercase tracking-widest text-[#556652] animate-bounce flex flex-col items-center gap-1 font-medium"
+          className="absolute bottom-32 md:bottom-40 left-1/2 -translate-x-1/2 z-20 text-[11px] uppercase tracking-widest text-[#556652] flex flex-col items-center gap-1 font-medium"
         >
           <span>{t.scrollDown}</span>
-          <ChevronDown size={18} aria-hidden="true" />
+          <ChevronDown size={18} aria-hidden="true" className="animate-bounce" />
         </button>
+
+        {/* МОРЕ: три шари хвиль на всю ширину екрана; передній шар — колір сторінки, тож море «впадає» в сайт */}
+        <div className="hero-waves absolute bottom-0 left-1/2 -translate-x-1/2 w-screen h-28 md:h-36 pointer-events-none z-0" aria-hidden="true">
+          <svg className="hero-wave hero-wave-1" viewBox="0 0 1200 150" preserveAspectRatio="none">
+            <path d="M0,60 C100,35 200,35 300,60 S500,85 600,60 S800,35 900,60 S1100,85 1200,60 L1200,150 L0,150Z" fill="#A9BFC2" />
+          </svg>
+          <svg className="hero-wave hero-wave-2" viewBox="0 0 1200 150" preserveAspectRatio="none">
+            <path d="M0,85 C50,70 100,70 150,85 S250,100 300,85 S400,70 450,85 S550,100 600,85 S700,70 750,85 S850,100 900,85 S1000,70 1050,85 S1150,100 1200,85 L1200,150 L0,150Z" fill="#8FAAAE" />
+          </svg>
+          <svg className="hero-wave hero-wave-3" viewBox="0 0 1200 150" preserveAspectRatio="none">
+            <path d="M0,112 C100,100 200,100 300,112 S500,124 600,112 S800,100 900,112 S1100,124 1200,112 L1200,152 L0,152Z" fill="#F7F8F6" />
+            <path d="M0,112 C100,100 200,100 300,112 S500,124 600,112 S800,100 900,112 S1100,124 1200,112" fill="none" stroke="#FFFFFF" strokeWidth="3" />
+          </svg>
+        </div>
       </header>
 
       {/* OUR STORY — ПЛАВНЕ ПРОЯВЛЕННЯ ТА ВИПЛИВАННЯ */}
       <ScrollReveal>
         <section id="story" className="max-w-2xl mx-auto px-6 py-20 text-center space-y-6 relative">
           <div className="relative inline-block">
-            <div className="p-3 rounded-full bg-[#E2E8E1]/60 text-[#556652] mb-2 shadow-xs animate-pulse">
+            <div className="p-3 rounded-full bg-[#E2E8E1]/60 text-[#556652] mb-2 shadow-xs">
               <Heart size={20} strokeWidth={1.5} />
             </div>
-            <Sparkles size={16} className="absolute -top-1 -right-2 text-[#D4B26F] animate-spin-slow" />
+            <Sparkles size={16} className="absolute -top-1 -right-2 text-[#D4B26F]" />
           </div>
 
           <h2 className="text-3xl font-serif text-[#2C352B] tracking-wide">{t.storyTitle}</h2>
@@ -266,8 +288,11 @@ export default function WeddingSite({ lang = "ua" }) {
             {tr(lang, { ua: "«", nl: "“", de: "„", en: "“" })}{t.storyText}{tr(lang, { ua: "»", nl: "”", de: "“", en: "”" })}
           </p>
 
+          {/* Мапа: справжній маршрут авто Львів → Лейден */}
+          <RouteMap lang={lang} />
+
           <div className="flex justify-center items-center gap-2 text-[#D8C2A8] pt-2">
-            <Waves size={24} className="animate-pulse" />
+            <Waves size={24} className="animate-breathe" />
           </div>
         </section>
       </ScrollReveal>
@@ -277,7 +302,7 @@ export default function WeddingSite({ lang = "ua" }) {
         <section id="program" className="bg-white/70 backdrop-blur-md py-20 border-y border-[#E2E8E1] relative shadow-xs">
           <div className="max-w-xl mx-auto px-6">
             <h2 className="text-3xl font-serif text-center text-[#2C352B] mb-12 flex justify-center items-center gap-3">
-              <Clock size={24} className="text-[#556652] animate-spin-slow" /> {t.programTitle}
+              <Clock size={24} className="text-[#556652]" /> {t.programTitle}
             </h2>
             <p className="text-center text-xs text-gray-600 font-light -mt-8 mb-12">
               {tr(lang, {
@@ -289,7 +314,7 @@ export default function WeddingSite({ lang = "ua" }) {
             </p>
 
             <div className="relative border-l-2 border-[#CBD5CC] ml-6 md:ml-32 space-y-10">
-              <div className="absolute top-0 -left-[2px] w-[2px] h-full bg-gradient-to-b from-[#8A9A86] via-[#D8C2A8] to-transparent animate-pulse" />
+              <div className="absolute top-0 -left-[2px] w-[2px] h-full bg-gradient-to-b from-[#8A9A86] via-[#D8C2A8] to-transparent" />
 
               {[
                 {
@@ -410,7 +435,7 @@ export default function WeddingSite({ lang = "ua" }) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div className="space-y-6 text-center md:text-left">
               <h2 className="text-3xl font-serif text-[#2C352B] flex items-center justify-center md:justify-start gap-2">
-                <Sun size={24} className="text-[#D4B26F] animate-spin-slow" />
+                <Sun size={24} className="text-[#D4B26F]" />
                 {t.locationTitle}
               </h2>
 
@@ -577,16 +602,16 @@ export default function WeddingSite({ lang = "ua" }) {
       {/* FOOTER */}
       <footer className="text-center py-8 text-xs text-gray-500 border-t border-gray-200/60 relative z-10 flex flex-col items-center gap-2">
         <div className="flex gap-2 text-[#8A9A86] opacity-60">
-          <Sparkles size={12} className="animate-spin-slow" />
+          <Sparkles size={12} />
           <Heart size={12} fill="currentColor" />
-          <Sparkles size={12} className="animate-spin-slow" />
+          <Sparkles size={12} />
         </div>
         <p>
           {tr(lang, {
-            ua: "© 2027 • Створено з ♥ для Денніса та Олени",
-            nl: "© 2027 • Met ♥ gemaakt voor Dennis & Olena",
-            de: "© 2027 • Mit ♥ gemacht für Dennis & Olena",
-            en: "© 2027 • Made with ♥ for Dennis & Olena",
+            ua: "© 2027 • Створено з ♥ Деннісом та Оленою",
+            nl: "© 2027 • Met ♥ gemaakt door Dennis & Olena",
+            de: "© 2027 • Mit ♥ gemacht von Dennis & Olena",
+            en: "© 2027 • Made with ♥ by Dennis & Olena",
           })}
         </p>
       </footer>

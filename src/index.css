@@ -48,6 +48,571 @@
 }
 
 
+/* ===================== КОНВЕРТ: справжній паперовий конверт із сургучем =====================
+   Розміри в px «макета» 280×196; на екрані весь конверт масштабується в Mail.jsx (getScale).
+   Послідовність класів на .ev: crack → open → flapback → pull → out → reveal */
+.ev {
+    position: relative;
+    width: 280px;
+    height: 196px;
+    perspective: 1100px;
+    cursor: pointer;
+    outline: none;
+    border-radius: 8px;
+    /* шавлієві відтінки паперу (варіант 1) */
+    --paper: #A9B8A5;
+    --paper-hi: #B4C2B0;
+    --side: #9EAE9A;
+    --side-hi: #A8B7A4;
+    --bottom: #93A48F;
+    --bottom-hi: #9CAD98;
+    --flap: #A3B39F;
+    --flap-hi: #B5C3B1;
+    --liner-bg: #6F806C;
+    --liner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cg fill='%23D4B26F' opacity='.7'%3E%3Cellipse cx='11' cy='11' rx='6' ry='2.4' transform='rotate(-35 11 11)'/%3E%3Cellipse cx='33' cy='31' rx='6' ry='2.4' transform='rotate(35 33 31)'/%3E%3Ccircle cx='33' cy='9' r='1.2'/%3E%3Ccircle cx='10' cy='33' r='1.2'/%3E%3C/g%3E%3C/svg%3E");
+    /* зернистість паперу */
+    --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .22 0 0 0 0 .18 0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.ev:focus-visible {
+    outline: 2px solid #556652;
+    outline-offset: 6px;
+}
+
+.ev-paper {
+    background-image: var(--noise), linear-gradient(var(--paper-hi), var(--paper));
+}
+
+.ev-part {
+    position: absolute;
+    transition: transform 0.9s cubic-bezier(0.5, 0, 0.75, 0), opacity 0.7s ease 0.15s;
+}
+
+.ev-back {
+    inset: 0;
+    border-radius: 8px;
+    z-index: 0;
+    background-color: var(--liner-bg);
+    background-image: var(--noise), var(--liner);
+    box-shadow: 0 22px 34px -14px rgba(44, 53, 43, 0.55), 0 3px 8px rgba(44, 53, 43, 0.15);
+}
+
+/* Передні кишені: тінь на обгортці, бо clip-path обрізає власну тінь */
+.ev-pocket {
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.ev-w {
+    position: absolute;
+    inset: 0;
+    filter: drop-shadow(0 -1px 1.2px rgba(0, 0, 0, 0.16));
+}
+
+.ev-s {
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+}
+
+.ev-l {
+    clip-path: polygon(0 0, 150px 104px, 0 196px);
+    --paper: var(--side);
+    --paper-hi: var(--side-hi);
+}
+
+.ev-r {
+    clip-path: polygon(280px 0, 130px 104px, 280px 196px);
+    --paper: var(--side);
+    --paper-hi: var(--side-hi);
+}
+
+.ev-b {
+    clip-path: polygon(0 196px, 140px 84px, 280px 196px);
+    --paper: var(--bottom);
+    --paper-hi: var(--bottom-hi);
+}
+
+/* Тінь від верхнього клапана на корпусі */
+.ev-fshadow {
+    left: 0;
+    top: 0;
+    width: 280px;
+    height: 118px;
+    z-index: 5;
+    filter: blur(3px);
+    opacity: 0.55;
+    transition: opacity 0.4s;
+}
+
+.ev-fshadow div {
+    position: absolute;
+    inset: 0;
+    transform: translateY(4px);
+    background: rgba(30, 35, 28, 0.45);
+    clip-path: path('M0,0 H280 L152,103 Q140,113 128,103 Z');
+}
+
+/* Верхній клапан у 3D: лицьовий бік і підкладка з візерунком */
+.ev-flap {
+    left: 0;
+    top: 0;
+    width: 280px;
+    height: 114px;
+    z-index: 6;
+    transform-origin: top center;
+    transform-style: preserve-3d;
+    transition: transform 1.15s cubic-bezier(0.55, 0.05, 0.25, 1), opacity 0.7s ease 0.15s;
+}
+
+.ev-face {
+    position: absolute;
+    inset: 0;
+    clip-path: path('M0,0 H280 L152,103 Q140,113 128,103 Z');
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.ev-front {
+    --paper: var(--flap);
+    --paper-hi: var(--flap-hi);
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+.ev-rear {
+    transform: rotateX(180deg);
+    background-color: var(--liner-bg);
+    background-image: var(--noise), var(--liner);
+    box-shadow: inset 0 -10px 18px rgba(0, 0, 0, 0.2);
+}
+
+.ev-onflap {
+    position: absolute;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: translateZ(1px);
+}
+
+/* Сургуч: дві половинки з нерівним розломом; верхня — на клапані */
+.ev-seal {
+    width: 70px;
+    height: 70px;
+    left: 105px;
+    top: 69px;
+}
+
+.ev-seal svg {
+    width: 70px;
+    height: 70px;
+    display: block;
+    overflow: visible;
+}
+
+.ev-seal-top {
+    clip-path: polygon(-20% -20%, 120% -20%, 120% 52%, 72% 45%, 56% 57%, 41% 46%, 24% 56%, -20% 48%);
+}
+
+.ev-seal-bot {
+    z-index: 7;
+    clip-path: polygon(-20% 48%, 24% 56%, 41% 46%, 56% 57%, 72% 45%, 120% 52%, 120% 120%, -20% 120%);
+}
+
+.ev-crackline {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+
+.ev-seal-shadow {
+    filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.28));
+}
+
+/* ---------- ЛИСТІВКА ---------- */
+.ev-card {
+    position: absolute;
+    left: 12px;
+    top: 10px;
+    width: 256px;
+    height: 178px;
+    z-index: 2;
+    perspective: 900px;
+    transition: transform 1.4s cubic-bezier(0.45, 0, 0.15, 1);
+}
+
+.ev-side {
+    position: absolute;
+    inset: 0;
+    border-radius: 4px;
+    background-color: #FCFBF7;
+    background-image: var(--noise);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.ev-gold {
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(201, 163, 90, 0.55);
+    border-radius: 2px;
+    pointer-events: none;
+}
+
+.ev-inside {
+    z-index: 1;
+}
+
+/* Обкладинка: петля зверху, відкривається вгору як справжня листівка */
+.ev-cover {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    transform-origin: top center;
+    transform-style: preserve-3d;
+    transition: transform 1.3s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.ev-cover-back {
+    background-color: #F4F1E8;
+    transform: rotateX(180deg);
+}
+
+.ev-inv {
+    font-size: 7.5px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #556652;
+    font-weight: 600;
+}
+
+.ev-names {
+    font-family: var(--font-script);
+    font-size: 31px;
+    line-height: 1.15;
+    margin: 3px 0;
+    color: #2C352B;
+}
+
+.ev-line {
+    width: 34px;
+    height: 1px;
+    background: #8A9A86;
+    opacity: 0.6;
+    margin: 4px 0;
+}
+
+.ev-date {
+    font-size: 8.5px;
+    letter-spacing: 0.22em;
+    color: #666;
+    text-transform: uppercase;
+}
+
+.ev-mono {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: 0.05em;
+    color: #5A4517;
+}
+
+.ev-photo {
+    flex: none;
+    width: 74px;
+    height: 92px;
+    border-radius: 40px 40px 6px 6px;
+    background: url(./assets/couple.webp) center 25% / cover;
+    border: 3px solid #fff;
+    box-shadow: 0 6px 14px -6px rgba(44, 53, 43, 0.5);
+}
+
+.ev-in-title {
+    font-family: var(--font-script);
+    font-size: 23px;
+    line-height: 1.05;
+    color: #2C352B;
+}
+
+.ev-in-text {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 12.5px;
+    line-height: 1.3;
+    color: #556652;
+    margin-top: 4px;
+}
+
+/* ---------- ПОСЛІДОВНІСТЬ ВІДКРИТТЯ ---------- */
+.ev.crack .ev-seal svg {
+    animation: evShake 0.32s ease-in-out;
+}
+
+.ev.crack .ev-crackline {
+    opacity: 1;
+}
+
+.ev.crack .ev-back,
+.ev.crack .ev-pocket {
+    animation: evPress 0.3s ease-in-out;
+}
+
+@keyframes evShake {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-4deg) scale(0.97); }
+    60% { transform: rotate(3deg) scale(0.98); }
+}
+
+@keyframes evPress {
+    50% { transform: translateY(1.5px); }
+}
+
+.ev.open .ev-flap {
+    transform: rotateX(178deg);
+}
+
+.ev.open .ev-fshadow {
+    opacity: 0;
+}
+
+.ev.open .ev-seal-bot {
+    transform: translate(3px, 6px) rotate(9deg);
+    transition: transform 0.9s cubic-bezier(0.3, 0.6, 0.3, 1);
+}
+
+/* клапан ховається за листівку, щоб вона виїжджала поверх нього */
+.ev.flapback .ev-flap {
+    z-index: 1;
+}
+
+/* картка виїжджає рівно вгору, без нахилу */
+.ev.pull .ev-card {
+    transform: translateY(-122px);
+}
+
+/* конверт тихо зникає на місці; листівка опускається в центр і трохи наближається
+   (96px — щоб відкрита листівка, обкладинка + сторінка, стояла по центру екрана) */
+.ev.out .ev-card {
+    z-index: 12;
+    transform: translateY(96px) scale(1.12);
+}
+
+.ev.out .ev-part {
+    opacity: 0;
+    transition: opacity 0.9s ease;
+}
+
+.ev.reveal .ev-cover {
+    transform: rotateX(178deg);
+}
+
+/* ---------- МЕТЕЛИК на заставці ---------- */
+.ev-bfly {
+    position: absolute;
+    left: calc(50% - 24px);
+    top: calc(50% - 24px);
+    z-index: 40;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: left 2.2s cubic-bezier(0.3, 0.7, 0.3, 1), top 2.2s cubic-bezier(0.5, 0, 0.3, 1),
+        transform 2.2s ease, opacity 0.6s ease;
+}
+
+.ev-bfly.is-out {
+    /* нижче за перемикач мов, щоб не ховався під ним */
+    left: calc(100% - 4.25rem);
+    top: 5.25rem;
+    opacity: 1;
+    transform: rotate(14deg);
+}
+
+@media (min-width: 768px) {
+    .ev-bfly.is-out {
+        left: 72%;
+        top: 9%;
+    }
+}
+
+/* Метелик змахує крильми (крило складається до тільця: ліве — до правого краю, праве — до лівого) */
+.bfly-wing-l,
+.bfly-wing-r {
+    transform-box: fill-box;
+    animation: bflyFlap 0.35s ease-in-out infinite alternate;
+}
+
+.bfly-wing-l {
+    transform-origin: right center;
+}
+
+.bfly-wing-r {
+    transform-origin: left center;
+}
+
+/* Метелик-провідник: прилітає і сідає */
+.bfly-guide {
+    transition: transform 1.9s cubic-bezier(0.22, 0.9, 0.3, 1), opacity 0.8s ease;
+}
+
+.bfly-away {
+    opacity: 0;
+    transform: translate(-70px, 50px) rotate(-30deg) scale(0.6);
+}
+
+.bfly-away .bfly-wing-l,
+.bfly-away .bfly-wing-r {
+    animation-play-state: paused;
+}
+
+.bfly-flying {
+    opacity: 1;
+    transform: rotate(12deg);
+}
+
+.bfly-flying .bfly-wing-l,
+.bfly-flying .bfly-wing-r {
+    animation-duration: 0.22s;
+}
+
+.bfly-landed {
+    opacity: 1;
+    transform: rotate(12deg);
+}
+
+/* Усередині SVG-мапи обертаємо навколо центру самого метелика */
+.bfly-svg {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+/* Сів — крила рухаються повільно, ніби відпочиває */
+.bfly-landed .bfly-wing-l,
+.bfly-landed .bfly-wing-r {
+    animation-duration: 1.6s;
+}
+
+@keyframes bflyFlap {
+    to {
+        transform: scaleX(0.35);
+    }
+}
+
+/* МОРЕ НА ПЕРШОМУ ЕКРАНІ: шари хвиль рухаються з різною швидкістю */
+.hero-waves {
+    overflow: hidden;
+}
+
+.hero-wave {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 200%;
+    height: 100%;
+    animation: heroWave 14s linear infinite;
+}
+
+.hero-wave-1 {
+    opacity: 0.55;
+}
+
+.hero-wave-2 {
+    opacity: 0.6;
+    animation-duration: 9s;
+    animation-direction: reverse;
+}
+
+.hero-wave-3 {
+    animation-duration: 7s;
+}
+
+@keyframes heroWave {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* ЗВОРОТНИЙ ВІДЛІК: картки, що перегортаються */
+.cd-card {
+    position: relative;
+    perspective: 300px;
+    background: linear-gradient(#FDFDFB 0 50%, #F1F4EF 50% 100%);
+    box-shadow: 0 10px 20px -8px rgba(44, 53, 43, 0.3), inset 0 0 0 1px #E1E7DF;
+}
+
+/* Лінія згину посередині картки */
+.cd-card::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background: rgba(44, 53, 43, 0.12);
+}
+
+.cd-digit {
+    display: inline-block;
+    animation: cdFlip 0.55s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+@keyframes cdFlip {
+    from {
+        transform: rotateX(85deg);
+        opacity: 0.2;
+    }
+
+    to {
+        transform: rotateX(0);
+        opacity: 1;
+    }
+}
+
+/* Мапа маршруту: «хвилі» навколо старту й фінішу */
+.route-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: routeRing 2.4s ease-out infinite;
+}
+
+@keyframes routeRing {
+    0% {
+        transform: scale(0.6);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(2.4);
+        opacity: 0;
+    }
+}
+
+/* Повільне «дихання» замість миготіння (animate-pulse) */
+.animate-breathe {
+    animation: breathe 4.5s ease-in-out infinite;
+}
+
+@keyframes breathe {
+
+    0%,
+    100% {
+        opacity: 0.55;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
 /* КЛАСИЧНІ BOHO ПЕЛЮСТКИ */
 @keyframes fall {
     0% {

@@ -177,7 +177,7 @@ export default function Faq({ lang = 'ua', isPartyOnly = false }) {
                                 {item.contact && (
                                     <>
                                         {' '}
-                                        <ContactLinks className="text-[#2C352B]" />
+                                        <ContactLinks lang={lang} className="text-[#2C352B]" />
                                     </>
                                 )}
                             </div>

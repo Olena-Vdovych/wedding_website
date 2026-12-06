@@ -1,6 +1,9 @@
-import React, { useState } from 'react';
-import { Send, Check } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Send } from 'lucide-react';
 import ContactLinks from './ContactLinks';
+import CalendarButton from './CalendarButton';
+import Confetti from './Confetti';
+import Butterfly from './Butterfly';
 import { formatDeadline, isDeadlinePassed } from './Dates';
 import { getGuestName } from './Guest';
 
@@ -27,7 +30,10 @@ const translations = {
         dietPlaceholder: "напр. вегетаріанство, алергія на горіхи, веган...",
         submitBtn: "Надіслати",
         sendingBtn: "Надсилання...",
-        successMsg: "Дякуємо! Вашу відповідь успішно збережено ❤️",
+        successTitle: "Дякуємо!",
+        successYes: "Вашу відповідь збережено. Ми вже рахуємо дні до зустрічі з вами 🤍",
+        successNo: "Вашу відповідь збережено. Шкода, що не вийде, і дякуємо, що повідомили 🤍",
+        calendarBtn: "Додати в календар",
         errorMsg: "Не вдалося надіслати відповідь. Перевірте інтернет і спробуйте ще раз або напишіть нам:"
     },
     nl: {
@@ -52,7 +58,10 @@ const translations = {
         dietPlaceholder: "bijv. vegetarisch, glutenvrij, nootallergie...",
         submitBtn: "Versturen",
         sendingBtn: "Versturen...",
-        successMsg: "Bedankt! Je reactie is succesvol verzonden ❤️",
+        successTitle: "Bedankt!",
+        successYes: "Je reactie is verzonden. We tellen de dagen af tot we je zien 🤍",
+        successNo: "Je reactie is verzonden. Jammer dat het niet lukt, en bedankt dat je het laat weten 🤍",
+        calendarBtn: "Zet in je agenda",
         errorMsg: "Je reactie kon niet worden verzonden. Controleer je internetverbinding en probeer het opnieuw, of neem contact met ons op:"
     },
     de: {
@@ -77,7 +86,10 @@ const translations = {
         dietPlaceholder: "z. B. vegetarisch, glutenfrei, Nussallergie...",
         submitBtn: "Absenden",
         sendingBtn: "Wird gesendet...",
-        successMsg: "Vielen Dank! Eure Antwort wurde erfolgreich gesendet ❤️",
+        successTitle: "Danke!",
+        successYes: "Eure Antwort wurde gesendet. Wir zählen schon die Tage, bis wir euch sehen 🤍",
+        successNo: "Eure Antwort wurde gesendet. Schade, dass es nicht klappt, und danke, dass ihr Bescheid gebt 🤍",
+        calendarBtn: "In Kalender eintragen",
         errorMsg: "Die Antwort konnte nicht gesendet werden. Prüft eure Internetverbindung und versucht es noch einmal oder meldet euch bei uns:"
     },
     en: {
@@ -102,7 +114,10 @@ const translations = {
         dietPlaceholder: "e.g. vegetarian, gluten-free, nut allergy...",
         submitBtn: "Send",
         sendingBtn: "Sending...",
-        successMsg: "Thank you! Your reply has been sent ❤️",
+        successTitle: "Thank you!",
+        successYes: "Your reply has been sent. We're already counting the days until we see you 🤍",
+        successNo: "Your reply has been sent. We're sorry you can't make it, and thank you for letting us know 🤍",
+        calendarBtn: "Add to calendar",
         errorMsg: "Your reply couldn't be sent. Please check your internet connection and try again, or get in touch with us:"
     }
 };
@@ -124,6 +139,14 @@ export default function Rsvp({ lang = 'ua' }) {
     const [submitted, setSubmitted] = useState(false);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(false);
+    const successRef = useRef(null);
+
+    // Після надсилання картка подяки менша за форму — показуємо її в центрі екрана
+    useEffect(() => {
+        if (!submitted || !successRef.current) return;
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        successRef.current.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+    }, [submitted]);
 
     const handleAdultsCountChange = (count) => {
         const newCount = Math.max(1, count);
@@ -201,7 +224,7 @@ export default function Rsvp({ lang = 'ua' }) {
                     <h2 className="text-2xl md:text-3xl font-serif text-[#2C352B]">{t.closedTitle}</h2>
                     <p className="text-sm text-[#2C352B]/80 leading-relaxed">{t.closedText}</p>
                     <p className="text-sm text-[#2C352B]">
-                        <ContactLinks />
+                        <ContactLinks lang={lang} />
                     </p>
                 </div>
             </section>
@@ -209,13 +232,27 @@ export default function Rsvp({ lang = 'ua' }) {
     }
 
     if (submitted) {
+        const saidYes = formData.attending === 'yes';
         return (
-            <div id="rsvp" role="status" className="max-w-xl mx-auto p-8 bg-white rounded-2xl border border-[#CBD5CC] shadow-md text-center space-y-4">
-                <div className="w-12 h-12 bg-[#556652]/10 text-[#556652] rounded-full flex items-center justify-center mx-auto">
-                    <Check size={24} />
+            <section id="rsvp" className="max-w-2xl mx-auto px-6 py-12">
+                {/* Конфеті лише для «Так» */}
+                {saidYes && <Confetti />}
+                <div
+                    ref={successRef}
+                    role="status"
+                    className="bg-white rounded-2xl border border-[#CBD5CC] shadow-md text-center px-6 py-10 space-y-4 animate-[scaleUpElegant_0.9s_cubic-bezier(0.25,1,0.5,1)_both]"
+                >
+                    <h3 className="font-script text-6xl text-[#2C352B] leading-tight">{t.successTitle}</h3>
+                    <p className="font-serif italic text-lg md:text-xl text-[#556652] max-w-md mx-auto leading-relaxed">
+                        {saidYes ? t.successYes : t.successNo}
+                    </p>
+                    {saidYes && (
+                        <div className="flex justify-center pt-2">
+                            <CalendarButton lang={lang} label={t.calendarBtn} isPartyOnly={isPartyOnly} />
+                        </div>
+                    )}
                 </div>
-                <h3 className="text-xl font-serif text-[#2C352B]">{t.successMsg}</h3>
-            </div>
+            </section>
         );
     }
 
@@ -223,6 +260,10 @@ export default function Rsvp({ lang = 'ua' }) {
         <section id="rsvp" className="max-w-2xl mx-auto px-6 py-12">
             <div className="bg-white rounded-2xl border border-[#CBD5CC]/60 p-6 md:p-10 shadow-sm space-y-6">
                 <div className="text-center space-y-2">
+                    {/* Метелик-провідник №3: прилітає до форми */}
+                    <div className="flex justify-center -mt-2">
+                        <Butterfly size={34} />
+                    </div>
                     <h2 className="text-2xl md:text-3xl font-serif text-[#2C352B]">
                         {t.title}
                     </h2>
@@ -230,7 +271,7 @@ export default function Rsvp({ lang = 'ua' }) {
                     <div className="text-xs text-[#556652] leading-relaxed bg-[#F4F6F4] border border-[#CBD5CC]/60 rounded-lg px-4 py-3 mt-3 space-y-2">
                         <p className="italic">{t.childFreeNote}</p>
                         <p className="not-italic text-[#2C352B]">
-                            {t.childFreeContact} <ContactLinks />
+                            {t.childFreeContact} <ContactLinks lang={lang} />
                         </p>
                     </div>
                 </div>
@@ -364,7 +405,7 @@ export default function Rsvp({ lang = 'ua' }) {
                     {/* Помилка надсилання — мовою гостя, одразу під кнопкою */}
                     {error && (
                         <p role="alert" className="text-sm text-[#8A3B2E] bg-[#FBF1EE] border border-[#E8C5BC] rounded-lg px-4 py-3 leading-relaxed">
-                            {t.errorMsg} <ContactLinks />
+                            {t.errorMsg} <ContactLinks lang={lang} />
                         </p>
                     )}
                 </form>
