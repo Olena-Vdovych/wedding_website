@@ -676,3 +676,55 @@
         transform: scale(1) translateY(0);
     }
 }
+/* ===================== ІСТОРІЯ У ФОТО (PhotoStory.jsx) ===================== */
+/* Фото в арці, як головне фото сайту; на телефоні менше, на ноутбуці більше */
+.story-arch {
+    flex: none;
+    position: relative;
+    z-index: 1;
+    width: 9rem;
+    height: 11.5rem;
+    border-radius: 999px 999px 0.75rem 0.75rem;
+    overflow: hidden;
+    border: 5px solid #fff;
+    background: #E2E8E1;
+    box-shadow: 0 14px 26px -12px rgba(44, 53, 43, 0.5);
+    opacity: 0;
+    transform: scale(0.85) rotate(-3deg);
+    transition: transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.8s ease;
+}
+
+.story-arch-r {
+    transform: scale(0.85) rotate(3deg);
+}
+
+@media (min-width: 768px) {
+    .story-arch {
+        width: 13rem;
+        height: 16.5rem;
+    }
+}
+
+/* Текст підпливає трохи пізніше за фото */
+.story-text {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.9s ease 0.25s, transform 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s;
+}
+
+.story-item.is-in .story-arch,
+.story-item.is-in .story-text {
+    opacity: 1;
+    transform: none;
+}
+
+.story-end {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.story-end.is-in {
+    opacity: 1;
+    transform: none;
+}

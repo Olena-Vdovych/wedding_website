@@ -29,6 +29,7 @@ import CalendarButton from "./CalendarButton";
 import SiteNav from "./SiteNav";
 import CountdownTimer from "./CountdownTimer";
 import RouteMap from "./RouteMap";
+import PhotoStory from "./PhotoStory";
 import Butterfly from "./Butterfly";
 import { EVENT } from "./config";
 import { tr, HTML_LANG } from "./i18n";
@@ -290,6 +291,9 @@ export default function WeddingSite({ lang = "ua" }) {
 
           {/* Мапа: справжній маршрут авто Львів → Лейден */}
           <RouteMap lang={lang} />
+
+          {/* Історія у фото: 5 кадрів від Scheveningen до пропозиції */}
+          <PhotoStory lang={lang} />
 
           <div className="flex justify-center items-center gap-2 text-[#D8C2A8] pt-2">
             <Waves size={24} className="animate-breathe" />
