@@ -16,9 +16,13 @@ export const CONTACTS = [
 export const PHOTO_UPLOAD_URL = '';
 
 // Подія для кнопки «Додати в календар». Час у UTC; влітку Нідерланди = UTC+2.
-// startUtc — збір гостей (13:30), partyStartUtc — збір вечірніх гостей (19:30), endUtc — завершення (00:00).
+// startUtc — збір гостей (13:30), ceremonyUtc — церемонія (14:00),
+// partyStartUtc — збір вечірніх гостей (19:30), endUtc — завершення (00:00).
+// Таймер відліку рахує до ceremonyUtc (денні гості) або partyStartUtc (вечірні гості, ?type=party),
+// тому показує однаковий час для гостей у будь-якому часовому поясі.
 export const EVENT = {
     startUtc: '2027-07-10T11:30:00Z',
+    ceremonyUtc: '2027-07-10T12:00:00Z',
     partyStartUtc: '2027-07-10T17:30:00Z',
     endUtc: '2027-07-10T22:00:00Z',
     location: 'Strandpaviljoen Surf en Beach, Boulevard Zeezijde 9, 2225 BB Katwijk aan Zee',

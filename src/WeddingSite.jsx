@@ -28,6 +28,7 @@ import PhotoShare from "./PhotoShare";
 import CalendarButton from "./CalendarButton";
 import SiteNav from "./SiteNav";
 import CountdownTimer from "./CountdownTimer";
+import { EVENT } from "./config";
 
 const translations = {
   ua: {
@@ -487,7 +488,7 @@ export default function WeddingSite({ lang = "ua", setLang }) {
             <h2 className="font-serif text-3xl text-[#2C352B]">Olena &amp; Dennis</h2>
             <p className="text-xs text-gray-600 tracking-widest uppercase mt-2">10.07.2027 • Beach Wedding</p>
             <div className="mt-6">
-              <CountdownTimer lang={lang} targetDate="2027-07-10T14:00:00" />
+              <CountdownTimer lang={lang} targetDate={isPartyOnly ? EVENT.partyStartUtc : EVENT.ceremonyUtc} />
             </div>
           </div>
         </section>

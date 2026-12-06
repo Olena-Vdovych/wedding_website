@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Send, Check } from 'lucide-react';
 import ContactLinks from './ContactLinks';
-import { formatDeadline, isDeadlinePassed } from './dates';
-import { getGuestName } from './guest';
+import { formatDeadline, isDeadlinePassed } from './Dates';
+import { getGuestName } from './Guest';
 
 const translations = {
     ua: {
@@ -27,7 +27,8 @@ const translations = {
         dietPlaceholder: "напр. Вегетаріанство, алергія на горіхи, веган...",
         submitBtn: "Надіслати",
         sendingBtn: "Надсилання...",
-        successMsg: "Дякуємо! Вашу відповідь успішно збережено ❤️"
+        successMsg: "Дякуємо! Вашу відповідь успішно збережено ❤️",
+        errorMsg: "Не вдалося надіслати відповідь. Перевірте інтернет і спробуйте ще раз або напишіть нам:"
     },
     nl: {
         title: "Aanwezigheid bevestigen",
@@ -51,7 +52,8 @@ const translations = {
         dietPlaceholder: "bijv. Vegetarisch, glutenvrij, nootallergie...",
         submitBtn: "Versturen",
         sendingBtn: "Versturen...",
-        successMsg: "Bedankt! Je reactie is succesvol verzonden ❤️"
+        successMsg: "Bedankt! Je reactie is succesvol verzonden ❤️",
+        errorMsg: "Je reactie kon niet worden verzonden. Controleer je internetverbinding en probeer het opnieuw, of neem contact met ons op:"
     },
     de: {
         title: "Anwesenheit bestätigen",
@@ -75,7 +77,8 @@ const translations = {
         dietPlaceholder: "z.B. Vegetarisch, Glutenfrei, Nussallergie...",
         submitBtn: "Absenden",
         sendingBtn: "Wird gesendet...",
-        successMsg: "Vielen Dank! Deine Antwort wurde erfolgreich gesendet ❤️"
+        successMsg: "Vielen Dank! Deine Antwort wurde erfolgreich gesendet ❤️",
+        errorMsg: "Die Antwort konnte nicht gesendet werden. Prüft eure Internetverbindung und versucht es noch einmal oder meldet euch bei uns:"
     }
 };
 
@@ -95,6 +98,7 @@ export default function Rsvp({ lang = 'ua' }) {
 
     const [submitted, setSubmitted] = useState(false);
     const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(false);
 
     const handleAdultsCountChange = (count) => {
         const newCount = Math.max(1, count);
@@ -124,18 +128,25 @@ export default function Rsvp({ lang = 'ua' }) {
     const handleSubmit = async (e) => {
         e.preventDefault();
         setLoading(true);
+        setError(false);
 
         const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScWInPJ5435Cg5H7uzOitjAsuyI5u5Mn_EbZ3GRUFqaAb-uag/formResponse";
 
+        const isAttending = formData.attending === 'yes';
+
+        // Супроводжуючих додаємо лише тоді, коли гість відповів «Так»
         const allAdultsNames = [
-            formData.mainName,
-            ...formData.additionalAdults.filter(name => name.trim() !== '')
+            formData.mainName.trim(),
+            ...(isAttending ? formData.additionalAdults.map(name => name.trim()).filter(name => name !== '') : [])
         ].join(', ');
 
+        // Позначка в таблиці: денний/вечірній гість (?type=party) і мова сайту, напр. "[Evening · NL] Anna de Vries"
+        const guestTag = `[${isPartyOnly ? 'Evening' : 'Day'} · ${lang.toUpperCase()}]`;
+
         const formPayload = new URLSearchParams();
-        formPayload.append("entry.280550367", allAdultsNames);
-        formPayload.append("entry.1728895548", formData.attending === 'yes' ? 'Yes' : 'No');
-        formPayload.append("entry.655186030", formData.attending === 'yes' ? formData.adultsCount : 0);
+        formPayload.append("entry.280550367", `${guestTag} ${allAdultsNames}`);
+        formPayload.append("entry.1728895548", isAttending ? 'Yes' : 'No');
+        formPayload.append("entry.655186030", isAttending ? formData.adultsCount : 0);
         // Поле "діти" у Google Form залишаємо заповненим нулем (концепція без дітей)
         formPayload.append("entry.1289813742", '0');
         formPayload.append("entry.15760116", formData.dietary || 'None');
@@ -152,7 +163,7 @@ export default function Rsvp({ lang = 'ua' }) {
             setSubmitted(true);
         } catch (error) {
             console.error("Error submitting RSVP:", error);
-            alert("Connection error. Please try again.");
+            setError(true);
         } finally {
             setLoading(false);
         }
@@ -324,6 +335,13 @@ export default function Rsvp({ lang = 'ua' }) {
                         <Send size={14} />
                         {loading ? t.sendingBtn : t.submitBtn}
                     </button>
+
+                    {/* Помилка надсилання — мовою гостя, одразу під кнопкою */}
+                    {error && (
+                        <p role="alert" className="text-sm text-[#8A3B2E] bg-[#FBF1EE] border border-[#E8C5BC] rounded-lg px-4 py-3 leading-relaxed">
+                            {t.errorMsg} <ContactLinks />
+                        </p>
+                    )}
                 </form>
             </div>
         </section>

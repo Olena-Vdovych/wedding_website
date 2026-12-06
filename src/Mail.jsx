@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { getGuestName } from "./guest";
+import { getGuestName } from "./Guest";
 
 function MailScreen({ onOpen, lang = "ua" }) {
   const [isOpen, setIsOpen] = useState(false);

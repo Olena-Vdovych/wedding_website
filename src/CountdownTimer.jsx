@@ -6,7 +6,9 @@ const timerTranslations = {
     de: { days: 'Tage', hours: 'Stunden', minutes: 'Minuten', seconds: 'Sekunden' }
 };
 
-export default function CountdownTimer({ lang = 'ua', targetDate = "2027-07-10T14:00:00" }) {
+// targetDate — момент у форматі ISO з часовим поясом (напр. EVENT.ceremonyUtc з config.js).
+// Без поясу браузер рахував би час за місцевим часом гостя і помилявся б на 1+ годину.
+export default function CountdownTimer({ lang = 'ua', targetDate }) {
     const t = timerTranslations[lang] || timerTranslations.ua;
 
     const calculateTimeLeft = () => {

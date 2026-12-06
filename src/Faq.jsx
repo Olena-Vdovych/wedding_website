@@ -1,7 +1,7 @@
 import React from 'react';
 import { ChevronDown } from 'lucide-react';
 import ContactLinks from './ContactLinks';
-import { formatDeadline } from './dates';
+import { formatDeadline } from './Dates';
 import { PHOTO_UPLOAD_URL } from './config';
 
 const translations = {

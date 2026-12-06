@@ -22,11 +22,11 @@ function App() {
   return (
     <div className="relative min-h-screen w-full overflow-x-hidden bg-[#F7F8F6]">
       
-      {/* 2. МЕНЮ ПЕРЕМИКАННЯ МОВИ */}
+      {/* 2. МЕНЮ ПЕРЕМИКАННЯ МОВИ (z-[60]: над конвертом, у якого z-50) */}
       <div
         role="group"
         aria-label="Language / Мова / Taal / Sprache"
-        className="fixed top-4 right-4 z-50 bg-white/80 backdrop-blur-md px-3 py-1.5 rounded-full shadow-xs border border-[#CBD5CC] flex gap-1.5 text-xs font-medium"
+        className="fixed top-4 right-4 z-[60] bg-white/80 backdrop-blur-md px-3 py-1.5 rounded-full shadow-xs border border-[#CBD5CC] flex gap-1.5 text-xs font-medium"
       >
         {[
           { code: 'ua', label: 'UA', name: 'Українська', htmlLang: 'uk' },
