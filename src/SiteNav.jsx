@@ -43,6 +43,19 @@ const translations = {
             rsvp: 'RSVP',
         },
     },
+    en: {
+        menu: 'Sections',
+        top: 'Back to top',
+        sections: {
+            program: 'Programme',
+            venue: 'Venue',
+            travel: 'Getting there',
+            dresscode: 'Dress code',
+            photos: 'Photos',
+            faq: 'FAQ',
+            rsvp: 'RSVP',
+        },
+    },
 };
 
 const prefersReducedMotion = () =>

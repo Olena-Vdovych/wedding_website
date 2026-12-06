@@ -81,6 +81,32 @@ const translations = {
             { name: 'Beach Hotel Katwijk', address: 'Badstraat 9', note: 'günstige Option, 200 m von der Promenade' },
         ],
     },
+    en: {
+        title: 'Getting there & where to stay',
+        getThere: 'Getting there',
+        carTitle: 'By car',
+        carText:
+            "It's about 35 km from Schiphol Airport and about 7 km from Leiden. Parking near the pavilion is described above (around €10 per day, please check the exact price on site).",
+        trainTitle: 'By train and bus',
+        trainText:
+            "Katwijk has no train station. Take the train to Leiden Centraal (about 15–20 minutes from Schiphol), then the R-net bus to Katwijk aan Zee, another 15–20 minutes or so. You'll find the latest route and timetable on 9292.nl.",
+        nightTitle: 'Heading home late',
+        nightText:
+            "The party goes on until midnight and night-time public transport from Katwijk is limited. Check the last connection in advance, or book a taxi or a place to stay nearby.",
+        stay: 'Where to stay',
+        stayIntro:
+            "July is high season on the coast, so it's best to book early. A few ideas close to the boulevard:",
+        stayMore:
+            "You'll find more options in Leiden (about 7 km) and in nearby Noordwijk. We aren't booking accommodation for guests, so please check availability and prices yourself.",
+        help: 'Need some advice? Give us a call:',
+        onMap: 'On the map',
+        hotels: [
+            { name: 'Hotel Noordzee', address: 'Boulevard 72', note: 'hotel by the beach' },
+            { name: 'Hotel Zee en Duin', address: 'Boulevard 5', note: 'hotel on the boulevard' },
+            { name: 'Steeds aan Zee', address: 'Koningin Wilhelminastraat 14', note: 'rooms and apartments in the centre, walking distance to the beach' },
+            { name: 'Beach Hotel Katwijk', address: 'Badstraat 9', note: 'budget option, 200 m from the boulevard' },
+        ],
+    },
 };
 
 const mapsLink = (hotel) =>

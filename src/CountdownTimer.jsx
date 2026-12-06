@@ -3,7 +3,8 @@ import React, { useState, useEffect } from 'react';
 const timerTranslations = {
     ua: { days: 'Днів', hours: 'Годин', minutes: 'Хвилин', seconds: 'Секунд' },
     nl: { days: 'Dagen', hours: 'Uren', minutes: 'Minuten', seconds: 'Seconden' },
-    de: { days: 'Tage', hours: 'Stunden', minutes: 'Minuten', seconds: 'Sekunden' }
+    de: { days: 'Tage', hours: 'Stunden', minutes: 'Minuten', seconds: 'Sekunden' },
+    en: { days: 'Days', hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds' }
 };
 
 // targetDate — момент у форматі ISO з часовим поясом (напр. EVENT.ceremonyUtc з config.js).

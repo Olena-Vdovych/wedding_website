@@ -107,6 +107,40 @@ const translations = {
             },
         ],
     },
+    en: {
+        title: 'Questions & answers',
+        items: [
+            {
+                id: 'dress',
+                q: 'What should I wear?',
+                a: "The style is Beach Boho Chic. The ceremony is on the sand, so it's best to leave your high heels at home: choose light fabrics and comfortable shoes. White, ivory and light cream shades are for the bride. Evenings by the sea get cooler, so bring a jumper or a shawl.",
+            },
+            {
+                id: 'schedule',
+                q: 'When does the celebration start and end?',
+                a: "Guests arrive at 13:30 on the terrace, and the ceremony on the beach starts at 14:00. Then congratulations, photos and drinks, and at 17:30 a festive beach BBQ. At 19:30 our evening guests join us, followed by the cake, the first dance and a party with snacks. At the end of the evening we all dance one dance together, and at 00:00 the celebration ends.",
+                aParty:
+                    "Evening guests arrive at 19:30. At 20:00 we cut the wedding cake, and at 20:30 the first dance opens the party, with snacks around 21:30, 22:15 and 23:00. At the end of the evening we all dance one dance together, and the celebration ends at 00:00.",
+            },
+            { id: 'travel', q: 'How do I get there and where can I stay?', a: 'Everything you need is in the “Getting there & where to stay” section above.' },
+            {
+                id: 'kids',
+                q: 'Can I bring my children?',
+                a: "We've decided to make our wedding an adults-only celebration, thank you for understanding. If your situation is a special one, just send us a message or give us a call:",
+                contact: true,
+            },
+            { id: 'food', q: "I'm vegetarian or have an allergy. What should I do?", a: "Just mention it in the wishes field of the RSVP form and we'll take care of it." },
+            { id: 'gifts', q: 'What can I give as a gift?', a: 'Having you with us is the best gift. If you would still like to give us something, a contribution in an envelope would mean a lot to us.' },
+            { id: 'photos', q: 'Where can I upload photos from the wedding?', a: 'Scan the QR code in the “Share your photos” section or tap “Upload photos”. We would love to see the day through your eyes.' },
+            { id: 'weather', q: 'What will the weather be like and what should I bring?', a: "This is the North Sea coast, so the weather and wind can change within an hour. Bring a light jacket or a jumper, sunglasses and sunscreen." },
+            {
+                id: 'change',
+                q: 'My plans have changed. What now?',
+                a: 'Please let us know as soon as possible. We need your reply in the RSVP form by {deadline}. If something has changed, just send us a message or give us a call:',
+                contact: true,
+            },
+        ],
+    },
 };
 
 export default function Faq({ lang = 'ua', isPartyOnly = false }) {

@@ -22,6 +22,12 @@ const translations = {
         button: 'Fotos hochladen',
         qrLabel: 'QR-Code zum Hochladen von Fotos in das gemeinsame Album',
     },
+    en: {
+        title: 'Share your photos',
+        text: 'Took some lovely shots at the party? Scan the QR code with your phone camera or tap the button and add your photos to our shared album. We would love to see the day through your eyes.',
+        button: 'Upload photos',
+        qrLabel: 'QR code for uploading photos to the shared album',
+    },
 };
 
 export default function PhotoShare({ lang = 'ua' }) {

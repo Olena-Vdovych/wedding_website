@@ -24,6 +24,13 @@ const texts = {
         google: 'Google Kalender',
         ics: 'Apple / Outlook (.ics)',
     },
+    en: {
+        title: 'Wedding of Dennis & Olena',
+        description: 'Beach Boho Wedding. Guests arrive at 13:30, ceremony at 14:00.',
+        descriptionParty: 'Beach Boho Wedding. Evening guests arrive at 19:30.',
+        google: 'Google Calendar',
+        ics: 'Apple / Outlook (.ics)',
+    },
 };
 
 // 2027-07-10T12:00:00Z -> 20270710T120000Z

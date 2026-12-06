@@ -79,6 +79,31 @@ const translations = {
         sendingBtn: "Wird gesendet...",
         successMsg: "Vielen Dank! Deine Antwort wurde erfolgreich gesendet ❤️",
         errorMsg: "Die Antwort konnte nicht gesendet werden. Prüft eure Internetverbindung und versucht es noch einmal oder meldet euch bei uns:"
+    },
+    en: {
+        title: "Will you join us?",
+        subtitle: (date) => `Please let us know by ${date}`,
+        nameLabel: "Your full name (main guest)",
+        namePlaceholder: "e.g. John Smith",
+        attendingLabel: "Will you be there?",
+        attendingYes: "Yes, I'll be there!",
+        attendingNo: "Sadly, I can't make it",
+        adultsLabel: "Total number of adults",
+        guestNameLabel: "Name of the guest coming with you",
+        guestNamePlaceholder: "e.g. Emma Smith",
+        childFreeNote: "We love little ones, but we've decided to make our wedding an adults-only celebration, so we kindly ask you to come without children. Thank you for understanding! If your situation is a special one, just send us a message or give us a call and we'll talk it through 🤍",
+        childFreeContact: "Get in touch:",
+        closedTitle: "RSVPs are now closed",
+        closedText: "Haven't replied yet or have your plans changed? Just send us a message or give us a call:",
+        adultsMinus: "Fewer adults",
+        adultsPlus: "More adults",
+        dietLabelFull: "Dietary needs, allergies or special requests (optional)",
+        dietLabelParty: "Drink preferences or allergies (optional)",
+        dietPlaceholder: "e.g. vegetarian, gluten-free, nut allergy...",
+        submitBtn: "Send",
+        sendingBtn: "Sending...",
+        successMsg: "Thank you! Your reply has been sent ❤️",
+        errorMsg: "Your reply couldn't be sent. Please check your internet connection and try again, or get in touch with us:"
     }
 };
 

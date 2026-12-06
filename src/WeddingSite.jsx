@@ -29,6 +29,7 @@ import CalendarButton from "./CalendarButton";
 import SiteNav from "./SiteNav";
 import CountdownTimer from "./CountdownTimer";
 import { EVENT } from "./config";
+import { tr, HTML_LANG } from "./i18n";
 
 const translations = {
   ua: {
@@ -93,6 +94,27 @@ const translations = {
     dressCodeTitle: "Dresscode & Palette",
     dressCodeText:
       "Stil: Beach Boho Chic. Da die Zeremonie direkt am Strand stattfindet, lasst die Stöckelschuhe bitte zu Hause! Wählt luftige Stoffe und bequeme Schuhe.",
+  },
+  en: {
+    names: "Dennis & Olena",
+    scrollDown: "Scroll down",
+    date: "10 July 2027",
+    location: "Katwijk aan Zee, the Netherlands",
+    storyTitle: "How it all began",
+    storyText:
+      "Sometimes fate chooses the most unexpected paths to bring together the hearts of a Ukrainian woman and a Dutchman. We found our home in each other. And there is no greater joy for us than gathering our dearest people on the salty North Sea coast to begin a new chapter of our lives together.",
+    programTitle: "The Day's Programme",
+    locationTitle: "Venue & Parking",
+    venueName: "Beach pavilion «Surf en Beach»",
+    venueAddress: "Katwijk aan Zee, the Netherlands",
+    parkingTitle: "Parking",
+    parkingText:
+      "We recommend the underground car park right by the beach: Parkeergarage Boulevard Zeezijde. From there it's just a few minutes' walk to the pavilion.",
+    googleMapsBtn: "Open in Google Maps",
+    calendarBtn: "Add to calendar",
+    dressCodeTitle: "Dress code & Palette",
+    dressCodeText:
+      "Style: Beach Boho Chic. The ceremony takes place right on the sand, so please leave your high heels at home! Choose light fabrics and comfortable shoes.",
   }
 };
 
@@ -104,7 +126,7 @@ const colors = [
   { name: "Dusty Beige", hex: "bg-[#C2B29F]" }
 ];
 
-export default function WeddingSite({ lang = "ua", setLang }) {
+export default function WeddingSite({ lang = "ua" }) {
   const t = translations[lang] || translations.ua;
   const searchParams = new URLSearchParams(window.location.search);
   const isPartyOnly = searchParams.get('type') === 'party';
@@ -204,7 +226,7 @@ export default function WeddingSite({ lang = "ua", setLang }) {
           <div className="relative w-full aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl border-[8px] md:border-[12px] border-white bg-white group transform transition-all duration-700 hover:scale-[1.02]">
             <img
               src={couplePhoto}
-              alt={lang === 'de' ? 'Foto von Dennis und Olena' : lang === 'nl' ? 'Foto van Dennis en Olena' : 'Фото: Денніс і Олена'}
+              alt={tr(lang, { ua: 'Фото: Денніс і Олена', nl: 'Foto van Dennis en Olena', de: 'Foto von Dennis und Olena', en: 'Photo of Dennis and Olena' })}
               className="w-full h-full object-cover object-center scale-125 md:scale-125 transform transition-transform duration-1000 group-hover:scale-130"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#2C352B]/30 via-transparent to-transparent pointer-events-none"></div>
@@ -256,11 +278,12 @@ export default function WeddingSite({ lang = "ua", setLang }) {
               <Clock size={24} className="text-[#556652] animate-spin-slow" /> {t.programTitle}
             </h2>
             <p className="text-center text-xs text-gray-600 font-light -mt-8 mb-12">
-              {lang === "de"
-                ? "Voraussichtlicher Ablauf, die Zeiten können sich leicht verschieben."
-                : lang === "nl"
-                  ? "Indicatief programma, tijden kunnen iets verschuiven."
-                  : "Орієнтовний розклад, час може трохи змінитися."}
+              {tr(lang, {
+                ua: "Орієнтовний розклад, час може трохи змінитися.",
+                nl: "Indicatief programma, tijden kunnen iets verschuiven.",
+                de: "Voraussichtlicher Ablauf, die Zeiten können sich leicht verschieben.",
+                en: "Approximate schedule, times may shift a little.",
+              })}
             </p>
 
             <div className="relative border-l-2 border-[#CBD5CC] ml-6 md:ml-32 space-y-10">
@@ -269,81 +292,83 @@ export default function WeddingSite({ lang = "ua", setLang }) {
               {[
                 {
                   time: "13:30",
-                  title: lang === "de" ? "Empfang der Gäste" : lang === "nl" ? "Ontvangst van gasten" : "Збір гостей на терасі",
+                  title: tr(lang, { ua: "Збір гостей на терасі", nl: "Ontvangst van gasten", de: "Empfang der Gäste", en: "Welcome drinks on the terrace" }),
                   icon: GlassWater,
                   forPartyOnly: false
                 },
                 {
                   time: "14:00",
-                  title: lang === "de" ? "Hochzeitszeremonie am Strand" : lang === "nl" ? "Huwelijksceremonie op het strand" : "Весільна церемонія на піску",
+                  title: tr(lang, { ua: "Весільна церемонія на піску", nl: "Huwelijksceremonie op het strand", de: "Hochzeitszeremonie am Strand", en: "Wedding ceremony on the beach" }),
                   icon: Heart,
                   forPartyOnly: false
                 },
                 {
                   time: "15:00",
-                  title: lang === "de" ? "Glückwünsche, Fotos & Borrel" : lang === "nl" ? "Felicitaties, foto's & Borrel" : "Привітання, спільні фото & Borrel",
+                  title: tr(lang, { ua: "Привітання, спільні фото & Borrel", nl: "Felicitaties, foto's & Borrel", de: "Glückwünsche, Fotos & Borrel", en: "Congratulations, photos & drinks" }),
                   icon: Camera,
                   forPartyOnly: false
                 },
                 {
                   time: "17:30",
-                  title: lang === "de" ? "Festliches Strand-BBQ" : lang === "nl" ? "Feestelijk Beach BBQ" : "Святковий Beach BBQ",
+                  title: tr(lang, { ua: "Святковий Beach BBQ", nl: "Feestelijk Beach BBQ", de: "Festliches Strand-BBQ", en: "Festive beach BBQ" }),
                   icon: Utensils,
                   forPartyOnly: false
                 },
                 {
                   time: "19:30",
-                  title: lang === "de" ? "Empfang der Abendgäste" : lang === "nl" ? "Ontvangst avondgasten" : "Збір вечірніх гостей",
+                  title: tr(lang, { ua: "Збір вечірніх гостей", nl: "Ontvangst avondgasten", de: "Empfang der Abendgäste", en: "Evening guests arrive" }),
                   icon: Users,
                   forPartyOnly: true
                 },
                 {
                   time: "20:00",
-                  title: lang === "de" ? "Anschnitt der Hochzeitstorte" : lang === "nl" ? "Aansnijden van de bruidstaart" : "Урочистий торт",
+                  title: tr(lang, { ua: "Урочистий торт", nl: "Aansnijden van de bruidstaart", de: "Anschnitt der Hochzeitstorte", en: "Cutting the wedding cake" }),
                   icon: Cake,
                   forPartyOnly: true
                 },
                 {
                   time: "20:30",
-                  title: lang === "de" ? "Eröffnungstanz & Party" : lang === "nl" ? "Openingsdans & Feest" : "Перший танець & Вечірка",
+                  title: tr(lang, { ua: "Перший танець & Вечірка", nl: "Openingsdans & Feest", de: "Eröffnungstanz & Party", en: "First dance & party" }),
                   icon: Music,
                   forPartyOnly: true
                 },
                 {
                   time: "21:30",
                   approx: true,
-                  title: lang === "de" ? "Abendsnacks" : lang === "nl" ? "Avondhapjes" : "Вечірні закуски",
-                  note: lang === "de" ? "Ungefähr um 21:30, 22:15 und 23:00 Uhr." : lang === "nl" ? "Ongeveer om 21:30, 22:15 en 23:00 uur." : "Приблизно о 21:30, 22:15 та 23:00.",
+                  title: tr(lang, { ua: "Вечірні закуски", nl: "Avondhapjes", de: "Abendsnacks", en: "Late-night snacks" }),
+                  note: tr(lang, { ua: "Приблизно о 21:30, 22:15 та 23:00.", nl: "Ongeveer om 21:30, 22:15 en 23:00 uur.", de: "Ungefähr um 21:30, 22:15 und 23:00 Uhr.", en: "Around 21:30, 22:15 and 23:00." }),
                   icon: Utensils,
                   forPartyOnly: true
                 },
                 {
                   time: "23:10",
                   approx: true,
-                  title: lang === "de" ? "20 Minuten Hardcore für Dennis" : lang === "nl" ? "20 minuten hardcore voor Dennis" : "20 хвилин hardcore для Dennis",
-                  note: lang === "de"
-                    ? "Extra für Dennis: Am Ende der Party gibt es 20 Minuten Hardcore. Tanzt mit oder gönnt euch eine kleine Pause, ihr entscheidet."
-                    : lang === "nl"
-                      ? "Speciaal voor Dennis: aan het eind van het feest 20 minuten hardcore. Doe mee of neem even een pauze, jullie kiezen."
-                      : "Спеціально для Dennis: наприкінці вечірки 20 хвилин hardcore. Приєднуйтесь або перепочиньте з напоєм, вибір за вами.",
+                  title: tr(lang, { ua: "20 хвилин hardcore для Dennis", nl: "20 minuten hardcore voor Dennis", de: "20 Minuten Hardcore für Dennis", en: "20 minutes of hardcore for Dennis" }),
+                  note: tr(lang, {
+                    ua: "Спеціально для Dennis: наприкінці вечірки 20 хвилин hardcore. Приєднуйтесь або перепочиньте з напоєм, вибір за вами.",
+                    nl: "Speciaal voor Dennis: aan het eind van het feest 20 minuten hardcore. Doe mee of neem even een pauze, jullie kiezen.",
+                    de: "Extra für Dennis: Am Ende der Party gibt es 20 Minuten Hardcore. Tanzt mit oder gönnt euch eine kleine Pause, ihr entscheidet.",
+                    en: "Especially for Dennis: at the end of the party, 20 minutes of hardcore. Join in on the dance floor or take a little break with a drink, it's up to you.",
+                  }),
                   icon: Music,
                   forPartyOnly: true
                 },
                 {
                   time: "23:30",
                   approx: true,
-                  title: lang === "de" ? "Gemeinsamer Tanz der beiden Familien" : lang === "nl" ? "Gezamenlijke dans van twee families" : "Спільний танець двох родин",
-                  note: lang === "de"
-                    ? "Nach ukrainischer Hochzeitstradition tanzen wir alle zusammen einen gemeinsamen Tanz als Symbol für die Verbindung zweier Familien und verschiedener Länder."
-                    : lang === "nl"
-                      ? "Volgens de Oekraïense huwelijkstraditie dansen we allemaal samen een gezamenlijke dans, als symbool van de verbinding tussen twee families en verschillende landen."
-                      : "За українською весільною традицією всі разом танцюємо спільний танець як символ обʼєднання двох родин і різних країн.",
+                  title: tr(lang, { ua: "Спільний танець двох родин", nl: "Gezamenlijke dans van twee families", de: "Gemeinsamer Tanz der beiden Familien", en: "A dance for both families" }),
+                  note: tr(lang, {
+                    ua: "За українською весільною традицією всі разом танцюємо спільний танець як символ обʼєднання двох родин і різних країн.",
+                    nl: "Volgens de Oekraïense huwelijkstraditie dansen we allemaal samen een gezamenlijke dans, als symbool van de verbinding tussen twee families en verschillende landen.",
+                    de: "Nach ukrainischer Hochzeitstradition tanzen wir alle zusammen einen gemeinsamen Tanz als Symbol für die Verbindung zweier Familien und verschiedener Länder.",
+                    en: "Following a Ukrainian wedding tradition, we all dance one dance together, as a symbol of two families and different countries coming together.",
+                  }),
                   icon: Sparkles,
                   forPartyOnly: true
                 },
                 {
                   time: "00:00",
-                  title: lang === "de" ? "Abschluss der Feier" : lang === "nl" ? "Afsluiting van de feest" : "Завершення святкування",
+                  title: tr(lang, { ua: "Завершення святкування", nl: "Afsluiting van de feest", de: "Abschluss der Feier", en: "End of the celebration" }),
                   icon: Clock,
                   forPartyOnly: true
                 }
@@ -406,7 +431,7 @@ export default function WeddingSite({ lang = "ua", setLang }) {
 
               <div className="flex flex-col sm:flex-row gap-3 pt-2">
                 <a
-                  href={`https://www.google.com/maps/search/?api=1&query=Strandpaviljoen+Surf+en+Beach+Katwijk&hl=${lang === 'de' ? 'de' : lang === 'nl' ? 'nl' : 'uk'}`}
+                  href={`https://www.google.com/maps/search/?api=1&query=Strandpaviljoen+Surf+en+Beach+Katwijk&hl=${HTML_LANG[lang]}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 bg-white text-[#2C352B] border border-[#CBD5CC] px-5 py-3 rounded-full text-xs font-medium uppercase tracking-wider hover:bg-[#F4F6F4] hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 shadow-xs"
@@ -421,8 +446,8 @@ export default function WeddingSite({ lang = "ua", setLang }) {
 
             <div className="w-full aspect-video md:aspect-square rounded-2xl overflow-hidden shadow-lg border-4 border-white hover:shadow-2xl transition-shadow">
               <iframe
-                title={lang === 'de' ? 'Karte: Surf en Beach, Katwijk aan Zee' : lang === 'nl' ? 'Kaart: Surf en Beach, Katwijk aan Zee' : 'Карта: Surf en Beach, Katwijk aan Zee'}
-                src={`https://www.google.com/maps?q=Strandpaviljoen+Surf+en+Beach+Katwijk&output=embed&hl=${lang === 'de' ? 'de' : lang === 'nl' ? 'nl' : 'uk'}`}
+                title={tr(lang, { ua: 'Карта: Surf en Beach, Katwijk aan Zee', nl: 'Kaart: Surf en Beach, Katwijk aan Zee', de: 'Karte: Surf en Beach, Katwijk aan Zee', en: 'Map: Surf en Beach, Katwijk aan Zee' })}
+                src={`https://www.google.com/maps?q=Strandpaviljoen+Surf+en+Beach+Katwijk&output=embed&hl=${HTML_LANG[lang]}`}
                 className="w-full h-full border-0 grayscale-[15%] contrast-[95%]"
                 allowFullScreen=""
                 loading="lazy"
@@ -475,12 +500,12 @@ export default function WeddingSite({ lang = "ua", setLang }) {
           <div className="mt-10 p-6 bg-white/90 rounded-2xl border border-[#E2E8E1] max-w-lg mx-auto shadow-xs relative overflow-hidden group hover:shadow-md transition-shadow">
             <div className="absolute top-0 left-0 w-1.5 h-full bg-[#8A9A86]" />
             <p className="text-sm text-[#2C352B] font-normal leading-relaxed text-center">
-              {lang === 'nl'
-                ? "Verzoek van de bruid: laat wit, ivory en lichte crèmetinten alsjeblieft exclusief voor de bruid 🤍"
-                : lang === 'de'
-                  ? "Bitte der Braut: Bitte überlasst Weiß, Ivory und helle Cremetöne ausschließlich der Braut 🤍"
-                  : "Прохання від нареченої: будь ласка, залишіть білий, айворі (Ivory) та світло-кремові відтінки виключно для головної героїні свята 🤍"
-              }
+              {tr(lang, {
+                ua: "Прохання від нареченої: будь ласка, залишіть білий, айворі (Ivory) та світло-кремові відтінки виключно для головної героїні свята 🤍",
+                nl: "Verzoek van de bruid: laat wit, ivory en lichte crèmetinten alsjeblieft exclusief voor de bruid 🤍",
+                de: "Bitte der Braut: Bitte überlasst Weiß, Ivory und helle Cremetöne ausschließlich der Braut 🤍",
+                en: "A little wish from the bride: please leave white, ivory and light cream shades for the bride only 🤍",
+              })}
             </p>
           </div>
         </section>
@@ -517,17 +542,17 @@ export default function WeddingSite({ lang = "ua", setLang }) {
           </div>
 
           <h3 className="text-2xl font-serif text-[#2C352B]">
-            {lang === 'nl' ? 'Cadeautip' : lang === 'de' ? 'Geschenkwunsch' : 'Побажання щодо подарунків'}
+            {tr(lang, { ua: 'Побажання щодо подарунків', nl: 'Cadeautip', de: 'Geschenkwunsch', en: 'Gifts' })}
           </h3>
 
           {/* Текст без стандартного кольорового емодзі 💌 */}
           <p className="text-xs md:text-sm text-gray-600 font-light leading-relaxed max-w-lg mx-auto">
-            {lang === 'nl'
-              ? 'Jullie aanwezigheid op onze bruiloft is voor ons het mooiste cadeau! Mochten jullie ons toch een cadeau willen geven, dan stellen wij een bijdrage in een enveloppe voor onze toekomst erg op prijs.'
-              : lang === 'de'
-                ? 'Eure Anwesenheit ist für uns das größte Geschenk! Wenn ihr uns dennoch eine Freude machen möchtet, freuen wir uns über einen Beitrag in einem Umschlag für unsere gemeinsame Zukunft.'
-                : 'Ваша присутність — це найбільший подарунок для нас! Якщо ви бажаєте привітати нас подарунком, ми будемо щиро вдячні за внесок у конверті в наш сімейний бюджет та майбутні подорожі.'
-            }
+            {tr(lang, {
+              ua: 'Ваша присутність — це найбільший подарунок для нас! Якщо ви бажаєте привітати нас подарунком, ми будемо щиро вдячні за внесок у конверті в наш сімейний бюджет та майбутні подорожі.',
+              nl: 'Jullie aanwezigheid op onze bruiloft is voor ons het mooiste cadeau! Mochten jullie ons toch een cadeau willen geven, dan stellen wij een bijdrage in een enveloppe voor onze toekomst erg op prijs.',
+              de: 'Eure Anwesenheit ist für uns das größte Geschenk! Wenn ihr uns dennoch eine Freude machen möchtet, freuen wir uns über einen Beitrag in einem Umschlag für unsere gemeinsame Zukunft.',
+              en: 'Having you with us is the greatest gift of all! If you would still like to give us something, a contribution in an envelope towards our future together would mean a lot to us.',
+            })}
           </p>
         </section>
       </ScrollReveal>

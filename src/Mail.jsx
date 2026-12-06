@@ -26,6 +26,13 @@ function MailScreen({ onOpen, lang = "ua" }) {
       clickText: "Klicken zum Öffnen",
       forGuest: "Für",
     },
+    en: {
+      invitation: "Wedding invitation",
+      names: "Dennis & Olena",
+      date: "10 July 2027",
+      clickText: "Tap to open",
+      forGuest: "For",
+    },
   };
 
   const t = text[lang] || text.ua;
