@@ -728,3 +728,119 @@
     opacity: 1;
     transform: none;
 }
+
+/* ===================== ДРЕСКОД: МОРСЬКІ КАМІНЦІ (PalettePebbles.jsx) ===================== */
+.pebble-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.pebble {
+    position: relative;
+    display: block;
+    width: 3rem;
+    height: 2.8rem;
+    overflow: hidden;
+    /* обʼєм: світла пляма зверху-зліва, тінь знизу-справа, зернистість каменю */
+    background:
+        radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.55), transparent 38%),
+        radial-gradient(circle at 70% 80%, rgba(0, 0, 0, 0.22), transparent 55%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .18 0 0 0 0 .15 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+        var(--c);
+    box-shadow: 0 8px 12px -6px rgba(44, 53, 43, 0.45), inset 0 -3px 6px rgba(0, 0, 0, 0.12);
+    opacity: 0;
+    transform: translateY(22px) scale(0.8);
+    transition: transform 1s cubic-bezier(0.3, 1.4, 0.5, 1), opacity 0.6s ease;
+    transition-delay: calc(var(--i) * 0.1s);
+}
+
+@media (min-width: 640px) {
+    .pebble {
+        width: 3.75rem;
+        height: 3.5rem;
+    }
+}
+
+/* відблиск, що пробігає по камінцю */
+.pebble::after {
+    content: "";
+    position: absolute;
+    top: -30%;
+    left: -60%;
+    width: 40%;
+    height: 160%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    transform: rotate(20deg);
+    opacity: 0;
+}
+
+.pebble-item.is-in .pebble {
+    opacity: 1;
+    transform: none;
+}
+
+.pebble-item.is-in .pebble::after {
+    animation: pebbleShine 1.2s ease forwards;
+    animation-delay: calc(0.9s + var(--i) * 0.15s);
+}
+
+/* наведення мишкою — камінець трохи піднімається */
+@media (hover: hover) {
+    .pebble-item.is-in:hover .pebble {
+        transform: translateY(-5px) rotate(-6deg);
+        transition-duration: 0.4s;
+        transition-delay: 0s;
+    }
+}
+
+/* дотик — підстрибує і знову блищить */
+.pebble-item.is-in .pebble.is-tapped {
+    animation: pebbleHop 0.6s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.pebble-item.is-in .pebble.is-tapped::after {
+    animation: pebbleShine 0.9s ease forwards;
+    animation-delay: 0s;
+}
+
+/* коло на воді від дотику */
+.pebble-ripple {
+    position: absolute;
+    left: 50%;
+    top: 1.4rem;
+    width: 10px;
+    height: 10px;
+    margin: -5px;
+    border-radius: 50%;
+    border: 1.5px solid var(--c);
+    pointer-events: none;
+    animation: pebbleRipple 0.9s ease-out forwards;
+}
+
+@media (min-width: 640px) {
+    .pebble-ripple {
+        top: 1.75rem;
+    }
+}
+
+@keyframes pebbleShine {
+    0% { left: -60%; opacity: 1; }
+    100% { left: 130%; opacity: 1; }
+}
+
+@keyframes pebbleHop {
+    40% { transform: translateY(-8px) rotate(-6deg); }
+}
+
+@keyframes pebbleRipple {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(9); opacity: 0; }
+}

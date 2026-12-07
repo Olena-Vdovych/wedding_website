@@ -30,6 +30,7 @@ import SiteNav from "./SiteNav";
 import CountdownTimer from "./CountdownTimer";
 import RouteMap from "./RouteMap";
 import PhotoStory from "./PhotoStory";
+import PalettePebbles from "./PalettePebbles";
 import Butterfly from "./Butterfly";
 import { EVENT } from "./config";
 import { tr, HTML_LANG } from "./i18n";
@@ -123,11 +124,11 @@ const translations = {
 
 // Палітра дрес-коду: назва кожною мовою + клас кольору фону
 const colors = [
-  { name: { ua: "Шавлієвий", nl: "Saliegroen", de: "Salbeigrün", en: "Sage Green" }, bg: "bg-[#8A9A86]" },
-  { name: { ua: "Пісочний", nl: "Zandbeige", de: "Sandbeige", en: "Sand Beige" }, bg: "bg-[#D8C2A8]" },
-  { name: { ua: "Оливковий", nl: "Zacht olijf", de: "Sanftes Oliv", en: "Soft Olive" }, bg: "bg-[#71826D]" },
-  { name: { ua: "Льняний", nl: "Warm linnen", de: "Warmes Leinen", en: "Warm Linen" }, bg: "bg-[#E2D8C9]" },
-  { name: { ua: "Димчастий беж", nl: "Stoffig beige", de: "Staubbeige", en: "Dusty Beige" }, bg: "bg-[#C2B29F]" }
+  { name: { ua: "Шавлієвий", nl: "Saliegroen", de: "Salbeigrün", en: "Sage Green" }, hex: "#8A9A86" },
+  { name: { ua: "Пісочний", nl: "Zandbeige", de: "Sandbeige", en: "Sand Beige" }, hex: "#D8C2A8" },
+  { name: { ua: "Оливковий", nl: "Zacht olijf", de: "Sanftes Oliv", en: "Soft Olive" }, hex: "#71826D" },
+  { name: { ua: "Льняний", nl: "Warm linnen", de: "Warmes Leinen", en: "Warm Linen" }, hex: "#E2D8C9" },
+  { name: { ua: "Димчастий беж", nl: "Stoffig beige", de: "Staubbeige", en: "Dusty Beige" }, hex: "#C2B29F" }
 ];
 
 export default function WeddingSite({ lang = "ua" }) {
@@ -364,14 +365,6 @@ export default function WeddingSite({ lang = "ua" }) {
                   forPartyOnly: true
                 },
                 {
-                  time: "21:30",
-                  approx: true,
-                  title: tr(lang, { ua: "Вечірні закуски", nl: "Avondhapjes", de: "Abendsnacks", en: "Late-night snacks" }),
-                  note: tr(lang, { ua: "Приблизно о 21:30, 22:15 та 23:00.", nl: "Ongeveer om 21:30, 22:15 en 23:00 uur.", de: "Ungefähr um 21:30, 22:15 und 23:00 Uhr.", en: "Around 21:30, 22:15 and 23:00." }),
-                  icon: Utensils,
-                  forPartyOnly: true
-                },
-                {
                   time: "23:10",
                   approx: true,
                   title: tr(lang, { ua: "20 хвилин hardcore для Денніса", nl: "20 minuten hardcore voor Dennis", de: "20 Minuten Hardcore für Dennis", en: "20 minutes of hardcore for Dennis" }),
@@ -385,7 +378,7 @@ export default function WeddingSite({ lang = "ua" }) {
                   forPartyOnly: true
                 },
                 {
-                  time: "23:30",
+                  time: "23:45",
                   approx: true,
                   title: tr(lang, { ua: "Спільний танець двох родин", nl: "Gezamenlijke dans van de twee families", de: "Gemeinsamer Tanz der beiden Familien", en: "A dance for both families" }),
                   note: tr(lang, {
@@ -506,26 +499,7 @@ export default function WeddingSite({ lang = "ua" }) {
           </p>
 
           {/* Палітра кольорів */}
-          <div className="flex justify-center items-center gap-3 md:gap-6 flex-nowrap pt-2 max-w-full overflow-x-auto px-2">
-            {colors.map((color, index) => (
-              <div key={index} className="flex flex-col items-center gap-1.5 flex-shrink-0">
-                <div
-                  className={`w-11 h-11 sm:w-14 sm:h-14 rounded-full relative overflow-hidden shadow-sm transform hover:scale-110 transition duration-300 border border-[#E6D5BC] ${color.bg}`}
-                >
-                  <div
-                    className="absolute inset-0 opacity-40 mix-blend-overlay bg-repeat"
-                    style={{
-                      backgroundImage:
-                        'repeating-linear-gradient(0deg, rgba(255,255,255,0.5) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(0,0,0,0.14) 0 1px, transparent 1px 3px)'
-                    }}
-                  />
-                </div>
-                <span className="text-[10px] sm:text-xs tracking-tight text-gray-600 text-center leading-tight max-w-[4.5rem] sm:max-w-none">
-                  {tr(lang, color.name)}
-                </span>
-              </div>
-            ))}
-          </div>
+          <PalettePebbles colors={colors} lang={lang} />
 
           {/* Прохання від нареченої з оновленою тонкою акцентною лінією */}
           <div className="mt-10 p-6 bg-white/90 rounded-2xl border border-[#E2E8E1] max-w-lg mx-auto shadow-xs relative overflow-hidden group hover:shadow-md transition-shadow">

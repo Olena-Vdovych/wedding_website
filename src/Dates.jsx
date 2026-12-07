@@ -1,6 +1,6 @@
 import { RSVP_DEADLINE } from './config';
 
-// Форматує дедлайн мовою гостя: «1 травня 2027 року», «1 mei 2027», «1. Mai 2027», «1 May 2027»
+// Форматує дедлайн мовою гостя: «1 червня 2027 року», «1 juni 2027», «1. Juni 2027», «1 June 2027»
 export const formatDeadline = (lang) => {
     const date = new Date(`${RSVP_DEADLINE}T12:00:00`);
     const options = { day: 'numeric', month: 'long', year: 'numeric' };
