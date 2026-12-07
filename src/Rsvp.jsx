@@ -5,7 +5,8 @@ import CalendarButton from './CalendarButton';
 import Confetti from './Confetti';
 import Butterfly from './Butterfly';
 import { formatDeadline, isDeadlinePassed } from './Dates';
-import { getGuestName } from './Guest';
+import { getGuestName, getSeats, getKids, getGuestId } from './Guest';
+import { RSVP_KIDS_ENTRY } from './config';
 
 const translations = {
     ua: {
@@ -21,6 +22,13 @@ const translations = {
         guestNamePlaceholder: "напр. Олена Шевченко",
         childFreeNote: "Ми дуже любимо маленьких гостей, але вирішили зробити наше весілля святом лише для дорослих, тому просимо вас прийти без дітей. Дякуємо за розуміння! Якщо у вас особлива ситуація, будь ласка, напишіть або зателефонуйте нам — ми обовʼязково все обговоримо 🤍",
         childFreeContact: "Звʼязатися з нами:",
+        kidsNote: "Ваших діток ми теж щиро чекаємо! Будь ласка, вкажіть нижче, хто з дітей буде з вами, щоб ми все для них підготували 🤍",
+        kidsLabel: "Кількість дітей",
+        kidsMinus: "Зменшити кількість дітей",
+        kidsPlus: "Збільшити кількість дітей",
+        kidNameLabel: "Імʼя дитини",
+        kidNamePlaceholder: "напр. Софійка",
+        kidAgeLabel: "Вік, років",
         closedTitle: "Прийом відповідей завершено",
         closedText: "Якщо ви ще не встигли відповісти або у вас змінились плани, будь ласка, напишіть або зателефонуйте нам:",
         adultsMinus: "Зменшити кількість дорослих",
@@ -49,6 +57,13 @@ const translations = {
         guestNamePlaceholder: "bijv. Anna de Vries",
         childFreeNote: "Wij zijn dol op de kleintjes, maar hebben ervoor gekozen om onze bruiloft een feest voor alleen volwassenen te maken. Daarom vragen we je om zonder kinderen te komen. Bedankt voor je begrip! Heb je een bijzondere situatie? Stuur of bel ons gerust, dan bespreken we het zeker samen 🤍",
         childFreeContact: "Contact:",
+        kidsNote: "Je kinderen zijn ook van harte welkom! Laat hieronder weten welke kinderen er meekomen, dan zorgen wij dat alles voor ze klaarstaat 🤍",
+        kidsLabel: "Aantal kinderen",
+        kidsMinus: "Minder kinderen",
+        kidsPlus: "Meer kinderen",
+        kidNameLabel: "Naam van het kind",
+        kidNamePlaceholder: "bijv. Sophie",
+        kidAgeLabel: "Leeftijd (jaar)",
         closedTitle: "Aanmelden is gesloten",
         closedText: "Heb je nog niet gereageerd of zijn je plannen veranderd? Stuur of bel ons gerust:",
         adultsMinus: "Minder volwassenen",
@@ -77,6 +92,13 @@ const translations = {
         guestNamePlaceholder: "z. B. Erika Mustermann",
         childFreeNote: "Wir lieben die Kleinen, haben uns aber entschieden, unsere Hochzeit nur für Erwachsene zu feiern, und bitten euch deshalb, ohne Kinder zu kommen. Danke für euer Verständnis! Habt ihr eine besondere Situation? Schreibt oder ruft uns einfach an – wir besprechen alles gern mit euch 🤍",
         childFreeContact: "Kontakt:",
+        kidsNote: "Eure Kinder sind bei uns natürlich herzlich willkommen! Bitte gebt unten an, welche Kinder mitkommen, damit wir alles für sie vorbereiten können 🤍",
+        kidsLabel: "Anzahl der Kinder",
+        kidsMinus: "Weniger Kinder",
+        kidsPlus: "Mehr Kinder",
+        kidNameLabel: "Name des Kindes",
+        kidNamePlaceholder: "z. B. Sophie",
+        kidAgeLabel: "Alter (Jahre)",
         closedTitle: "Die Anmeldung ist geschlossen",
         closedText: "Habt ihr noch nicht geantwortet oder haben sich eure Pläne geändert? Schreibt oder ruft uns einfach an:",
         adultsMinus: "Weniger Erwachsene",
@@ -105,6 +127,13 @@ const translations = {
         guestNamePlaceholder: "e.g. Emma Smith",
         childFreeNote: "We love little ones, but we've decided to make our wedding an adults-only celebration, so we kindly ask you to come without children. Thank you for understanding! If your situation is a special one, just send us a message or give us a call and we'll talk it through 🤍",
         childFreeContact: "Get in touch:",
+        kidsNote: "Your little ones are warmly invited too! Please let us know below which children are coming, so we can have everything ready for them 🤍",
+        kidsLabel: "Number of children",
+        kidsMinus: "Fewer children",
+        kidsPlus: "More children",
+        kidNameLabel: "Child's name",
+        kidNamePlaceholder: "e.g. Sophie",
+        kidAgeLabel: "Age (years)",
         closedTitle: "RSVPs are now closed",
         closedText: "Haven't replied yet or have your plans changed? Just send us a message or give us a call:",
         adultsMinus: "Fewer adults",
@@ -127,12 +156,20 @@ export default function Rsvp({ lang = 'ua' }) {
 
     const searchParams = new URLSearchParams(window.location.search);
     const isPartyOnly = searchParams.get('type') === 'party';
+    // Скільки дорослих запрошено за цим посиланням (?seats=2); без параметра — 1, і лічильника у формі немає
+    const seats = getSeats();
+    // Скільки дітей запрошено за цим посиланням (?kids=2); без параметра — 0, і гість бачить прохання прийти без дітей
+    const kidsInvited = getKids();
+    // Номер гостя з таблиці (?id=g001) — щоб таблиця знайшла саме його відповідь
+    const guestId = getGuestId();
 
     const [formData, setFormData] = useState({
         mainName: getGuestName(),
         attending: 'yes',
         adultsCount: 1,
         additionalAdults: [],
+        // Діти: за замовчуванням — усі запрошені діти; гість може зменшити кількість
+        kids: Array.from({ length: kidsInvited }, () => ({ name: '', age: '' })),
         dietary: ''
     });
 
@@ -149,7 +186,7 @@ export default function Rsvp({ lang = 'ua' }) {
     }, [submitted]);
 
     const handleAdultsCountChange = (count) => {
-        const newCount = Math.max(1, count);
+        const newCount = Math.min(seats, Math.max(1, count));
         const currentAdditional = [...formData.additionalAdults];
 
         if (newCount - 1 > currentAdditional.length) {
@@ -165,6 +202,18 @@ export default function Rsvp({ lang = 'ua' }) {
             adultsCount: newCount,
             additionalAdults: currentAdditional
         });
+    };
+
+    const handleKidsCountChange = (count) => {
+        const newCount = Math.min(kidsInvited, Math.max(0, count));
+        const kids = formData.kids.slice(0, newCount);
+        while (kids.length < newCount) kids.push({ name: '', age: '' });
+        setFormData({ ...formData, kids });
+    };
+
+    const handleKidChange = (index, field, value) => {
+        const kids = formData.kids.map((kid, i) => (i === index ? { ...kid, [field]: value } : kid));
+        setFormData({ ...formData, kids });
     };
 
     const handleAdditionalAdultChange = (index, value) => {
@@ -189,15 +238,24 @@ export default function Rsvp({ lang = 'ua' }) {
         ].join(', ');
 
         // Позначка в таблиці: денний/вечірній гість (?type=party) і мова сайту, напр. "[Evening · NL] Anna de Vries"
-        const guestTag = `[${isPartyOnly ? 'Evening' : 'Day'} · ${lang.toUpperCase()}]`;
+        // Якщо в посиланні є ?id=g001, додаємо «#g001» — за ним таблиця гостей знаходить відповідь: "[Day · UA · #g001] …"
+        const guestTag = `[${isPartyOnly ? 'Evening' : 'Day'} · ${lang.toUpperCase()}${guestId ? ` · #${guestId}` : ''}]`;
+
+        // Діти (лише для посилань з ?kids=N і лише при відповіді «Так»): "Софійка (5), Марко (3)"
+        const kids = isAttending ? formData.kids.filter(kid => kid.name.trim() !== '') : [];
+        const kidsText = kids.map(kid => `${kid.name.trim()}${kid.age !== '' ? ` (${kid.age})` : ''}`).join(', ');
+        const dietary = formData.dietary.trim();
+        // Поки окремого питання «Діти» у формі немає (RSVP_KIDS_ENTRY порожній), дописуємо дітей до побажань
+        const notes = kidsText && !RSVP_KIDS_ENTRY ? [dietary, `Children: ${kidsText}`].filter(Boolean).join(' · ') : dietary;
 
         const formPayload = new URLSearchParams();
         formPayload.append("entry.280550367", `${guestTag} ${allAdultsNames}`);
         formPayload.append("entry.1728895548", isAttending ? 'Yes' : 'No');
         formPayload.append("entry.655186030", isAttending ? formData.adultsCount : 0);
-        // Поле "діти" у Google Form залишаємо заповненим нулем (концепція без дітей)
-        formPayload.append("entry.1289813742", '0');
-        formPayload.append("entry.15760116", formData.dietary || 'None');
+        // Поле "діти" у Google Form: кількість дітей (0, якщо дітей за посиланням не запрошено)
+        formPayload.append("entry.1289813742", String(kids.length));
+        formPayload.append("entry.15760116", notes || 'None');
+        if (RSVP_KIDS_ENTRY && kidsText) formPayload.append(RSVP_KIDS_ENTRY, kidsText);
 
         try {
             await fetch(GOOGLE_FORM_URL, {
@@ -269,7 +327,8 @@ export default function Rsvp({ lang = 'ua' }) {
                     </h2>
                     <p className="text-xs text-[#2C352B]/75">{t.subtitle(formatDeadline(lang))}</p>
                     <div className="text-xs text-[#556652] leading-relaxed bg-[#F4F6F4] border border-[#CBD5CC]/60 rounded-lg px-4 py-3 mt-3 space-y-2">
-                        <p className="italic">{t.childFreeNote}</p>
+                        {/* Для запрошених з дітьми (?kids=N) — тепле запрошення замість прохання прийти без дітей */}
+                        <p className="italic">{kidsInvited > 0 ? t.kidsNote : t.childFreeNote}</p>
                         <p className="not-italic text-[#2C352B]">
                             {t.childFreeContact} <ContactLinks lang={lang} />
                         </p>
@@ -328,7 +387,8 @@ export default function Rsvp({ lang = 'ua' }) {
                     {/* Additional fields if attending */}
                     {formData.attending === 'yes' && (
                         <>
-                            {/* Кількість дорослих */}
+                            {/* Кількість дорослих — лише коли за посиланням запрошено більше однієї людини (?seats=2…) */}
+                            {seats > 1 && (
                             <div>
                                 <span id="rsvp-adults-label" className="block text-xs font-medium uppercase tracking-wider text-[#2C352B] mb-2">
                                     {t.adultsLabel} *
@@ -350,13 +410,14 @@ export default function Rsvp({ lang = 'ua' }) {
                                         type="button"
                                         onClick={() => handleAdultsCountChange(formData.adultsCount + 1)}
                                         aria-label={t.adultsPlus}
-                                        disabled={formData.adultsCount >= 10}
+                                        disabled={formData.adultsCount >= seats}
                                         className="w-10 h-10 rounded-lg border border-[#CBD5CC] bg-white text-[#2C352B] flex items-center justify-center text-lg font-bold hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed transition"
                                     >
                                         +
                                     </button>
                                 </div>
                             </div>
+                            )}
 
                             {/* Additional Adults Names */}
                             {formData.additionalAdults.map((guestName, index) => (
@@ -375,6 +436,73 @@ export default function Rsvp({ lang = 'ua' }) {
                                     />
                                 </div>
                             ))}
+
+                            {/* Діти — лише коли за посиланням запрошено дітей (?kids=N) */}
+                            {kidsInvited > 0 && (
+                                <div className="space-y-3">
+                                    <span id="rsvp-kids-label" className="block text-xs font-medium uppercase tracking-wider text-[#2C352B]">
+                                        {t.kidsLabel}
+                                    </span>
+                                    <div role="group" aria-labelledby="rsvp-kids-label" className="flex items-center gap-3">
+                                        <button
+                                            type="button"
+                                            onClick={() => handleKidsCountChange(formData.kids.length - 1)}
+                                            aria-label={t.kidsMinus}
+                                            disabled={formData.kids.length <= 0}
+                                            className="w-10 h-10 rounded-lg border border-[#CBD5CC] bg-white text-[#2C352B] flex items-center justify-center text-lg font-bold hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed transition"
+                                        >
+                                            –
+                                        </button>
+                                        <span aria-live="polite" className="w-8 text-center text-base font-semibold text-[#2C352B]">
+                                            {formData.kids.length}
+                                        </span>
+                                        <button
+                                            type="button"
+                                            onClick={() => handleKidsCountChange(formData.kids.length + 1)}
+                                            aria-label={t.kidsPlus}
+                                            disabled={formData.kids.length >= kidsInvited}
+                                            className="w-10 h-10 rounded-lg border border-[#CBD5CC] bg-white text-[#2C352B] flex items-center justify-center text-lg font-bold hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed transition"
+                                        >
+                                            +
+                                        </button>
+                                    </div>
+                                    {formData.kids.map((kid, index) => (
+                                        <div key={index} className="pl-4 border-l-2 border-[#D4B26F]/70 grid grid-cols-[1fr_6.5rem] gap-3">
+                                            <div>
+                                                <label htmlFor={`rsvp-kid-${index}`} className="block text-xs font-medium uppercase tracking-wider text-[#2C352B] mb-2">
+                                                    {t.kidNameLabel} #{index + 1} *
+                                                </label>
+                                                <input
+                                                    id={`rsvp-kid-${index}`}
+                                                    type="text"
+                                                    required
+                                                    maxLength={60}
+                                                    placeholder={t.kidNamePlaceholder}
+                                                    value={kid.name}
+                                                    onChange={(e) => handleKidChange(index, 'name', e.target.value)}
+                                                    className="w-full px-4 py-2.5 text-sm rounded-lg border border-[#CBD5CC] focus:outline-none focus:ring-1 focus:ring-[#556652]"
+                                                />
+                                            </div>
+                                            <div>
+                                                <label htmlFor={`rsvp-kid-age-${index}`} className="block text-xs font-medium uppercase tracking-wider text-[#2C352B] mb-2">
+                                                    {t.kidAgeLabel} *
+                                                </label>
+                                                <input
+                                                    id={`rsvp-kid-age-${index}`}
+                                                    type="number"
+                                                    inputMode="numeric"
+                                                    required
+                                                    min={0}
+                                                    max={17}
+                                                    value={kid.age}
+                                                    onChange={(e) => handleKidChange(index, 'age', e.target.value)}
+                                                    className="w-full px-4 py-2.5 text-sm rounded-lg border border-[#CBD5CC] focus:outline-none focus:ring-1 focus:ring-[#556652]"
+                                                />
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
 
                             {/* Dietary / Wishes */}
                             <div>
