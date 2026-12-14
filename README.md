@@ -1,11 +1,11 @@
 # Dennis & Olena Wedding Website
 
 An invitation website for the wedding on **10 July 2027** at Surf en Beach, Katwijk aan Zee.
-Available in three languages: Ukrainian, Dutch and German. It includes an animated envelope
+Available in four languages: Ukrainian, Dutch, German and English. It includes an animated envelope
 intro, a day programme, a map, travel and accommodation tips, a countdown timer, a dress code
 section, an FAQ, a photo-sharing QR code and an RSVP form.
 
-**Stack:** React 18 · Vite 5 · Tailwind CSS 4 · framer-motion · lucide-react · qrcode.react · Cormorant Garamond (self-hosted via `@fontsource`)
+**Stack:** React 18 · Vite 5 · Tailwind CSS 4 · lucide-react · qrcode.react · Cormorant Garamond (self-hosted via `@fontsource`)
 
 ---
 
@@ -85,7 +85,7 @@ While `vite.config.js` has `base: '/wedding_website/'`, the local address is:
 | Font | `src/main.jsx` (imports) and `src/index.css` (`--font-serif`) |
 | Floating menu items | `src/SiteNav.jsx`. Each item scrolls to the section with the same `id` (`program`, `venue`, `travel`, `dresscode`, `photos`, `faq`, `rsvp`) |
 
-> Every text exists in three versions (UA / NL / DE). When you change one, check the others.
+> Every text exists in four versions (UA / NL / DE / EN). When you change one, check the others.
 > German and Dutch use the informal form of address (du/ihr, je/jullie).
 
 ---
@@ -155,7 +155,7 @@ If you change a question in the Google Form, update the `entry.…` numbers in `
 ## Language
 
 - The language is picked from the guest's browser: `de` → German, `nl` → Dutch, anything else → Ukrainian. Guests can switch with the UA / NL / DE buttons; the page's `lang` attribute follows the choice.
-- Link previews in messengers (`og:` tags in `index.html`) are static and mention all three languages, because messengers do not run the site's code.
+- Link previews in messengers (`og:` tags in `index.html`) are static and mention all four languages, because messengers do not run the site's code.
 
 ## Search engines and privacy
 
@@ -193,7 +193,7 @@ The site is published at `https://olena-vdovych.github.io/wedding_website/`.
 
 ## Pre-launch checklist
 
-- [ ] All three languages checked on a phone (open the link from a messenger)
+- [ ] All four languages checked on a phone (open the link from a messenger)
 - [ ] A test RSVP shows up in the Google Form
 - [ ] Phone numbers in `src/config.js` are correct
 - [ ] Programme times, FAQ answers and calendar event match the final plan

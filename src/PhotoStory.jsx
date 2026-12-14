@@ -152,7 +152,7 @@ function Moment({ moment, index, lang, archRef }) {
                 />
             </div>
             <div className="story-text min-w-0">
-                <p className="text-[11px] tracking-[0.25em] uppercase font-semibold text-[#9A7B3E]">{tr(lang, moment.date)}</p>
+                <p className="text-[11px] tracking-[0.25em] uppercase font-semibold text-[#7A5F2C]">{tr(lang, moment.date)}</p>
                 <h3 className="font-serif text-xl md:text-2xl text-[#2C352B] leading-tight mt-0.5">{title}</h3>
                 <p className="font-serif text-[15.5px] md:text-lg text-gray-600 leading-snug mt-1.5">{tr(lang, moment.text)}</p>
             </div>
@@ -221,7 +221,7 @@ export default function PhotoStory({ lang = 'ua' }) {
                 <p className="font-script text-5xl text-[#2C352B] leading-tight">
                     {firstName} <span className="names-amp">&amp;</span> {secondName}
                 </p>
-                <p className="text-[11px] tracking-[0.25em] uppercase font-semibold text-[#9A7B3E] mt-2">10.07.2027 · Katwijk aan Zee</p>
+                <p className="text-[11px] tracking-[0.25em] uppercase font-semibold text-[#7A5F2C] mt-2">10.07.2027 · Katwijk aan Zee</p>
                 <p className="font-serif text-lg text-gray-600 mt-2">{tr(lang, TEXT.next)}</p>
             </div>
         </div>

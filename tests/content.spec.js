@@ -1,0 +1,51 @@
+// Тексти, що залежать від посилання гостя: діти (?kids=N) і вечірні гості (?type=party).
+import { test, expect } from '@playwright/test';
+
+async function openSite(page, query) {
+  await page.route(/google\.com\/maps|googleapis|gstatic/, (route) => route.abort());
+  await page.goto(`./?${query}`);
+  const envelope = page.locator('.ev[role="button"]');
+  await envelope.click();
+  await page.waitForTimeout(400);
+  if (await envelope.isVisible().catch(() => false)) await envelope.click().catch(() => {});
+  await expect(page.locator('#faq')).toBeAttached();
+}
+
+async function faqAnswer(page, question) {
+  const item = page.locator('#faq details', { hasText: question });
+  await item.locator('summary').click();
+  return item;
+}
+
+test('FAQ про дітей: без ?kids — «лише для дорослих» і контакти', async ({ page }) => {
+  await openSite(page, 'lang=nl');
+  const item = await faqAnswer(page, 'Mogen er kinderen mee?');
+  await expect(item).toContainText('feest voor volwassenen');
+  await expect(item.locator('a[href^="tel:"]').first()).toBeVisible();
+});
+
+test('FAQ про дітей: з ?kids=2 — діти запрошені, без «лише для дорослих»', async ({ page }) => {
+  await openSite(page, 'lang=nl&kids=2');
+  const item = await faqAnswer(page, 'Mogen er kinderen mee?');
+  await expect(item).toContainText('Je kinderen zijn ook uitgenodigd');
+  await expect(item).not.toContainText('voor volwassenen');
+});
+
+test('Вечірні гості: дрес-код і FAQ без церемонії на піску', async ({ page }) => {
+  await openSite(page, 'lang=nl&type=party');
+  await expect(page.locator('#dresscode')).not.toContainText('ceremonie');
+  const item = await faqAnswer(page, 'Wat trek ik aan?');
+  await expect(item).not.toContainText('ceremonie');
+  await expect(item).toContainText('dansen');
+});
+
+test('Денні гості: дрес-код згадує церемонію на пляжі', async ({ page }) => {
+  await openSite(page, 'lang=nl');
+  await expect(page.locator('#dresscode')).toContainText('ceremonie');
+});
+
+test('Посилання на паркінг і 9292.nl відкриваються в новій вкладці', async ({ page }) => {
+  await openSite(page, 'lang=nl');
+  await expect(page.locator('#venue a', { hasText: 'Parkeergarage op de kaart' })).toHaveAttribute('href', /Parkeergarage\+Boulevard\+Zeezijde/);
+  await expect(page.locator('#travel a[href="https://9292.nl/"]')).toHaveAttribute('target', '_blank');
+});

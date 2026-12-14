@@ -114,6 +114,24 @@ const mapsLink = (hotel) =>
         `${hotel.name} ${hotel.address} Katwijk aan Zee`
     )}`;
 
+// «9292.nl» у тексті стає клікабельним посиланням на планувальник громадського транспорту
+const withLinks = (text) =>
+    text.split(/(9292\.nl)/).map((part, i) =>
+        part === '9292.nl' ? (
+            <a
+                key={i}
+                href="https://9292.nl/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[#556652] underline underline-offset-2"
+            >
+                9292.nl
+            </a>
+        ) : (
+            part
+        )
+    );
+
 export default function Travel({ lang = 'ua' }) {
     const t = translations[lang] || translations.ua;
 
@@ -138,7 +156,7 @@ export default function Travel({ lang = 'ua' }) {
                             <Icon size={20} className="text-[#556652] mt-0.5 shrink-0" aria-hidden="true" />
                             <div>
                                 <h4 className="text-sm font-medium text-[#2C352B]">{title}</h4>
-                                <p className="text-sm text-gray-600 font-light leading-relaxed">{text}</p>
+                                <p className="text-sm text-gray-600 font-light leading-relaxed">{withLinks(text)}</p>
                             </div>
                         </div>
                     ))}
@@ -164,7 +182,7 @@ export default function Travel({ lang = 'ua' }) {
                                     href={mapsLink(hotel)}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 text-xs font-medium text-[#556652] underline underline-offset-2 shrink-0"
+                                    className="inline-flex items-center gap-1 py-2 -my-2 text-xs font-medium text-[#556652] underline underline-offset-2 shrink-0"
                                     aria-label={`${t.onMap}: ${hotel.name}`}
                                 >
                                     <MapPin size={12} aria-hidden="true" /> {t.onMap}
