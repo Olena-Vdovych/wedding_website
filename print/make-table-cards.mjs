@@ -43,10 +43,10 @@ const card = () => `
   <div class="names">Dennis &amp; Olena</div>
   <div class="date">10 · 07 · 2027</div>
   <div class="rule"></div>
-  <div class="title">Поділіться фото</div>
-  <div class="langs">Deel je foto’s · Teilt eure Fotos · Share your photos</div>
+  <div class="title">Deel je foto’s</div>
+  <div class="langs">Teilt eure Fotos · Поділіться фото · Share your photos</div>
   <div class="qr">${qr(220)}</div>
-  <div class="scan">Скануйте камерою телефона<br>Scan met je camera · Mit der Kamera scannen</div>
+  <div class="scan">Scan met de camera van je telefoon<br>Mit der Kamera scannen · Скануйте камерою телефона</div>
   <div class="heart">♡</div>
 </div></div>`;
 
@@ -71,7 +71,7 @@ body{background:#fff;color:${GREEN};font-family:CG,serif;-webkit-print-color-adj
 .cut-v{position:absolute;left:105mm;top:0;bottom:0;border-left:0.15mm dashed #bbb}
 .cut-h{position:absolute;top:148.5mm;left:0;right:0;border-top:0.15mm dashed #bbb}`;
 
-const html = (body) => `<!doctype html><html lang="uk"><head><meta charset="utf-8"><style>${css}</style></head><body>${body}</body></html>`;
+const html = (body) => `<!doctype html><html lang="nl"><head><meta charset="utf-8"><style>${css}</style></head><body>${body}</body></html>`;
 
 const browser = await chromium.launch();
 const page = await browser.newPage();
