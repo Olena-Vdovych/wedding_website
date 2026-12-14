@@ -69,6 +69,7 @@ While `vite.config.js` has `base: '/wedding_website/'`, the local address is:
 | **RSVP deadline** | `src/config.js` → `RSVP_DEADLINE` (`YYYY-MM-DD`). Shown in every language and closes the form after that day |
 | **Phone numbers** | `src/config.js` → `CONTACTS` (shown in the RSVP note, FAQ and travel section) |
 | **Photo album link (QR code)** | `src/config.js` → `PHOTO_UPLOAD_URL`. While empty, the photo section and its FAQ entry stay hidden |
+| **When the photo QR code appears** | `src/config.js` → `PHOTO_SHARE_FROM` (`YYYY-MM-DD`, currently one week before the wedding). Add `?photos=preview` to the link to see it earlier |
 | **Calendar event times** | `src/config.js` → `EVENT` (UTC; NL summer time = UTC+2). `startUtc` = guests gather (13:30), `partyStartUtc` = evening guests (19:30), `endUtc` = end (00:00). Event texts are in `src/CalendarButton.jsx` |
 | **Day programme (times and titles)** | `src/WeddingSite.jsx`, array in the "PROGRAM" section (`forPartyOnly: true` = evening guests only). If you change times, also update `src/Faq.jsx` ("What time…") and `src/CalendarButton.jsx` descriptions |
 | **Countdown target** | `src/WeddingSite.jsx` (`targetDate` on `CountdownTimer`) and the default in `src/CountdownTimer.jsx` |
@@ -121,8 +122,9 @@ Add `type=party` (e.g. `?type=party`). The programme shows only the evening item
 
 1. Create a shared album/folder that guests can add photos to, for example a Google Photos shared album (guests need a Google account to add photos), a Dropbox file request (no account needed for uploading) or a Google Drive folder.
 2. Open the link in a private/incognito window to confirm that strangers can really upload.
-3. Paste the link into `PHOTO_UPLOAD_URL` in `src/config.js`. The site then shows a QR code and an upload button, and the FAQ gets a "Where do I upload photos?" entry.
-4. For a printed table card, use the same link in any QR generator (or screenshot the QR code from the site).
+3. Paste the link into `PHOTO_UPLOAD_URL` in `src/config.js`. The FAQ then gets a "Where do I upload photos?" entry.
+4. The section with the QR code, upload button and short how-to appears **automatically** from `PHOTO_SHARE_FROM` (start of that day on the guest's device), together with the "Photos" menu item. No new deploy is needed on that date. Until then the FAQ answer says on which date the QR code will appear. To check the section early, open the site with `?photos=preview`.
+5. Printable table cards are in `print/`: `table-card-A6.pdf` (one A6 card per page, for a print shop), `table-cards-A4.pdf` (four A6 cards on A4 with cut lines, for a home printer), and `qr-photos.svg` / `qr-photos.png` (the QR code alone). If the album link changes, regenerate them with `node print/make-table-cards.mjs` (instructions at the top of that file) and scan a printed card before printing them all.
 
 ## Language
 

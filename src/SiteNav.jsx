@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ArrowUp, List, ChevronUp } from 'lucide-react';
-import { PHOTO_UPLOAD_URL } from './config';
+import { isPhotoShareOpen } from './Dates';
 
 // id секцій мають збігатися з id у WeddingSite / Travel / Faq / PhotoShare / Rsvp
 const translations = {
@@ -111,7 +111,7 @@ export default function SiteNav({ lang = 'ua' }) {
         setOpen(false);
     };
 
-    const ids = ['program', 'venue', 'travel', 'dresscode', ...(PHOTO_UPLOAD_URL ? ['photos'] : []), 'faq', 'rsvp'];
+    const ids = ['program', 'venue', 'travel', 'dresscode', ...(isPhotoShareOpen() ? ['photos'] : []), 'faq', 'rsvp'];
 
     const buttonClass =
         'w-11 h-11 rounded-full bg-white/90 backdrop-blur-md border border-[#CBD5CC] shadow-md flex items-center justify-center text-[#556652] hover:bg-white hover:-translate-y-0.5 transition-all duration-300';

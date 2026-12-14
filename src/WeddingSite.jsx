@@ -562,7 +562,7 @@ export default function WeddingSite({ lang = "ua" }) {
         </section>
       </ScrollReveal>
 
-      {/* PHOTO SHARING (QR) — показується, коли в config.js вказано PHOTO_UPLOAD_URL */}
+      {/* PHOTO SHARING (QR) — з'являється автоматично з PHOTO_SHARE_FROM (config.js) */}
       <ScrollReveal>
         <PhotoShare lang={lang} />
       </ScrollReveal>

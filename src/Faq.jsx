@@ -1,7 +1,7 @@
 import React from 'react';
 import { ChevronDown } from 'lucide-react';
 import ContactLinks from './ContactLinks';
-import { formatDeadline } from './Dates';
+import { formatDeadline, formatPhotoShareFrom, isPhotoShareOpen } from './Dates';
 import { PHOTO_UPLOAD_URL } from './config';
 
 const translations = {
@@ -29,7 +29,7 @@ const translations = {
             },
             { id: 'food', q: 'Я вегетаріанець або маю алергію. Що робити?', a: 'Напишіть про це в полі з побажаннями у формі RSVP, і ми це врахуємо.' },
             { id: 'gifts', q: 'Що подарувати?', a: 'Ваша присутність — найкращий подарунок. Якщо захочете нас привітати, ми будемо вдячні за внесок у конверті.' },
-            { id: 'photos', q: 'Куди завантажити фото з весілля?', a: 'Скануйте QR-код у розділі «Поділіться фото» або натисніть кнопку «Завантажити фото». Ми дуже хочемо побачити свято вашими очима.' },
+            { id: 'photos', q: 'Куди завантажити фото з весілля?', a: 'Скануйте QR-код у розділі «Поділіться фото» або натисніть кнопку «Завантажити фото». Ми дуже хочемо побачити свято вашими очима.', aSoon: 'QR-код до нашого спільного альбому з\'явиться тут, на сайті, {photosFrom}, а в день весілля стоятиме на кожному столі. Ми дуже хочемо побачити свято вашими очима.' },
             { id: 'weather', q: 'Яка буде погода і що взяти з собою?', a: 'Це узбережжя Північного моря, тому погода й вітер можуть змінитися за годину. Візьміть легку куртку чи светр, сонцезахисні окуляри й крем.' },
             {
                 id: 'change',
@@ -63,7 +63,7 @@ const translations = {
             },
             { id: 'food', q: 'Ik ben vegetariër of heb een allergie. Wat nu?', a: 'Vul het in bij het veld voor wensen in het RSVP-formulier, dan houden we er rekening mee.' },
             { id: 'gifts', q: 'Wat kan ik cadeau doen?', a: 'Jullie aanwezigheid is het mooiste cadeau. Willen jullie ons toch iets geven, dan stellen we een bijdrage in een enveloppe erg op prijs.' },
-            { id: 'photos', q: 'Waar kan ik foto’s van de bruiloft uploaden?', a: 'Scan de QR-code bij “Deel je foto’s” of klik op de knop “Foto’s uploaden”. We zien het feest graag door jullie ogen.' },
+            { id: 'photos', q: 'Waar kan ik foto’s van de bruiloft uploaden?', a: 'Scan de QR-code bij “Deel je foto’s” of klik op de knop “Foto’s uploaden”. We zien het feest graag door jullie ogen.', aSoon: 'De QR-code voor ons gedeelde album verschijnt hier op de website op {photosFrom} en staat op de bruiloft op elke tafel. We zien het feest graag door jullie ogen.' },
             { id: 'weather', q: 'Hoe wordt het weer en wat neem ik mee?', a: 'Dit is de Noordzeekust, dus weer en wind kunnen binnen een uur omslaan. Neem een lichte jas of vest, een zonnebril en zonnebrand mee.' },
             {
                 id: 'change',
@@ -97,7 +97,7 @@ const translations = {
             },
             { id: 'food', q: 'Ich bin Vegetarier oder habe eine Allergie. Was tun?', a: 'Tragt es im Wunschfeld des RSVP-Formulars ein, wir berücksichtigen es gern.' },
             { id: 'gifts', q: 'Was kann ich schenken?', a: 'Eure Anwesenheit ist das schönste Geschenk. Wenn ihr uns trotzdem etwas schenken möchtet, freuen wir uns über einen Beitrag im Umschlag.' },
-            { id: 'photos', q: 'Wo kann ich Fotos von der Hochzeit hochladen?', a: 'Scannt den QR-Code im Bereich „Teilt eure Fotos“ oder klickt auf „Fotos hochladen“. Wir sehen das Fest gern durch eure Augen.' },
+            { id: 'photos', q: 'Wo kann ich Fotos von der Hochzeit hochladen?', a: 'Scannt den QR-Code im Bereich „Teilt eure Fotos“ oder klickt auf „Fotos hochladen“. Wir sehen das Fest gern durch eure Augen.', aSoon: 'Der QR-Code für unser gemeinsames Album erscheint am {photosFrom} hier auf der Website und steht bei der Hochzeit auf jedem Tisch. Wir sehen das Fest gern durch eure Augen.' },
             { id: 'weather', q: 'Wie wird das Wetter und was nehme ich mit?', a: 'Das ist die Nordseeküste, Wetter und Wind können sich innerhalb einer Stunde ändern. Nehmt eine leichte Jacke oder Strickjacke, Sonnenbrille und Sonnencreme mit.' },
             {
                 id: 'change',
@@ -131,7 +131,7 @@ const translations = {
             },
             { id: 'food', q: "I'm vegetarian or have an allergy. What should I do?", a: "Just mention it in the wishes field of the RSVP form and we'll take care of it." },
             { id: 'gifts', q: 'What can I give as a gift?', a: 'Having you with us is the best gift. If you would still like to give us something, a contribution in an envelope would mean a lot to us.' },
-            { id: 'photos', q: 'Where can I upload photos from the wedding?', a: 'Scan the QR code in the “Share your photos” section or tap “Upload photos”. We would love to see the day through your eyes.' },
+            { id: 'photos', q: 'Where can I upload photos from the wedding?', a: 'Scan the QR code in the “Share your photos” section or tap “Upload photos”. We would love to see the day through your eyes.', aSoon: 'The QR code for our shared album will appear here on the website on {photosFrom}, and on the day you will find it on every table. We would love to see the day through your eyes.' },
             { id: 'weather', q: 'What will the weather be like and what should I bring?', a: "This is the North Sea coast, so the weather and wind can change within an hour. Bring a light jacket or a jumper, sunglasses and sunscreen." },
             {
                 id: 'change',
@@ -147,7 +147,9 @@ export default function Faq({ lang = 'ua', isPartyOnly = false }) {
     const t = translations[lang] || translations.ua;
     const deadline = formatDeadline(lang);
 
-    // Питання про фото показуємо лише коли налаштовано альбом (PHOTO_UPLOAD_URL у config.js)
+    // Питання про фото показуємо лише коли налаштовано альбом (PHOTO_UPLOAD_URL у config.js).
+    // До PHOTO_SHARE_FROM відповідь каже, коли з'явиться QR-код (aSoon).
+    const photosOpen = isPhotoShareOpen();
     const items = t.items.filter((item) => item.id !== 'photos' || PHOTO_UPLOAD_URL);
 
     return (
@@ -158,7 +160,8 @@ export default function Faq({ lang = 'ua', isPartyOnly = false }) {
 
             <div className="space-y-3">
                 {items.map((item) => {
-                    const answer = (isPartyOnly && item.aParty ? item.aParty : item.a).replace('{deadline}', deadline);
+                    const base = item.aSoon && !photosOpen ? item.aSoon : isPartyOnly && item.aParty ? item.aParty : item.a;
+                    const answer = base.replace('{deadline}', deadline).replace('{photosFrom}', formatPhotoShareFrom(lang));
                     return (
                         <details
                             key={item.id}
