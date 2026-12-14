@@ -37,7 +37,7 @@ export default function ContactLinks({ lang = 'ua', className = '' }) {
                         <span className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
                             <a
                                 href={`tel:${contact.tel}`}
-                                className="font-medium underline underline-offset-2 whitespace-nowrap"
+                                className="inline-block py-1.5 -my-1.5 font-medium underline underline-offset-2 whitespace-nowrap"
                             >
                                 {tr(lang, contact.name)} · {contact.display}
                             </a>

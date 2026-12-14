@@ -54,6 +54,9 @@ const translations = {
     googleMapsBtn: "Відкрити в Google Maps",
     calendarBtn: "Додати в календар",
     dressCodeTitle: "Дрес-код і палітра",
+    dressCodeTextParty:
+      "Стиль: Beach Boho Chic. Свято на пляжному павільйоні біля моря: обирайте легкі тканини та зручне взуття, у якому приємно танцювати. Увечері біля моря прохолодно, тож прихопіть светр чи шаль.",
+    parkingMapBtn: "Паркінг на карті",
     dressCodeText:
       "Стиль: Beach Boho Chic. Оскільки церемонія буде прямо на піску, залиште підбори вдома! Обирайте легкі тканини та зручне взуття.",
   },
@@ -75,6 +78,9 @@ const translations = {
     googleMapsBtn: "Open in Google Maps",
     calendarBtn: "Zet in je agenda",
     dressCodeTitle: "Dresscode & Palet",
+    dressCodeTextParty:
+      "Stijl: Beach Boho Chic. Het feest is in een strandpaviljoen aan zee: kies voor luchtige stoffen en comfortabele schoenen waarop je kunt dansen. ’s Avonds is het aan zee fris, neem dus een vest of sjaal mee.",
+    parkingMapBtn: "Parkeergarage op de kaart",
     dressCodeText:
       "Stijl: Beach Boho Chic. Omdat de ceremonie direct op het strand plaatsvindt, laat de hakken thuis! Kies voor luchtige stoffen en comfortabele schoenen.",
   },
@@ -96,6 +102,9 @@ const translations = {
     googleMapsBtn: "In Google Maps öffnen",
     calendarBtn: "In Kalender eintragen",
     dressCodeTitle: "Dresscode & Palette",
+    dressCodeTextParty:
+      "Stil: Beach Boho Chic. Gefeiert wird in einem Strandpavillon am Meer: Wählt luftige Stoffe und bequeme Schuhe, in denen ihr tanzen könnt. Abends wird es am Meer frisch, nehmt also eine Strickjacke oder einen Schal mit.",
+    parkingMapBtn: "Parkhaus auf der Karte",
     dressCodeText:
       "Stil: Beach Boho Chic. Da die Zeremonie direkt am Strand stattfindet, lasst die Stöckelschuhe bitte zu Hause! Wählt luftige Stoffe und bequeme Schuhe.",
   },
@@ -117,6 +126,9 @@ const translations = {
     googleMapsBtn: "Open in Google Maps",
     calendarBtn: "Add to calendar",
     dressCodeTitle: "Dress code & Palette",
+    dressCodeTextParty:
+      "Style: Beach Boho Chic. The party is at a beach pavilion by the sea, so choose light fabrics and comfortable shoes you can dance in. Evenings by the sea get chilly, so bring a jumper or a shawl.",
+    parkingMapBtn: "Car park on the map",
     dressCodeText:
       "Style: Beach Boho Chic. The ceremony takes place right on the sand, so please leave your high heels at home! Choose light fabrics and comfortable shoes.",
   }
@@ -273,6 +285,8 @@ export default function WeddingSite({ lang = "ua" }) {
         </div>
       </header>
 
+      {/* Основний вміст (landmark main — для екранних читачів) */}
+      <main>
       {/* OUR STORY — ПЛАВНЕ ПРОЯВЛЕННЯ ТА ВИПЛИВАННЯ */}
       <ScrollReveal>
         <section id="story" className="max-w-2xl mx-auto px-6 py-20 text-center space-y-6 relative">
@@ -451,6 +465,14 @@ export default function WeddingSite({ lang = "ua" }) {
                 <p className="text-xs text-gray-600 leading-relaxed font-light group-hover:text-gray-800 transition-colors">
                   {t.parkingText}
                 </p>
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=Parkeergarage+Boulevard+Zeezijde+Katwijk&hl=${HTML_LANG[lang]}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 py-2 -my-1 text-xs font-medium text-[#556652] underline underline-offset-2"
+                >
+                  <MapPin size={12} aria-hidden="true" /> {t.parkingMapBtn}
+                </a>
               </div>
 
               <div className="flex flex-col sm:flex-row gap-3 pt-2">
@@ -495,7 +517,7 @@ export default function WeddingSite({ lang = "ua" }) {
           </h2>
 
           <p className="text-gray-600 leading-relaxed font-light max-w-xl mx-auto">
-            {t.dressCodeText}
+            {isPartyOnly ? t.dressCodeTextParty : t.dressCodeText}
           </p>
 
           {/* Палітра кольорів */}
@@ -546,9 +568,9 @@ export default function WeddingSite({ lang = "ua" }) {
             </div>
           </div>
 
-          <h3 className="text-2xl font-serif text-[#2C352B]">
+          <h2 className="text-2xl font-serif text-[#2C352B]">
             {tr(lang, { ua: 'Побажання щодо подарунків', nl: 'Cadeautip', de: 'Geschenkwunsch', en: 'Gifts' })}
-          </h3>
+          </h2>
 
           {/* Текст без стандартного кольорового емодзі 💌 */}
           <p className="text-xs md:text-sm text-gray-600 font-light leading-relaxed max-w-lg mx-auto">
@@ -576,6 +598,8 @@ export default function WeddingSite({ lang = "ua" }) {
       <ScrollReveal>
         <Rsvp lang={lang} />
       </ScrollReveal>
+
+      </main>
 
       {/* FOOTER */}
       <footer className="text-center py-8 text-xs text-gray-500 border-t border-gray-200/60 relative z-10 flex flex-col items-center gap-2">

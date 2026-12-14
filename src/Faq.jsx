@@ -3,6 +3,7 @@ import { ChevronDown } from 'lucide-react';
 import ContactLinks from './ContactLinks';
 import { formatDeadline, formatPhotoShareFrom, isPhotoShareOpen } from './Dates';
 import { PHOTO_UPLOAD_URL } from './config';
+import { getKids } from './Guest';
 
 const translations = {
     ua: {
@@ -12,6 +13,7 @@ const translations = {
                 id: 'dress',
                 q: 'Що вдягнути?',
                 a: 'Стиль — Beach Boho Chic. Церемонія буде на піску, тому підбори краще залишити вдома: обирайте легкі тканини й зручне взуття. Білий, айворі та світло-кремові відтінки залишаємо нареченій. Увечері біля моря прохолодніше, тож візьміть светр чи шаль.',
+                aParty: 'Стиль — Beach Boho Chic: легкі тканини й зручне взуття, у якому приємно танцювати весь вечір. Білий, айворі та світло-кремові відтінки залишаємо нареченій. Увечері біля моря прохолодніше, тож візьміть светр чи шаль.',
             },
             {
                 id: 'schedule',
@@ -25,6 +27,7 @@ const translations = {
                 id: 'kids',
                 q: 'Чи можна прийти з дітьми?',
                 a: 'Ми вирішили зробити це весілля святом лише для дорослих, дякуємо за розуміння. Якщо у вас особлива ситуація, будь ласка, напишіть або зателефонуйте нам:',
+                aKids: 'Так! За вашим запрошенням діти теж запрошені. Будь ласка, вкажіть їхні імена та вік у формі RSVP нижче, щоб ми все для них підготували.',
                 contact: true,
             },
             { id: 'food', q: 'Я вегетаріанець або маю алергію. Що робити?', a: 'Напишіть про це в полі з побажаннями у формі RSVP, і ми це врахуємо.' },
@@ -46,6 +49,7 @@ const translations = {
                 id: 'dress',
                 q: 'Wat trek ik aan?',
                 a: 'Stijl: Beach Boho Chic. De ceremonie vindt plaats op het zand, dus laat de hakken thuis en kies voor luchtige stoffen en comfortabele schoenen. Wit, ivoor en lichte crèmetinten laten we graag aan de bruid. ’s Avonds is het aan zee frisser, neem dus een vest of sjaal mee.',
+                aParty: 'Stijl: Beach Boho Chic. Kies luchtige stoffen en comfortabele schoenen waarop je de hele avond kunt dansen. Wit, ivoor en lichte crèmetinten laten we graag aan de bruid. ’s Avonds is het aan zee frisser, neem dus een vest of sjaal mee.',
             },
             {
                 id: 'schedule',
@@ -59,6 +63,7 @@ const translations = {
                 id: 'kids',
                 q: 'Mogen er kinderen mee?',
                 a: 'We hebben ervoor gekozen om van deze bruiloft een feest voor volwassenen te maken, bedankt voor je begrip. Heb je een bijzondere situatie? Stuur of bel ons gerust:',
+                aKids: 'Ja! Je kinderen zijn ook uitgenodigd. Vul hun namen en leeftijden in het RSVP-formulier hieronder in, dan zorgen wij dat alles voor ze klaarstaat.',
                 contact: true,
             },
             { id: 'food', q: 'Ik ben vegetariër of heb een allergie. Wat nu?', a: 'Vul het in bij het veld voor wensen in het RSVP-formulier, dan houden we er rekening mee.' },
@@ -80,6 +85,7 @@ const translations = {
                 id: 'dress',
                 q: 'Was ziehe ich an?',
                 a: 'Stil: Beach Boho Chic. Die Zeremonie findet im Sand statt, lasst also die hohen Schuhe zu Hause und wählt luftige Stoffe und bequeme Schuhe. Weiß, Ivory und helle Cremetöne überlassen wir der Braut. Abends ist es am Meer kühler, nehmt deshalb eine Strickjacke oder einen Schal mit.',
+                aParty: 'Stil: Beach Boho Chic. Wählt luftige Stoffe und bequeme Schuhe, in denen ihr den ganzen Abend tanzen könnt. Weiß, Ivory und helle Cremetöne überlassen wir der Braut. Abends ist es am Meer kühler, nehmt deshalb eine Strickjacke oder einen Schal mit.',
             },
             {
                 id: 'schedule',
@@ -93,6 +99,7 @@ const translations = {
                 id: 'kids',
                 q: 'Dürfen Kinder mitkommen?',
                 a: 'Wir haben uns entschieden, unsere Hochzeit nur für Erwachsene zu feiern, danke für euer Verständnis. Habt ihr eine besondere Situation? Schreibt oder ruft uns einfach an:',
+                aKids: 'Ja! Eure Kinder sind ebenfalls eingeladen. Tragt bitte ihre Namen und ihr Alter unten im RSVP-Formular ein, damit wir alles für sie vorbereiten können.',
                 contact: true,
             },
             { id: 'food', q: 'Ich bin Vegetarier oder habe eine Allergie. Was tun?', a: 'Tragt es im Wunschfeld des RSVP-Formulars ein, wir berücksichtigen es gern.' },
@@ -114,6 +121,7 @@ const translations = {
                 id: 'dress',
                 q: 'What should I wear?',
                 a: "The style is Beach Boho Chic. The ceremony is on the sand, so it's best to leave your high heels at home: choose light fabrics and comfortable shoes. White, ivory and light cream shades are for the bride. Evenings by the sea get cooler, so bring a jumper or a shawl.",
+                aParty: "The style is Beach Boho Chic: light fabrics and comfortable shoes you can dance in all evening. White, ivory and light cream shades are for the bride. Evenings by the sea get cooler, so bring a jumper or a shawl.",
             },
             {
                 id: 'schedule',
@@ -127,6 +135,7 @@ const translations = {
                 id: 'kids',
                 q: 'Can I bring my children?',
                 a: "We've decided to make our wedding an adults-only celebration, thank you for understanding. If your situation is a special one, just send us a message or give us a call:",
+                aKids: 'Yes! Your children are invited too. Please add their names and ages in the RSVP form below, so we can have everything ready for them.',
                 contact: true,
             },
             { id: 'food', q: "I'm vegetarian or have an allergy. What should I do?", a: "Just mention it in the wishes field of the RSVP form and we'll take care of it." },
@@ -150,6 +159,8 @@ export default function Faq({ lang = 'ua', isPartyOnly = false }) {
     // Питання про фото показуємо лише коли налаштовано альбом (PHOTO_UPLOAD_URL у config.js).
     // До PHOTO_SHARE_FROM відповідь каже, коли з'явиться QR-код (aSoon).
     const photosOpen = isPhotoShareOpen();
+    // Посилання з дітьми (?kids=N): замість «лише для дорослих» — «діти теж запрошені», без контактів
+    const kidsInvited = getKids() > 0;
     const items = t.items.filter((item) => item.id !== 'photos' || PHOTO_UPLOAD_URL);
 
     return (
@@ -160,7 +171,14 @@ export default function Faq({ lang = 'ua', isPartyOnly = false }) {
 
             <div className="space-y-3">
                 {items.map((item) => {
-                    const base = item.aSoon && !photosOpen ? item.aSoon : isPartyOnly && item.aParty ? item.aParty : item.a;
+                    const forKids = kidsInvited && item.aKids;
+                    const base = forKids
+                        ? item.aKids
+                        : item.aSoon && !photosOpen
+                          ? item.aSoon
+                          : isPartyOnly && item.aParty
+                            ? item.aParty
+                            : item.a;
                     const answer = base.replace('{deadline}', deadline).replace('{photosFrom}', formatPhotoShareFrom(lang));
                     return (
                         <details
@@ -177,7 +195,7 @@ export default function Faq({ lang = 'ua', isPartyOnly = false }) {
                             </summary>
                             <div className="px-5 pb-4 text-sm text-gray-600 font-light leading-relaxed">
                                 {answer}
-                                {item.contact && (
+                                {item.contact && !forKids && (
                                     <>
                                         {' '}
                                         <ContactLinks lang={lang} className="text-[#2C352B]" />
