@@ -27,6 +27,7 @@ While `vite.config.js` has `base: '/wedding_website/'`, the local address is:
 | `npm run build` | Builds the production site into `dist/` |
 | `npm run preview` | Serves the `dist/` build locally (check before deploying) |
 | `npm run lint` | Runs ESLint |
+| `npm test` | Automated RSVP form tests (Playwright), no real answers sent |
 | `npm run deploy` | Builds and publishes to GitHub Pages (`gh-pages`) |
 
 ---
@@ -117,6 +118,31 @@ Add `type=party` (e.g. `?type=party`). The programme shows only the evening item
 - **After the deadline** (`RSVP_DEADLINE`, end of that day on the guest's device) the form is replaced with "Responses are closed" plus the phone numbers. For a hard stop, also switch off "Accepting responses" in the Google Form on that date. To test the closed state, temporarily set the deadline to a past date.
 - The "children" field in the Google Form is always sent as `0`. If you delete that question from the Google Form, also remove the matching `entry.1289813742` line in `Rsvp.jsx`.
 - If you create a new Google Form, update `GOOGLE_FORM_URL` and every `entry.…` ID ("Get pre-filled link" in Google Forms shows them).
+
+## Automated RSVP tests
+
+`tests/rsvp.spec.js` opens the site the way a guest does (envelope → RSVP form) on a desktop
+and a phone screen, fills in the form for the test links **g001–g005** and checks exactly what
+would be sent to the Google Form: the tag (`[Day · NL · #g002]`), names, Yes/No, number of
+adults, number of children and notes. It also checks the edge cases: the name is required,
+a bad `id` is dropped, fewer children than invited, no internet, and the form closing after the deadline.
+
+The request to Google is intercepted, so **no real answers reach the form, the sheet or WhatsApp**.
+
+```bash
+npx playwright install chromium   # first time only
+npm test
+```
+
+| Link | What it checks |
+|---|---|
+| `?lang=ua&id=g001&guest=…` | 1 seat, no children, dietary note |
+| `?lang=nl&id=g002&seats=2&guest=…` | 2 adults, can't pick more than 2 |
+| `?lang=de&id=g003&seats=2&kids=2&guest=…` | 2 adults + 2 children with names and ages |
+| `?lang=en&id=g004&type=party&seats=2&guest=…` | Evening guest |
+| `?lang=nl&id=g005&seats=2&kids=1&guest=…` | Answer "No": 0 guests, companion dropped |
+
+If you change a question in the Google Form, update the `entry.…` numbers in `Rsvp.jsx` **and** in `ENTRY` at the top of the test file.
 
 ## Photo album and QR code
 
