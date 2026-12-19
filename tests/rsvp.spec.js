@@ -201,3 +201,62 @@ test.describe('Крайові випадки', () => {
     await expect(page.locator('#rsvp-name')).toHaveCount(0);
   });
 });
+
+test.describe('Повторні відповіді', () => {
+  test('гість повертається: бачить свою відповідь і може її змінити', async ({ page }) => {
+    const sent = await captureForm(page);
+    let rsvp = await openRsvp(page, 'lang=ua&id=g003&seats=2&guest=Тест+Три');
+    await rsvp.getByRole('button', { name: T.ua.adultsPlus }).click();
+    await page.locator('#rsvp-guest-0').fill('Друга Особа');
+    await page.locator('#rsvp-diet').fill('без глютену');
+    await rsvp.getByRole('button', { name: T.ua.send }).click();
+    await expect(rsvp.getByRole('status')).toContainText(T.ua.thanks);
+    expect(sent[0].get(ENTRY.names)).toBe('[Day · UA · #g003] Тест Три, Друга Особа');
+
+    // Повертається пізніше з того самого посилання: замість порожньої форми — його відповідь
+    rsvp = await openRsvp(page, 'lang=ua&id=g003&seats=2&guest=Тест+Три');
+    await expect(rsvp.getByRole('heading', { name: 'Ви вже відповіли' })).toBeVisible();
+    await expect(rsvp).toContainText('Тест Три, Друга Особа');
+    await expect(rsvp).toContainText('Дорослих: 2');
+    await expect(rsvp).toContainText('без глютену');
+    await expect(page.locator('#rsvp-name')).toHaveCount(0);
+
+    // Змінює відповідь: форма відкривається з попередніми даними
+    await rsvp.getByRole('button', { name: 'Змінити відповідь' }).click();
+    await expect(page.locator('#rsvp-guest-0')).toHaveValue('Друга Особа');
+    await expect(page.locator('#rsvp-diet')).toHaveValue('без глютену');
+    await page.locator('#rsvp-diet').fill('без глютену, алергія на горіхи');
+    await rsvp.getByRole('button', { name: T.ua.send }).click();
+    await expect(rsvp.getByRole('status')).toContainText('Вашу відповідь оновлено');
+
+    expect(sent).toHaveLength(2);
+    expect(sent[1].get(ENTRY.names)).toBe('[Day · UA · update · #g003] Тест Три, Друга Особа');
+    expect(sent[1].get(ENTRY.adults)).toBe('2');
+    expect(sent[1].get(ENTRY.notes)).toBe('без глютену, алергія на горіхи');
+  });
+
+  test('зміна з «Так» на «Ні»', async ({ page }) => {
+    const sent = await captureForm(page);
+    let rsvp = await openRsvp(page, 'lang=nl&id=g005&guest=Test+Vijf');
+    await rsvp.getByRole('button', { name: T.nl.send }).click();
+    await expect(rsvp.getByRole('status')).toContainText(T.nl.thanks);
+
+    rsvp = await openRsvp(page, 'lang=nl&id=g005&guest=Test+Vijf');
+    await rsvp.getByRole('button', { name: 'Reactie aanpassen' }).click();
+    await rsvp.getByRole('button', { name: T.nl.no }).click();
+    await rsvp.getByRole('button', { name: T.nl.send }).click();
+    await expect(rsvp.getByRole('status')).toContainText('Je reactie is bijgewerkt');
+    expect(sent[1].get(ENTRY.names)).toBe('[Day · NL · update · #g005] Test Vijf');
+    expect(sent[1].get(ENTRY.attending)).toBe('No');
+    expect(sent[1].get(ENTRY.adults)).toBe('0');
+  });
+
+  test('інший гість на тому самому пристрої бачить звичайну форму', async ({ page }) => {
+    await captureForm(page);
+    let rsvp = await openRsvp(page, 'lang=en&id=g004&guest=Test+Four');
+    await rsvp.getByRole('button', { name: T.en.send }).click();
+    await expect(rsvp.getByRole('status')).toContainText(T.en.thanks);
+    rsvp = await openRsvp(page, 'lang=en&id=g099&guest=Someone+Else');
+    await expect(page.locator('#rsvp-name')).toHaveValue('Someone Else');
+  });
+});

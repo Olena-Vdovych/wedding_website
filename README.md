@@ -119,6 +119,15 @@ Add `type=party` (e.g. `?type=party`). The programme shows only the evening item
 - The "children" field in the Google Form is always sent as `0`. If you delete that question from the Google Form, also remove the matching `entry.1289813742` line in `Rsvp.jsx`.
 - If you create a new Google Form, update `GOOGLE_FORM_URL` and every `entry.…` ID ("Get pre-filled link" in Google Forms shows them).
 
+### Repeat replies
+
+Guests can change their reply; the site never blocks a second answer, because plans and allergies change.
+
+- After sending, the reply is remembered on the guest's device (localStorage). When they open their link again they see "You've already replied", what they answered and a **Change my reply** button that opens the form with their previous answers filled in.
+- A changed reply is a new Google Form response marked `update`: `[Day · NL · update · #g001] …`. The `#id` stays last, so the sheet can still find it.
+- On another phone or after clearing the browser the guest simply sees the form again; the sheet still matches the answer by `#id`.
+- Every response stays in the responses sheet. A sheet tab built from one formula (`rsvp/latest-replies-formula.txt` in the project files) shows the latest reply per guest, how many times they replied and what changed (attendance, adults, children, names, wishes/allergies).
+
 ## Automated RSVP tests
 
 `tests/rsvp.spec.js` opens the site the way a guest does (envelope → RSVP form) on a desktop
