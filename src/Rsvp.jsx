@@ -8,6 +8,29 @@ import { formatDeadline, isDeadlinePassed } from './Dates';
 import { getGuestName, getSeats, getKids, getGuestId } from './Guest';
 import { RSVP_KIDS_ENTRY } from './config';
 
+// Відповідь гостя зберігається на його пристрої: коли він знову відкриває своє посилання,
+// бачить, що вже відповів, і може змінити відповідь. Кожна зміна — нова відповідь у Google Form;
+// таблиця показує найновішу для кожного #id і що змінилося (див. README, «Repeat replies»).
+const replyKey = (guestId) => `rsvp-reply-${guestId || 'no-id'}`;
+const loadReply = (guestId) => {
+    try {
+        const saved = JSON.parse(window.localStorage.getItem(replyKey(guestId)) || 'null');
+        return saved && saved.at && saved.attending ? saved : null;
+    } catch {
+        return null; // приватний режим або зіпсовані дані — просто показуємо форму
+    }
+};
+const saveReply = (guestId, reply) => {
+    try {
+        window.localStorage.setItem(replyKey(guestId), JSON.stringify(reply));
+    } catch {
+        // localStorage недоступний — нічого страшного, форма працює і без цього
+    }
+};
+const DATE_LOCALE = { ua: 'uk-UA', nl: 'nl-NL', de: 'de-DE', en: 'en-GB' };
+const formatReplyDate = (iso, lang) =>
+    new Intl.DateTimeFormat(DATE_LOCALE[lang] || 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso));
+
 const translations = {
     ua: {
         title: "Підтвердження присутності",
@@ -42,6 +65,15 @@ const translations = {
         successYes: "Вашу відповідь збережено. Ми вже рахуємо дні до зустрічі з вами 🤍",
         successNo: "Вашу відповідь збережено. Шкода, що не вийде, і дякуємо, що повідомили 🤍",
         calendarBtn: "Додати в календар",
+        repliedTitle: "Ви вже відповіли",
+        repliedOn: (date) => `Ваша відповідь від ${date}:`,
+        repliedAdults: (n) => `Дорослих: ${n}`,
+        repliedKids: "Діти",
+        repliedWishes: "Побажання / алергії",
+        repliedNote: "Якщо щось змінилося (плани, кількість гостей, алергії), просто змініть відповідь. Ми побачимо найновішу.",
+        changeBtn: "Змінити відповідь",
+        changingNote: "Ви змінюєте свою відповідь. Ми збережемо нову, а попередню залишимо для порівняння.",
+        successUpdated: "Вашу відповідь оновлено. Дякуємо, що повідомили про зміни 🤍",
         errorMsg: "Не вдалося надіслати відповідь. Перевірте інтернет і спробуйте ще раз або напишіть нам:"
     },
     nl: {
@@ -77,6 +109,15 @@ const translations = {
         successYes: "Je reactie is verzonden. We tellen de dagen af tot we je zien 🤍",
         successNo: "Je reactie is verzonden. Jammer dat het niet lukt, en bedankt dat je het laat weten 🤍",
         calendarBtn: "Zet in je agenda",
+        repliedTitle: "Je hebt al gereageerd",
+        repliedOn: (date) => `Je reactie van ${date}:`,
+        repliedAdults: (n) => `Volwassenen: ${n}`,
+        repliedKids: "Kinderen",
+        repliedWishes: "Wensen / allergieën",
+        repliedNote: "Is er iets veranderd (plannen, aantal gasten, allergieën)? Pas je reactie gewoon aan. Wij zien dan de nieuwste.",
+        changeBtn: "Reactie aanpassen",
+        changingNote: "Je past je reactie aan. We bewaren de nieuwe en houden de vorige erbij om te vergelijken.",
+        successUpdated: "Je reactie is bijgewerkt. Bedankt dat je de wijziging laat weten 🤍",
         errorMsg: "Je reactie kon niet worden verzonden. Controleer je internetverbinding en probeer het opnieuw, of neem contact met ons op:"
     },
     de: {
@@ -112,6 +153,15 @@ const translations = {
         successYes: "Eure Antwort wurde gesendet. Wir zählen schon die Tage, bis wir euch sehen 🤍",
         successNo: "Eure Antwort wurde gesendet. Schade, dass es nicht klappt, und danke, dass ihr Bescheid gebt 🤍",
         calendarBtn: "In Kalender eintragen",
+        repliedTitle: "Ihr habt schon geantwortet",
+        repliedOn: (date) => `Eure Antwort vom ${date}:`,
+        repliedAdults: (n) => `Erwachsene: ${n}`,
+        repliedKids: "Kinder",
+        repliedWishes: "Wünsche / Allergien",
+        repliedNote: "Hat sich etwas geändert (Pläne, Anzahl der Gäste, Allergien)? Ändert eure Antwort einfach. Wir sehen dann die neueste.",
+        changeBtn: "Antwort ändern",
+        changingNote: "Ihr ändert eure Antwort. Wir speichern die neue und behalten die vorherige zum Vergleich.",
+        successUpdated: "Eure Antwort wurde aktualisiert. Danke, dass ihr uns Bescheid gebt 🤍",
         errorMsg: "Die Antwort konnte nicht gesendet werden. Prüft eure Internetverbindung und versucht es noch einmal oder meldet euch bei uns:"
     },
     en: {
@@ -147,6 +197,15 @@ const translations = {
         successYes: "Your reply has been sent. We're already counting the days until we see you 🤍",
         successNo: "Your reply has been sent. We're sorry you can't make it, and thank you for letting us know 🤍",
         calendarBtn: "Add to calendar",
+        repliedTitle: "You've already replied",
+        repliedOn: (date) => `Your reply from ${date}:`,
+        repliedAdults: (n) => `Adults: ${n}`,
+        repliedKids: "Children",
+        repliedWishes: "Wishes / allergies",
+        repliedNote: "Has something changed (plans, number of guests, allergies)? Just change your reply. We'll see the newest one.",
+        changeBtn: "Change my reply",
+        changingNote: "You're changing your reply. We'll save the new one and keep the previous one to compare.",
+        successUpdated: "Your reply has been updated. Thank you for letting us know about the change 🤍",
         errorMsg: "Your reply couldn't be sent. Please check your internet connection and try again, or get in touch with us:"
     }
 };
@@ -173,6 +232,11 @@ export default function Rsvp({ lang = 'ua' }) {
         dietary: ''
     });
 
+    // Попередня відповідь з цього пристрою (якщо гість уже відповідав) і чи він зараз її змінює
+    const [previous, setPrevious] = useState(() => loadReply(guestId));
+    const [editing, setEditing] = useState(false);
+    const [wasUpdate, setWasUpdate] = useState(false);
+
     const [submitted, setSubmitted] = useState(false);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(false);
@@ -184,6 +248,23 @@ export default function Rsvp({ lang = 'ua' }) {
         const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         successRef.current.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
     }, [submitted]);
+
+    // «Змінити відповідь»: відкриваємо форму з попередніми даними (у межах того, що дозволяє посилання)
+    const startEditing = () => {
+        const adultsCount = Math.min(seats, Math.max(1, Number(previous.adultsCount) || 1));
+        const additionalAdults = (previous.additionalAdults || []).slice(0, adultsCount - 1);
+        while (additionalAdults.length < adultsCount - 1) additionalAdults.push('');
+        const kids = (previous.kids || []).slice(0, kidsInvited).map(kid => ({ name: kid.name || '', age: kid.age ?? '' }));
+        setFormData({
+            mainName: previous.mainName || formData.mainName,
+            attending: previous.attending === 'no' ? 'no' : 'yes',
+            adultsCount,
+            additionalAdults,
+            kids: previous.attending === 'no' ? Array.from({ length: kidsInvited }, () => ({ name: '', age: '' })) : kids,
+            dietary: previous.dietary || ''
+        });
+        setEditing(true);
+    };
 
     const handleAdultsCountChange = (count) => {
         const newCount = Math.min(seats, Math.max(1, count));
@@ -239,7 +320,10 @@ export default function Rsvp({ lang = 'ua' }) {
 
         // Позначка в таблиці: денний/вечірній гість (?type=party) і мова сайту, напр. "[Evening · NL] Anna de Vries"
         // Якщо в посиланні є ?id=g001, додаємо «#g001» — за ним таблиця гостей знаходить відповідь: "[Day · UA · #g001] …"
-        const guestTag = `[${isPartyOnly ? 'Evening' : 'Day'} · ${lang.toUpperCase()}${guestId ? ` · #${guestId}` : ''}]`;
+        // Зміна відповіді з того самого пристрою позначається «update»: "[Day · UA · update · #g001] …"
+        // (#id лишається в кінці — таблиця шукає саме «#g001]»)
+        const isUpdate = Boolean(previous);
+        const guestTag = `[${isPartyOnly ? 'Evening' : 'Day'} · ${lang.toUpperCase()}${isUpdate ? ' · update' : ''}${guestId ? ` · #${guestId}` : ''}]`;
 
         // Діти (лише для посилань з ?kids=N і лише при відповіді «Так»): "Софійка (5), Марко (3)"
         const kids = isAttending ? formData.kids.filter(kid => kid.name.trim() !== '') : [];
@@ -266,6 +350,11 @@ export default function Rsvp({ lang = 'ua' }) {
                 },
                 body: formPayload
             });
+            const reply = { ...formData, kids: isAttending ? kids : [], at: new Date().toISOString() };
+            saveReply(guestId, reply);
+            setPrevious(reply);
+            setWasUpdate(isUpdate);
+            setEditing(false);
             setSubmitted(true);
         } catch (error) {
             console.error("Error submitting RSVP:", error);
@@ -302,13 +391,51 @@ export default function Rsvp({ lang = 'ua' }) {
                 >
                     <h3 className="font-script text-6xl text-[#2C352B] leading-tight">{t.successTitle}</h3>
                     <p className="font-serif italic text-lg md:text-xl text-[#556652] max-w-md mx-auto leading-relaxed">
-                        {saidYes ? t.successYes : t.successNo}
+                        {wasUpdate ? t.successUpdated : saidYes ? t.successYes : t.successNo}
                     </p>
                     {saidYes && (
                         <div className="flex justify-center pt-2">
                             <CalendarButton lang={lang} label={t.calendarBtn} isPartyOnly={isPartyOnly} />
                         </div>
                     )}
+                </div>
+            </section>
+        );
+    }
+
+    // Гість уже відповідав з цього пристрою: показуємо його відповідь і кнопку «Змінити відповідь»
+    if (previous && !editing) {
+        const cameYes = previous.attending === 'yes';
+        const prevKids = (previous.kids || []).filter(kid => kid.name && kid.name.trim() !== '');
+        const prevAdults = [previous.mainName, ...(cameYes ? previous.additionalAdults || [] : [])]
+            .map(name => (name || '').trim()).filter(Boolean);
+        return (
+            <section id="rsvp" className="max-w-2xl mx-auto px-6 py-12">
+                <div className="bg-white rounded-2xl border border-[#CBD5CC]/60 p-6 md:p-10 shadow-sm space-y-5 text-center">
+                    <div className="flex justify-center -mt-2">
+                        <Butterfly size={34} />
+                    </div>
+                    <h2 className="text-2xl md:text-3xl font-serif text-[#2C352B]">{t.repliedTitle}</h2>
+                    <div className="text-sm text-[#2C352B] bg-[#F4F6F4] border border-[#CBD5CC]/60 rounded-lg px-4 py-3 space-y-1 text-left">
+                        <p className="text-xs text-[#2C352B]/75">{t.repliedOn(formatReplyDate(previous.at, lang))}</p>
+                        <p className="font-medium">{cameYes ? t.attendingYes : t.attendingNo}</p>
+                        {prevAdults.length > 0 && <p>{prevAdults.join(', ')}</p>}
+                        {cameYes && seats > 1 && <p>{t.repliedAdults(previous.adultsCount)}</p>}
+                        {cameYes && prevKids.length > 0 && (
+                            <p>{t.repliedKids}: {prevKids.map(kid => `${kid.name.trim()}${kid.age !== '' && kid.age != null ? ` (${kid.age})` : ''}`).join(', ')}</p>
+                        )}
+                        {cameYes && previous.dietary && previous.dietary.trim() && (
+                            <p>{t.repliedWishes}: {previous.dietary.trim()}</p>
+                        )}
+                    </div>
+                    <p className="text-xs text-[#556652] leading-relaxed">{t.repliedNote}</p>
+                    <button
+                        type="button"
+                        onClick={startEditing}
+                        className="w-full py-3 bg-[#556652] text-white rounded-lg text-xs font-medium uppercase tracking-wider hover:bg-[#445242] transition shadow-md"
+                    >
+                        {t.changeBtn}
+                    </button>
                 </div>
             </section>
         );
@@ -326,6 +453,9 @@ export default function Rsvp({ lang = 'ua' }) {
                         {t.title}
                     </h2>
                     <p className="text-xs text-[#2C352B]/75">{t.subtitle(formatDeadline(lang))}</p>
+                    {editing && (
+                        <p className="text-xs text-[#2C352B] bg-[#FBF6EA] border border-[#D4B26F]/60 rounded-lg px-4 py-2">{t.changingNote}</p>
+                    )}
                     <div className="text-xs text-[#556652] leading-relaxed bg-[#F4F6F4] border border-[#CBD5CC]/60 rounded-lg px-4 py-3 mt-3 space-y-2">
                         {/* Для запрошених з дітьми (?kids=N) — тепле запрошення замість прохання прийти без дітей */}
                         <p className="italic">{kidsInvited > 0 ? t.kidsNote : t.childFreeNote}</p>
