@@ -146,7 +146,7 @@ npm test
 | Link | What it checks |
 |---|---|
 | `?lang=ua&id=g001&guest=…` | 1 seat, no children, dietary note |
-| `?lang=nl&id=g002&seats=2&guest=…` | 2 adults, can't pick more than 2 |
+| `?lang=nl&id=g002&seats=2&guest=…` | Counter starts at 2 adults (guest can lower it to 1), can't pick more than 2 |
 | `?lang=de&id=g003&seats=2&kids=2&guest=…` | 2 adults + 2 children with names and ages |
 | `?lang=en&id=g004&type=party&seats=2&guest=…` | Evening guest |
 | `?lang=nl&id=g005&seats=2&kids=1&guest=…` | Answer "No": 0 guests, companion dropped |

@@ -38,7 +38,7 @@ const translations = {
         trainTitle: 'Met trein en bus',
         trainText:
             'Katwijk heeft geen treinstation. Reis met de trein naar Leiden Centraal (vanaf Schiphol ongeveer 15–20 minuten) en neem daar de R-net bus naar Katwijk aan Zee, nog ongeveer 15–20 minuten. De actuele route en dienstregeling vind je op 9292.nl.',
-        nightTitle: 'Laat terug',
+        nightTitle: 'Laat naar huis',
         nightText:
             'Het feest duurt tot middernacht en het nachtvervoer vanuit Katwijk is beperkt. Check vooraf de laatste bus of regel een taxi of een slaapplek in de buurt.',
         stay: 'Overnachten',
