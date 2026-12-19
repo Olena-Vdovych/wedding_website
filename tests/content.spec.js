@@ -49,3 +49,23 @@ test('Посилання на паркінг і 9292.nl відкриваютьс
   await expect(page.locator('#venue a', { hasText: 'Parkeergarage op de kaart' })).toHaveAttribute('href', /Parkeergarage\+Boulevard\+Zeezijde/);
   await expect(page.locator('#travel a[href="https://9292.nl/"]')).toHaveAttribute('target', '_blank');
 });
+
+test('FAQ «Плани змінились»: гість може сам змінити відповідь', async ({ page }) => {
+  await openSite(page, 'lang=nl');
+  const item = await faqAnswer(page, 'Mijn plannen zijn veranderd');
+  await expect(item).toContainText('Reactie aanpassen');
+  await expect(item).toContainText('uiterlijk 1 juni 2027');
+});
+
+test('FAQ про погоду: план на дощ для денних гостей, без нього для вечірніх', async ({ page }) => {
+  await openSite(page, 'lang=nl');
+  await expect(await faqAnswer(page, 'Hoe wordt het weer')).toContainText('restaurant van het paviljoen');
+  await openSite(page, 'lang=nl&type=party');
+  await expect(await faqAnswer(page, 'Hoe wordt het weer')).not.toContainText('ceremonie');
+});
+
+test('Адреса павільйону з вулицею і дедлайн нідерландською', async ({ page }) => {
+  await openSite(page, 'lang=nl');
+  await expect(page.locator('#venue')).toContainText('Boulevard Zeezijde 9, Katwijk aan Zee');
+  await expect(page.locator('#rsvp')).toContainText('Laat het ons uiterlijk 1 juni 2027 weten');
+});

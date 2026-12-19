@@ -78,7 +78,7 @@ const translations = {
     },
     nl: {
         title: "Aanwezigheid bevestigen",
-        subtitle: (date) => `Laat het ons weten vóór ${date}`,
+        subtitle: (date) => `Laat het ons uiterlijk ${date} weten`,
         nameLabel: "Volledige naam (Hoofdgast)",
         namePlaceholder: "bijv. Jan de Vries",
         attendingLabel: "Ben je erbij?",
@@ -225,8 +225,10 @@ export default function Rsvp({ lang = 'ua' }) {
     const [formData, setFormData] = useState({
         mainName: getGuestName(),
         attending: 'yes',
-        adultsCount: 1,
-        additionalAdults: [],
+        // Лічильник дорослих одразу на кількості запрошених (?seats=2 → 2), щоб пара не відповіла
+        // випадково лише за одного. Хто приходить сам, зменшує кількість кнопкою «–».
+        adultsCount: seats,
+        additionalAdults: Array.from({ length: seats - 1 }, () => ''),
         // Діти: за замовчуванням — усі запрошені діти; гість може зменшити кількість
         kids: Array.from({ length: kidsInvited }, () => ({ name: '', age: '' })),
         dietary: ''

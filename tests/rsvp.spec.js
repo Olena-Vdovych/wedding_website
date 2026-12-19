@@ -74,10 +74,9 @@ test.describe('Тестові посилання g001–g005', () => {
     const rsvp = await openRsvp(page, 'lang=nl&id=g002&seats=2&guest=Test+Twee');
     const t = T.nl;
     await expect(rsvp.getByRole('heading', { name: t.title })).toBeVisible();
-    const plus = rsvp.getByRole('button', { name: t.adultsPlus });
-    await plus.click();
-    // Більше ніж 2 вибрати не можна
-    await expect(plus).toBeDisabled();
+    // Лічильник одразу на 2 (кількість запрошених), більше вибрати не можна
+    await expect(rsvp.getByRole('group', { name: 'Totaal aantal volwassenen' })).toContainText('2');
+    await expect(rsvp.getByRole('button', { name: t.adultsPlus })).toBeDisabled();
     await page.locator('#rsvp-guest-0').fill('Partner Twee');
     await rsvp.getByRole('button', { name: t.send }).click();
     await expect(rsvp.getByRole('status')).toContainText(t.thanks);
@@ -96,7 +95,7 @@ test.describe('Тестові посилання g001–g005', () => {
     const t = T.de;
     await expect(rsvp.getByRole('heading', { name: t.title })).toBeVisible();
     await expect(rsvp.getByText('Kinder sind bei uns natürlich herzlich willkommen', { exact: false })).toBeVisible();
-    await rsvp.getByRole('button', { name: t.adultsPlus }).click();
+    await expect(rsvp.getByRole('button', { name: t.adultsPlus })).toBeDisabled();
     await page.locator('#rsvp-guest-0').fill('Partnerin Drei');
     // За замовчуванням уже 2 дитини
     await expect(page.locator('#rsvp-kid-0')).toBeVisible();
@@ -121,7 +120,7 @@ test.describe('Тестові посилання g001–g005', () => {
     const rsvp = await openRsvp(page, 'lang=en&id=g004&type=party&seats=2&guest=Test+Four');
     const t = T.en;
     await expect(rsvp.getByRole('heading', { name: t.title })).toBeVisible();
-    await rsvp.getByRole('button', { name: t.adultsPlus }).click();
+    await expect(rsvp.getByRole('button', { name: t.adultsPlus })).toBeDisabled();
     await page.locator('#rsvp-guest-0').fill('Partner Four');
     await rsvp.getByRole('button', { name: t.send }).click();
     await expect(rsvp.getByRole('status')).toContainText(t.thanks);
@@ -137,7 +136,7 @@ test.describe('Тестові посилання g001–g005', () => {
     const rsvp = await openRsvp(page, 'lang=nl&id=g005&seats=2&kids=1&guest=Test+Vijf');
     const t = T.nl;
     // Спершу заповнюємо супровід, потім передумуємо — у відповідь він не має потрапити
-    await rsvp.getByRole('button', { name: t.adultsPlus }).click();
+    await expect(rsvp.getByRole('button', { name: t.adultsPlus })).toBeDisabled();
     await page.locator('#rsvp-guest-0').fill('Niet Meegaan');
     await rsvp.getByRole('button', { name: t.no }).click();
     await expect(page.locator('#rsvp-guest-0')).toHaveCount(0);
@@ -185,6 +184,23 @@ test.describe('Крайові випадки', () => {
     expect(sent[0].get(ENTRY.notes)).toBe('Children: Lia (4)');
   });
 
+  test('пара: лічильник одразу на 2, гість може зменшити до 1', async ({ page }) => {
+    const sent = await captureForm(page);
+    const rsvp = await openRsvp(page, 'lang=en&id=g010&seats=2&guest=Solo');
+    // Поле для другої особи вже є і обовʼязкове: порожнім форма не піде
+    await expect(page.locator('#rsvp-guest-0')).toBeVisible();
+    await rsvp.getByRole('button', { name: T.en.send }).click();
+    await page.waitForTimeout(300);
+    expect(sent).toHaveLength(0);
+    // Приходить сам: «–» прибирає другу особу
+    await rsvp.getByRole('button', { name: 'Fewer adults' }).click();
+    await expect(page.locator('#rsvp-guest-0')).toHaveCount(0);
+    await rsvp.getByRole('button', { name: T.en.send }).click();
+    await expect(rsvp.getByRole('status')).toBeVisible();
+    expect(sent[0].get(ENTRY.names)).toBe('[Day · EN · #g010] Solo');
+    expect(sent[0].get(ENTRY.adults)).toBe('1');
+  });
+
   test('немає інтернету → повідомлення про помилку, форма лишається', async ({ page }) => {
     await captureForm(page, { fail: true });
     const rsvp = await openRsvp(page, 'lang=en&guest=Offline');
@@ -206,7 +222,7 @@ test.describe('Повторні відповіді', () => {
   test('гість повертається: бачить свою відповідь і може її змінити', async ({ page }) => {
     const sent = await captureForm(page);
     let rsvp = await openRsvp(page, 'lang=ua&id=g003&seats=2&guest=Тест+Три');
-    await rsvp.getByRole('button', { name: T.ua.adultsPlus }).click();
+    await expect(rsvp.getByRole('button', { name: T.ua.adultsPlus })).toBeDisabled();
     await page.locator('#rsvp-guest-0').fill('Друга Особа');
     await page.locator('#rsvp-diet').fill('без глютену');
     await rsvp.getByRole('button', { name: T.ua.send }).click();

@@ -47,7 +47,7 @@ const translations = {
     programTitle: "Програма дня",
     locationTitle: "Де все відбуватиметься",
     venueName: "Пляжний павільйон «Surf en Beach»",
-    venueAddress: "Katwijk aan Zee, Нідерланди",
+    venueAddress: "Boulevard Zeezijde 9, Katwijk aan Zee, Нідерланди",
     parkingTitle: "Паркування",
     parkingText:
       "Рекомендований підземний паркінг прямо біля пляжу: Parkeergarage Boulevard Zeezijde. Звідти до павільйону всього кілька хвилин пішки.",
@@ -71,7 +71,7 @@ const translations = {
     programTitle: "Dagprogramma",
     locationTitle: "Locatie & Parkeren",
     venueName: "Strandpaviljoen «Surf en Beach»",
-    venueAddress: "Katwijk aan Zee, Nederland",
+    venueAddress: "Boulevard Zeezijde 9, Katwijk aan Zee, Nederland",
     parkingTitle: "Parkeergelegenheid",
     parkingText:
       "We raden aan om te parkeren in 'Parkeergarage Boulevard Zeezijde', die direct aan het strand ligt. Vanaf daar is het slechts een paar minuten lopen naar het paviljoen.",
@@ -95,7 +95,7 @@ const translations = {
     programTitle: "Tagesprogramm",
     locationTitle: "Ort & Parken",
     venueName: "Strandpavillon «Surf en Beach»",
-    venueAddress: "Katwijk aan Zee, Niederlande",
+    venueAddress: "Boulevard Zeezijde 9, Katwijk aan Zee, Niederlande",
     parkingTitle: "Parkmöglichkeiten",
     parkingText:
       "Wir empfehlen das Parken im Parkhaus 'Parkeergarage Boulevard Zeezijde' direkt am Strand. Von dort sind es nur wenige Gehminuten zum Pavillon.",
@@ -119,7 +119,7 @@ const translations = {
     programTitle: "The Day's Programme",
     locationTitle: "Venue & Parking",
     venueName: "Beach pavilion «Surf en Beach»",
-    venueAddress: "Katwijk aan Zee, the Netherlands",
+    venueAddress: "Boulevard Zeezijde 9, Katwijk aan Zee, the Netherlands",
     parkingTitle: "Parking",
     parkingText:
       "We recommend the underground car park right by the beach: Parkeergarage Boulevard Zeezijde. From there it's just a few minutes' walk to the pavilion.",
@@ -529,7 +529,7 @@ export default function WeddingSite({ lang = "ua" }) {
             <p className="text-sm text-[#2C352B] font-normal leading-relaxed text-center">
               {tr(lang, {
                 ua: "Прохання від нареченої: будь ласка, залишіть білий, айворі (Ivory) та світло-кремові відтінки виключно для головної героїні свята 🤍",
-                nl: "Verzoek van de bruid: laat wit, ivory en lichte crèmetinten alsjeblieft exclusief voor de bruid 🤍",
+                nl: "Verzoek van de bruid: laat wit, ivoor en lichte crèmetinten alsjeblieft exclusief voor de bruid 🤍",
                 de: "Wunsch der Braut: Bitte überlasst Weiß, Ivory und helle Cremetöne ausschließlich der Braut 🤍",
                 en: "A little wish from the bride: please leave white, ivory and light cream shades for the bride only 🤍",
               })}
