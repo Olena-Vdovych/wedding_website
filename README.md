@@ -18,8 +18,7 @@ npm install      # install dependencies (first time, and after package.json chan
 npm run dev      # run the site locally
 ```
 
-While `vite.config.js` has `base: '/wedding_website/'`, the local address is:
-`http://localhost:5173/wedding_website/`
+The local address is `http://localhost:5173/`.
 
 | Command | What it does |
 |---|---|
@@ -181,22 +180,19 @@ If you change a question in the Google Form, update the `entry.…` numbers in `
 
 ## Deployment
 
-### Current setup: GitHub Pages
+### Current setup: GitHub Pages with a custom domain
 
 ```bash
 npm run deploy
 ```
 
-The site is published at `https://olena-vdovych.github.io/wedding_website/`.
+The site is published at `https://dennisenolena2027.nl` (domain bought at Hostinger, hosting stays on GitHub Pages).
 
-### Moving to Netlify / Cloudflare Pages / Vercel (nicer address)
-
-1. In `vite.config.js`, change `base: '/wedding_website/'` to `base: '/'`.
-2. In `index.html`, replace the addresses in `og:url`, `og:image`, `og:image:secure_url` and `twitter:image` with the new site address. To refresh messenger caches, bump `?v=2` to `?v=3`.
-3. Run `npm run build`.
-4. Netlify: drag the `dist/` folder onto https://app.netlify.com/drop. Cloudflare Pages / Vercel: connect the GitHub repository (build command `npm run build`, output directory `dist`).
-5. A custom domain (for example a `.nl`) is connected in the hosting settings; HTTPS is enabled automatically.
-6. The `predeploy` and `deploy` scripts and the `gh-pages` package are no longer needed and can be removed from `package.json`.
+- `public/CNAME` holds the domain, so every deploy keeps the custom domain set in GitHub. Do not delete it.
+- `vite.config.js` has `base: '/'`, and `.env` has `VITE_SITE_URL=https://dennisenolena2027.nl` (used in link previews).
+- DNS at Hostinger (Domains → DNS / Nameservers): four `A` records for `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, and `CNAME` `www` → `olena-vdovych.github.io`. No other `A`, `AAAA` or `ALIAS` records for `@`.
+- GitHub → repository Settings → Pages: Custom domain `dennisenolena2027.nl`, Enforce HTTPS on.
+- The old address `https://olena-vdovych.github.io/wedding_website/` redirects to the new domain automatically.
 
 ---
 
