@@ -381,12 +381,12 @@ export default function WeddingSite({ lang = "ua" }) {
                 {
                   time: "23:10",
                   approx: true,
-                  title: tr(lang, { ua: "20 хвилин hardcore для Денніса", nl: "20 minuten hardcore voor Dennis", de: "20 Minuten Hardcore für Dennis", en: "20 minutes of hardcore for Dennis" }),
+                  title: tr(lang, { ua: "20 хвилин hardstyle для Денніса", nl: "20 minuten hardstyle voor Dennis", de: "20 Minuten Hardstyle für Dennis", en: "20 minutes of hardstyle for Dennis" }),
                   note: tr(lang, {
-                    ua: "Спеціально для Денніса: наприкінці вечірки 20 хвилин hardcore. Приєднуйтесь або перепочиньте з напоєм, вибір за вами.",
-                    nl: "Speciaal voor Dennis: aan het eind van het feest 20 minuten hardcore. Doe mee of neem even een pauze, jullie kiezen.",
-                    de: "Extra für Dennis: Am Ende der Party gibt es 20 Minuten Hardcore. Tanzt mit oder gönnt euch eine kleine Pause, ihr entscheidet.",
-                    en: "Especially for Dennis: at the end of the party, 20 minutes of hardcore. Join in on the dance floor or take a little break with a drink, it's up to you.",
+                    ua: "Спеціально для Денніса: наприкінці вечірки 20 хвилин hardstyle. Приєднуйтесь або перепочиньте з напоєм, вибір за вами.",
+                    nl: "Speciaal voor Dennis: aan het eind van het feest 20 minuten hardstyle. Doe mee of neem even een pauze, jullie kiezen.",
+                    de: "Extra für Dennis: Am Ende der Party gibt es 20 Minuten Hardstyle. Tanzt mit oder gönnt euch eine kleine Pause, ihr entscheidet.",
+                    en: "Especially for Dennis: at the end of the party, 20 minutes of hardstyle. Join in on the dance floor or take a little break with a drink, it's up to you.",
                   }),
                   icon: Music,
                   forPartyOnly: true
