@@ -4,14 +4,7 @@ import {
   Calendar,
   MapPin,
   Shirt,
-  Clock,
-  GlassWater,
-  Camera,
-  Utensils,
-  Users,
-  Cake,
   Gift,
-  Music,
   Sparkles,
   Sun,
   Waves,
@@ -32,6 +25,7 @@ import RouteMap from "./RouteMap";
 import PhotoStory from "./PhotoStory";
 import PalettePebbles from "./PalettePebbles";
 import Butterfly from "./Butterfly";
+import Program from "./Program";
 import { useScrollFrame, moveByDepth } from "./useParallax";
 import { isDeadlinePassed } from "./Dates";
 import { EVENT } from "./config";
@@ -353,128 +347,9 @@ export default function WeddingSite({ lang = "ua" }) {
         </section>
       </ScrollReveal>
 
-      {/* PROGRAM (TIMELINE) */}
+      {/* PROGRAM (TIMELINE): фон іде від дня до ночі разом із розкладом */}
       <ScrollReveal>
-        <section id="program" className="bg-white/70 backdrop-blur-md py-20 border-y border-[#E2E8E1] relative shadow-xs">
-          <div className="max-w-xl mx-auto px-6">
-            <h2 className="text-3xl font-serif text-center text-[#2C352B] mb-12 flex justify-center items-center gap-3">
-              <Clock size={24} className="text-[#556652]" /> {t.programTitle}
-            </h2>
-            <p className="text-center text-xs text-gray-600 font-light -mt-8 mb-12">
-              {tr(lang, {
-                ua: "Орієнтовний розклад, час може трохи змінитися.",
-                nl: "Indicatief programma, tijden kunnen iets verschuiven.",
-                de: "Voraussichtlicher Ablauf, die Zeiten können sich leicht verschieben.",
-                en: "Approximate schedule, times may shift a little.",
-              })}
-            </p>
-
-            <div className="relative border-l-2 border-[#CBD5CC] ml-6 md:ml-32 space-y-10">
-              <div className="absolute top-0 -left-[2px] w-[2px] h-full bg-gradient-to-b from-[#8A9A86] via-[#D8C2A8] to-transparent" />
-
-              {[
-                {
-                  time: "13:30",
-                  title: tr(lang, { ua: "Збір гостей на терасі", nl: "Ontvangst van gasten", de: "Empfang der Gäste", en: "Welcome drinks on the terrace" }),
-                  icon: GlassWater,
-                  forPartyOnly: false
-                },
-                {
-                  time: "14:00",
-                  title: tr(lang, { ua: "Весільна церемонія на піску", nl: "Huwelijksceremonie op het strand", de: "Hochzeitszeremonie am Strand", en: "Wedding ceremony on the beach" }),
-                  icon: Heart,
-                  forPartyOnly: false
-                },
-                {
-                  time: "15:00",
-                  title: tr(lang, { ua: "Привітання, спільні фото й аперитив", nl: "Felicitaties, foto's & borrel", de: "Glückwünsche, Fotos & Umtrunk", en: "Congratulations, photos & drinks" }),
-                  icon: Camera,
-                  forPartyOnly: false
-                },
-                {
-                  time: "17:30",
-                  title: tr(lang, { ua: "Святковий Beach BBQ", nl: "Feestelijke strand-BBQ", de: "Festliches Strand-BBQ", en: "Festive beach BBQ" }),
-                  icon: Utensils,
-                  forPartyOnly: false
-                },
-                {
-                  time: "19:30",
-                  title: tr(lang, { ua: "Збір вечірніх гостей", nl: "Ontvangst avondgasten", de: "Empfang der Abendgäste", en: "Evening guests arrive" }),
-                  icon: Users,
-                  forPartyOnly: true
-                },
-                {
-                  time: "20:00",
-                  title: tr(lang, { ua: "Розрізання весільного торта", nl: "Aansnijden van de bruidstaart", de: "Anschnitt der Hochzeitstorte", en: "Cutting the wedding cake" }),
-                  icon: Cake,
-                  forPartyOnly: true
-                },
-                {
-                  time: "20:30",
-                  title: tr(lang, { ua: "Перший танець і вечірка", nl: "Openingsdans & feest", de: "Eröffnungstanz & Party", en: "First dance & party" }),
-                  icon: Music,
-                  forPartyOnly: true
-                },
-                {
-                  time: "23:10",
-                  approx: true,
-                  title: tr(lang, { ua: "20 хвилин hardstyle для Денніса", nl: "20 minuten hardstyle voor Dennis", de: "20 Minuten Hardstyle für Dennis", en: "20 minutes of hardstyle for Dennis" }),
-                  note: tr(lang, {
-                    ua: "Спеціально для Денніса: наприкінці вечірки 20 хвилин hardstyle. Приєднуйтесь або перепочиньте з напоєм, вибір за вами.",
-                    nl: "Speciaal voor Dennis: aan het eind van het feest 20 minuten hardstyle. Doe mee of neem even een pauze, jullie kiezen.",
-                    de: "Extra für Dennis: Am Ende der Party gibt es 20 Minuten Hardstyle. Tanzt mit oder gönnt euch eine kleine Pause, ihr entscheidet.",
-                    en: "Especially for Dennis: at the end of the party, 20 minutes of hardstyle. Join in on the dance floor or take a little break with a drink, it's up to you.",
-                  }),
-                  icon: Music,
-                  forPartyOnly: true
-                },
-                {
-                  time: "23:45",
-                  approx: true,
-                  title: tr(lang, { ua: "Спільний танець двох родин", nl: "Gezamenlijke dans van de twee families", de: "Gemeinsamer Tanz der beiden Familien", en: "A dance for both families" }),
-                  note: tr(lang, {
-                    ua: "За українською весільною традицією всі разом танцюємо спільний танець як символ обʼєднання двох родин і різних країн.",
-                    nl: "Volgens de Oekraïense huwelijkstraditie dansen we allemaal samen een gezamenlijke dans, als symbool van de verbinding tussen twee families en verschillende landen.",
-                    de: "Nach ukrainischer Hochzeitstradition tanzen wir alle zusammen einen gemeinsamen Tanz als Symbol für die Verbindung zweier Familien und verschiedener Länder.",
-                    en: "Following a Ukrainian wedding tradition, we all dance one dance together, as a symbol of two families and different countries coming together.",
-                  }),
-                  icon: Sparkles,
-                  forPartyOnly: true
-                },
-                {
-                  time: "00:00",
-                  title: tr(lang, { ua: "Завершення святкування", nl: "Afsluiting van het feest", de: "Abschluss der Feier", en: "End of the celebration" }),
-                  icon: Clock,
-                  forPartyOnly: true
-                }
-              ]
-                .filter(item => isPartyOnly ? item.forPartyOnly : true)
-                .map((item, index) => {
-                  const IconComponent = item.icon;
-                  return (
-                    <div key={index} className="relative pl-8 md:pl-10 group">
-                      <div className="absolute -left-[17px] top-0.5 bg-[#F7F8F6] p-1.5 border border-[#8A9A86] rounded-full text-[#556652] shadow-xs transition-all duration-300 group-hover:scale-125 group-hover:bg-[#8A9A86] group-hover:text-white group-hover:shadow-md">
-                        <IconComponent size={16} />
-                      </div>
-
-                      <time className="block md:absolute md:-left-28 md:top-1 text-sm font-mono tracking-wider font-semibold text-[#556652] mb-1 md:mb-0 md:text-right md:w-20 group-hover:text-[#2C352B] transition-colors">
-                        {item.approx ? `~${item.time}` : item.time}
-                      </time>
-
-                      <h3 className="text-lg font-serif text-[#2C352B] group-hover:translate-x-1 transition-transform">
-                        {item.title}
-                      </h3>
-                      {item.note && (
-                        <p className="text-xs md:text-sm text-gray-600 font-light leading-relaxed mt-1">
-                          {item.note}
-                        </p>
-                      )}
-                    </div>
-                  );
-                })}
-            </div>
-          </div>
-        </section>
+        <Program lang={lang} title={t.programTitle} isPartyOnly={isPartyOnly} />
       </ScrollReveal>
 
       {/* VENUE & MAP SECTION */}
