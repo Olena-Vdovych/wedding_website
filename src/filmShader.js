@@ -45,7 +45,7 @@ vec3 sky(vec2 p, float asp){
   cl = smoothstep(.5, .82, cl) * smoothstep(.02, .2, h) * (1. - smoothstep(.6, 1., h));
   vec3 cc = ramp(vec3(1.000,1.000,1.000), vec3(1.000,0.965,0.894), vec3(0.922,0.796,0.627), vec3(0.243,0.310,0.278));
   c = mix(c, cc + sc * .3 * exp(-d * 3.) * up, cl * mix(.75, .5, night));
-  c = mix(c, ramp(vec3(1.5,1.5,1.4), vec3(1.6,1.45,1.1), vec3(1.45,1.02,.72), vec3(1.6,1.,.5)), smoothstep(.056 * DISC, .05 * DISC, d) * up);
+  c = mix(c, ramp(vec3(1.5,1.5,1.4), vec3(1.05,1.,.90), vec3(1.04,.91,.74), vec3(1.6,1.,.5)), smoothstep(.056 * DISC, .05 * DISC, d) * up);
   // зорі, місяць, падаюча зірка
   if (night > 0.) {
     vec2 g = p * 62.; vec2 id = floor(g); float r = hash(id);
