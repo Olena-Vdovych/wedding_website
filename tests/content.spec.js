@@ -8,7 +8,8 @@ async function openSite(page, query) {
   await envelope.click();
   await page.waitForTimeout(400);
   if (await envelope.isVisible().catch(() => false)) await envelope.click().catch(() => {});
-  await expect(page.locator('#faq')).toBeAttached();
+  // зі звичайними анімаціями конверт відкривається ~7,5 с
+  await expect(page.locator('#faq')).toBeAttached({ timeout: 15_000 });
 }
 
 async function faqAnswer(page, question) {
@@ -68,4 +69,29 @@ test('Адреса павільйону з вулицею і дедлайн ні
   await openSite(page, 'lang=nl');
   await expect(page.locator('#venue')).toContainText('Boulevard Zeezijde 9, Katwijk aan Zee');
   await expect(page.locator('#rsvp')).toContainText('Laat het ons uiterlijk 1 juni 2027 weten');
+});
+
+test('Кнопка на першому екрані веде до форми RSVP', async ({ page }) => {
+  await openSite(page, 'lang=nl');
+  await page.getByRole('button', { name: 'Laat weten of je komt' }).click();
+  await expect(page.locator('#rsvp')).toBeInViewport();
+});
+
+test('Після дедлайну кнопки RSVP на першому екрані немає', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-06-15T12:00:00Z'));
+  await openSite(page, 'lang=nl');
+  await expect(page.getByRole('button', { name: 'Laat weten of je komt' })).toHaveCount(0);
+});
+
+test('Глибина: з вимкненими анімаціями шари стоять, зі звичайними рухаються', async ({ page }) => {
+  await openSite(page, 'lang=nl');
+  const layer = page.locator('header [data-depth]').first();
+  await page.evaluate(() => window.scrollTo(0, 200));
+  await page.waitForTimeout(200);
+  expect(await layer.evaluate((el) => el.style.translate)).toBe('');
+
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await openSite(page, 'lang=nl');
+  await page.evaluate(() => window.scrollTo(0, 200));
+  await expect.poll(() => layer.evaluate((el) => el.style.translate)).toBe('0px 44px');
 });

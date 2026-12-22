@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef } from "react";
 import {
   Heart,
   Calendar,
@@ -32,6 +32,8 @@ import RouteMap from "./RouteMap";
 import PhotoStory from "./PhotoStory";
 import PalettePebbles from "./PalettePebbles";
 import Butterfly from "./Butterfly";
+import { useScrollFrame, moveByDepth } from "./useParallax";
+import { isDeadlinePassed } from "./Dates";
 import { EVENT } from "./config";
 import { tr, HTML_LANG } from "./i18n";
 
@@ -39,6 +41,7 @@ const translations = {
   ua: {
     names: "Денніс & Олена",
     scrollDown: "Прокрутіть вниз",
+    rsvpBtn: "Підтвердити присутність",
     date: "10 липня 2027",
     location: "Katwijk aan Zee, Нідерланди",
     storyTitle: "Як усе починалося",
@@ -63,6 +66,7 @@ const translations = {
   nl: {
     names: "Dennis & Olena",
     scrollDown: "Scroll naar beneden",
+    rsvpBtn: "Laat weten of je komt",
     date: "10 juli 2027",
     location: "Katwijk aan Zee, Nederland",
     storyTitle: "Hoe het allemaal begon",
@@ -87,6 +91,7 @@ const translations = {
   de: {
     names: "Dennis & Olena",
     scrollDown: "Nach unten scrollen",
+    rsvpBtn: "Zu- oder absagen",
     date: "10. Juli 2027",
     location: "Katwijk aan Zee, Niederlande",
     storyTitle: "Wie alles begann",
@@ -111,6 +116,7 @@ const translations = {
   en: {
     names: "Dennis & Olena",
     scrollDown: "Scroll down",
+    rsvpBtn: "Let us know if you’re coming",
     date: "10 July 2027",
     location: "Katwijk aan Zee, the Netherlands",
     storyTitle: "How it all began",
@@ -148,8 +154,19 @@ export default function WeddingSite({ lang = "ua" }) {
   const searchParams = new URLSearchParams(window.location.search);
   const isPartyOnly = searchParams.get('type') === 'party';
 
+  // Глибина першого екрана: імена, фото й море рухаються з різною швидкістю під час прокрутки
+  const heroRef = useRef(null);
+  useScrollFrame(heroRef, moveByDepth);
+
+  const scrollToId = (id) => {
+    const next = document.getElementById(id);
+    if (!next) return;
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    next.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  };
+
   return (
-    <div className="min-h-screen bg-[#F7F8F6] text-[#2C352B] font-sans antialiased selection:bg-[#8A9A86] selection:text-white relative overflow-x-hidden">
+    <div className="min-h-screen bg-[#F7F8F6] text-[#2C352B] font-sans antialiased selection:bg-[#8A9A86] selection:text-white relative clip-x">
 
       {/* ПЛАВАЮЧА НАВІГАЦІЯ: меню розділів і кнопка «Нагору» */}
       <SiteNav lang={lang} />
@@ -162,16 +179,16 @@ export default function WeddingSite({ lang = "ua" }) {
       </div>
 
       {/* HERO SECTION */}
-      <header className="relative min-h-screen flex flex-col md:flex-row items-center justify-center px-4 md:px-12 max-w-6xl mx-auto pt-12 pb-48 md:pb-52 gap-8 md:gap-4 z-10">
+      <header ref={heroRef} className="relative min-h-screen flex flex-col md:flex-row items-center justify-center px-4 md:px-12 max-w-6xl mx-auto pt-16 md:pt-12 pb-48 md:pb-52 gap-7 md:gap-4 z-10">
 
         {/* Тло на всю ширину екрана: шавлієве вгорі, теплий пісок унизу, біля моря */}
         <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-screen -z-10 bg-gradient-to-b from-[#E2E8E1]/40 via-[#F7F8F6]/0 to-[#EDE4D3]/80 pointer-events-none" aria-hidden="true" />
 
-        {/* Падаючі пелюстки: лише 4 і повільніше, бо внизу вже рухаються хвилі */}
+        {/* Падаючі пелюстки: лише 2 і повільні, бо внизу вже рухаються хвилі */}
         <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
-          {[...Array(4)].map((_, i) => {
-            const randomLeft = [12, 38, 64, 86][i];
-            const randomDelay = i * 3.5;
+          {[...Array(2)].map((_, i) => {
+            const randomLeft = [12, 80][i];
+            const randomDelay = i * 7;
             const randomDuration = 14 + (i % 2) * 4;
             const petalShape = i % 2 === 0 ? "rounded-[100%_0_60%_30%]" : "rounded-[50%_0_50%_0]";
 
@@ -192,12 +209,13 @@ export default function WeddingSite({ lang = "ua" }) {
           })}
         </div>
 
-        <div className="relative space-y-6 text-center md:text-left md:flex-1 flex flex-col items-center md:items-start z-20 md:-mr-12 lg:-mr-16">
+        {/* На телефоні імена нижчим шаром (z-0): під час прокрутки вони м'яко заходять за фото */}
+        <div data-depth="0.22" className="relative space-y-3 md:space-y-6 text-center md:text-left md:flex-1 flex flex-col items-center md:items-start z-0 md:z-20 md:-mr-12 lg:-mr-16">
           {/* Метелик-провідник №1: прилітає до імен */}
           <Butterfly size={40} delay={2200} className="absolute top-0 left-4 md:left-40 md:-top-4" />
           <div className="flex items-center gap-2 text-[#8A9A86] opacity-0 animate-[fadeInElegant_1.5s_cubic-bezier(0.25,1,0.5,1)_0.2s_both]">
             <Sparkles size={18} className="opacity-70" />
-            <div className="animate-breathe">
+            <div>
               <Heart size={28} strokeWidth={1.2} fill="currentColor" />
             </div>
             <Sparkles size={18} className="opacity-70" />
@@ -238,6 +256,17 @@ export default function WeddingSite({ lang = "ua" }) {
               <MapPin size={16} className="text-[#556652]" /> {t.location}
             </p>
           </div>
+
+          {/* RSVP одразу на першому екрані: форма в самому кінці довгої сторінки */}
+          {!isDeadlinePassed() && (
+            <button
+              type="button"
+              onClick={() => scrollToId('rsvp')}
+              className="inline-flex items-center gap-2 bg-[#556652] text-white px-6 py-3 rounded-full text-sm font-medium shadow-md hover:bg-[#475644] transition-colors opacity-0 animate-[fadeInElegant_2s_cubic-bezier(0.25,1,0.5,1)_1.8s_both]"
+            >
+              <Mail size={16} aria-hidden="true" /> {t.rsvpBtn}
+            </button>
+          )}
         </div>
 
         {/* ФОТО ЗАЛИШЕНО У ПОЧАТКОВОМУ ПРИБЛИЖЕНОМУ МАСШТАБІ */}
@@ -247,41 +276,49 @@ export default function WeddingSite({ lang = "ua" }) {
         >
           {/* Аркова рамка (бохо): заокруглений верх, мʼякі нижні кути */}
           <div className="relative w-full aspect-[3/4] rounded-t-[999px] rounded-b-2xl overflow-hidden shadow-2xl border-[8px] md:border-[12px] border-white bg-white group transform transition-all duration-700 hover:scale-[1.02]">
+            {/* Фото рухається всередині рамки повільніше за неї: ефект вікна. Запас країв дає scale-125 */}
+            <div data-depth="0.05" className="w-full h-full">
             <img
               src={couplePhoto}
               alt={tr(lang, { ua: 'Фото: Денніс і Олена', nl: 'Foto van Dennis en Olena', de: 'Foto von Dennis und Olena', en: 'Photo of Dennis and Olena' })}
               className="w-full h-full object-cover object-center scale-125 md:scale-125 transform transition-transform duration-1000 group-hover:scale-130"
             />
+            </div>
             <div className="absolute inset-0 bg-gradient-to-t from-[#2C352B]/30 via-transparent to-transparent pointer-events-none"></div>
           </div>
         </div>
 
         <button
           type="button"
-          onClick={() => {
-            const next = document.getElementById('story');
-            if (!next) return;
-            const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            next.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-          }}
+          onClick={() => scrollToId('story')}
           className="absolute bottom-32 md:bottom-40 left-1/2 -translate-x-1/2 z-20 text-[11px] uppercase tracking-widest text-[#556652] flex flex-col items-center gap-1 font-medium"
         >
           <span>{t.scrollDown}</span>
-          <ChevronDown size={18} aria-hidden="true" className="animate-bounce" />
+          <ChevronDown size={18} aria-hidden="true" />
         </button>
 
-        {/* МОРЕ: три шари хвиль на всю ширину екрана; передній шар — колір сторінки, тож море «впадає» в сайт */}
-        <div className="hero-waves absolute bottom-0 left-1/2 -translate-x-1/2 w-screen h-28 md:h-36 pointer-events-none z-0" aria-hidden="true">
+        {/* МОРЕ: три шари хвиль на всю ширину екрана; передній шар — колір сторінки, тож море «впадає» в сайт.
+            sticky: на телефоні море видно одразу внизу екрана, фото «виринає» з-за нього,
+            а біля кінця блоку дальні шари (data-depth) піднімаються, як приплив */}
+        <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-screen flex flex-col justify-end pointer-events-none z-10" aria-hidden="true">
+        {/* Мʼякий перехід від піни до тла сторінки, без видимої межі */}
+        <div className="absolute top-full left-0 right-0 h-24 bg-gradient-to-b from-[#F7F8F6] to-[#F7F8F6]/0" />
+        <div className="hero-waves sticky bottom-0 w-full h-28 md:h-36">
+          <div data-depth="-0.16" className="hero-wave-layer">
           <svg className="hero-wave hero-wave-1" viewBox="0 0 1200 150" preserveAspectRatio="none">
             <path d="M0,60 C100,35 200,35 300,60 S500,85 600,60 S800,35 900,60 S1100,85 1200,60 L1200,150 L0,150Z" fill="#A9BFC2" />
           </svg>
+          </div>
+          <div data-depth="-0.08" className="hero-wave-layer">
           <svg className="hero-wave hero-wave-2" viewBox="0 0 1200 150" preserveAspectRatio="none">
             <path d="M0,85 C50,70 100,70 150,85 S250,100 300,85 S400,70 450,85 S550,100 600,85 S700,70 750,85 S850,100 900,85 S1000,70 1050,85 S1150,100 1200,85 L1200,150 L0,150Z" fill="#8FAAAE" />
           </svg>
+          </div>
           <svg className="hero-wave hero-wave-3" viewBox="0 0 1200 150" preserveAspectRatio="none">
             <path d="M0,112 C100,100 200,100 300,112 S500,124 600,112 S800,100 900,112 S1100,124 1200,112 L1200,152 L0,152Z" fill="#F7F8F6" />
             <path d="M0,112 C100,100 200,100 300,112 S500,124 600,112 S800,100 900,112 S1100,124 1200,112" fill="none" stroke="#FFFFFF" strokeWidth="3" />
           </svg>
+        </div>
         </div>
       </header>
 
@@ -311,7 +348,7 @@ export default function WeddingSite({ lang = "ua" }) {
           <PhotoStory lang={lang} />
 
           <div className="flex justify-center items-center gap-2 text-[#D8C2A8] pt-2">
-            <Waves size={24} className="animate-breathe" />
+            <Waves size={24} />
           </div>
         </section>
       </ScrollReveal>
