@@ -17,13 +17,14 @@ float fbm(vec2 p){ float v = 0., a = .5; for (int i = 0; i < 5; i++) { v += a * 
 vec3 ramp(vec3 a, vec3 b, vec3 c, vec3 d){
   return mix(mix(mix(a, b, smoothstep(0., 1., uT)), c, smoothstep(1., 2., uT)), d, smoothstep(2.15, 2.9, uT));
 }
-const float HOR = .34;
+float HOR = .34;  // висота обрію; на телефоні нижче, щоб сонце й місяць було видно під розкладом
+float DISC = 1.;  // розмір сонця й місяця
 
 vec2 sunPos(float asp){
   float k = clamp(uT / 2.35, 0., 1.);
-  return vec2(asp * mix(.2, .62, k), mix(.93, HOR - .07, k * k * .55 + k * .45));
+  return vec2(asp * mix(.2, asp < 1. ? .62 : .77, k), mix(.93, HOR - .07, k * k * .55 + k * .45));
 }
-vec2 moonPos(float asp){ return vec2(asp * (asp < .8 ? .8 : .76), mix(HOR + .03, asp < .8 ? HOR + .075 : .6, smoothstep(2.6, 3.4, uT))); }
+vec2 moonPos(float asp){ return vec2(asp * (asp < .8 ? .68 : .76), mix(HOR + .03, asp < .8 ? HOR + .052 : .6, smoothstep(2.6, 3.4, uT))); }
 
 vec3 sky(vec2 p, float asp){
   float h = clamp((p.y - HOR) / (1. - HOR), 0., 1.);
@@ -42,7 +43,7 @@ vec3 sky(vec2 p, float asp){
   cl = smoothstep(.5, .82, cl) * smoothstep(.02, .2, h) * (1. - smoothstep(.6, 1., h));
   vec3 cc = ramp(vec3(1.), vec3(1.,.93,.80), vec3(1.,.56,.46), vec3(.13,.17,.31));
   c = mix(c, cc + sc * .3 * exp(-d * 3.) * up, cl * mix(.75, .5, night));
-  c = mix(c, ramp(vec3(1.,1.,.96), vec3(1.,.99,.86), vec3(1.,.95,.70), vec3(1.,.8,.5)), smoothstep(.056, .05, d) * up);
+  c = mix(c, ramp(vec3(1.5,1.5,1.4), vec3(1.6,1.45,1.1), vec3(1.6,.95,.58), vec3(1.6,1.,.5)), smoothstep(.056 * DISC, .05 * DISC, d) * up);
   // зорі, місяць, падаюча зірка
   if (night > 0.) {
     vec2 g = p * 62.; vec2 id = floor(g); float r = hash(id);
@@ -52,7 +53,7 @@ vec3 sky(vec2 p, float asp){
     vec2 m = moonPos(asp); float md = length(p - m);
     c += vec3(.95,.88,.68) * (.26 * exp(-md * 7.)) * night;
     float tex = .9 + .1 * noise(p * 40.);
-    c = mix(c, vec3(1.,.96,.84) * tex, smoothstep(.043, .039, md) * night);
+    c = mix(c, vec3(1.,.96,.84) * tex, smoothstep(.043 * DISC, .039 * DISC, md) * night);
     float q = fract(uTime / 7.), len = .16;
     vec2 a = vec2(asp * (.15 + .5 * hash(vec2(floor(uTime / 7.), 2.))), .97), dir = normalize(vec2(1., -.42));
     vec2 v = p - (a + dir * q * 4.); float al = dot(v, -dir), pe = length(v + dir * al);
@@ -71,7 +72,7 @@ vec3 sky(vec2 p, float asp){
 }
 
 void main(){
-  vec2 uv = gl_FragCoord.xy / uRes; float asp = uRes.x / uRes.y; vec2 p = vec2(uv.x * asp, uv.y);
+  vec2 uv = gl_FragCoord.xy / uRes; float asp = uRes.x / uRes.y; if (asp < .8) { HOR = .26; DISC = .62; } vec2 p = vec2(uv.x * asp, uv.y);
   float night = smoothstep(2.3, 2.95, uT);
   vec3 c;
   if (p.y > HOR) c = sky(p, asp);

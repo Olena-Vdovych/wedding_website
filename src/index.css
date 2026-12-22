@@ -1039,44 +1039,38 @@
     to { clip-path: inset(-10px -10px -10px -10px); }
 }
 
-/* ===================== ПРОГРАМА ЯК ФІЛЬМ (ProgramFilm.jsx) ===================== */
+/* ===================== ПРОГРАМА НАД ЖИВИМ МОРЕМ (ProgramFilm.jsx) ===================== */
+/* --lights: гірлянди, --dark: темрява; обидва 0…1, змінює ProgramFilm.jsx */
 .film {
     --lights: 0;
     --dark: 0;
     position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: min(100vh, 60rem);
+    overflow: hidden;
+    background: #CFE2E8;
     color: #22302F;
 }
 
-.film-stage {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    height: 100lvh;
-    overflow: hidden;
-    background: #CFE2E8;
-}
+.film canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 
-.film-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-
-/* Мʼяка межа зверху: сторінка переходить у небо */
-.film-stage::before {
-    content: "";
+/* Сторінка мʼяко переходить у небо */
+.film-sky-edge {
     position: absolute;
     inset: 0 0 auto;
-    z-index: 1;
-    height: 14vh;
+    height: 4.5rem;
     background: linear-gradient(#F7F8F6, rgba(247, 248, 246, 0));
-    opacity: calc(1 - var(--dark) * 1.6 - var(--lights));
 }
 
-.film-lights, .film-bulbs { position: absolute; left: 0; top: 4.2rem; width: 100%; height: 16vh; z-index: 1; }
+.film-lights, .film-bulbs { position: absolute; left: 0; top: 3.4rem; width: 100%; height: 6rem; }
 .film-lights { opacity: calc(0.35 + var(--lights) * 0.65); }
 
 .film-bulbs i {
     position: absolute;
     width: 9px;
     height: 9px;
-    margin: 0 0 0 -4px;
+    margin-left: -4px;
     border-radius: 50%;
     background: #FFE9B0;
     box-shadow: 0 0 6px 2px #FFD98A, 0 0 26px 9px rgba(255, 196, 96, 0.55);
@@ -1089,84 +1083,71 @@
     --petal: #FFFFFF;
     --petal2: #F0CDB8;
     position: absolute;
-    right: 5%;
-    bottom: 7.2vh;
-    height: 23vh;
+    right: max(5%, calc(50% - 34rem));
+    bottom: 3.6rem;
+    height: 11.5rem;
     color: #7A5B3C;
     filter: brightness(calc(1 - var(--dark) * 0.62)) saturate(calc(1 - var(--dark) * 0.25));
 }
 
-.film-title {
-    position: absolute;
-    top: 1.35rem;
-    left: 1.25rem;
-    z-index: 2;
-    font-family: var(--font-script);
-    font-size: 1.9rem;
-    line-height: 1.1;
-}
+/* Знизу лишаємо місце морю: обрій у шейдері на 26% висоти на телефоні й на 34% на широкому екрані */
+.film-content { position: relative; width: 100%; max-width: 36rem; margin: 0 auto; padding: 7.6rem 1rem 22rem; }
 
-.film-moments { list-style: none; margin: 0; padding: 0; }
-
-.film-moment {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 23vh;
-    z-index: 2;
-    max-width: 40rem;
-    margin: 0 auto;
-    padding: 0 1.75rem;
+.film h2 {
     text-align: center;
-    will-change: transform, opacity;
+    font-family: var(--font-script);
+    font-size: 2.5rem;
+    line-height: 1.15;
 }
 
-.film-moment:not(:first-child) { opacity: 0; }
-
-.film-moment time {
-    display: block;
-    font-family: var(--font-serif);
-    font-variant-numeric: lining-nums;
-    font-weight: 300;
-    font-size: clamp(5rem, 25vw, 9.5rem);
-    line-height: 0.95;
-    letter-spacing: -0.02em;
+.film-panel {
+    list-style: none;
+    margin: 0;
+    padding: 0.4rem;
+    border-radius: 1.4rem;
+    background: rgba(255, 255, 255, 0.62);
+    box-shadow: 0 20px 44px -22px rgba(30, 30, 60, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+    transition: background 0.8s, box-shadow 0.8s, color 0.5s;
 }
 
-.film-moment h3 {
-    margin-top: 0.7rem;
-    font-family: var(--font-serif);
-    font-weight: 500;
-    font-size: clamp(1.6rem, 6.6vw, 2.6rem);
-    font-variant-numeric: lining-nums;
-    line-height: 1.12;
-    text-wrap: balance;
+.film-panel button {
+    display: grid;
+    grid-template-columns: 17px 3.7rem 1fr auto;
+    gap: 0.65rem;
+    align-items: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.3rem 0.7rem;
+    text-align: left;
+    cursor: pointer;
 }
 
-.film-moment p { margin: 0.8rem auto 0; max-width: 28rem; font-size: 0.95rem; line-height: 1.5; }
+.film-panel li { border-radius: 1rem; transition: background 0.5s; }
+.film-panel li.is-on { background: rgba(255, 255, 255, 0.72); }
+.film-panel svg { opacity: 0.75; }
+.film-panel time { font-family: var(--font-serif); font-variant-numeric: lining-nums tabular-nums; font-size: 1.3rem; font-weight: 600; line-height: 1; }
+.film-panel span { font-family: var(--font-serif); font-variant-numeric: lining-nums; font-size: 1.12rem; font-weight: 500; line-height: 1.15; }
+.film-panel .film-more { transition: transform 0.4s; }
+.film-panel .is-on .film-more { transform: rotate(180deg); }
 
-@media (max-width: 359px) {
-    .film-title { font-size: 1.15rem; top: 1.6rem; left: 0.8rem; }
+.film-extra { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s ease; }
+.film-extra p { overflow: hidden; visibility: hidden; padding: 0 0.9rem 0 2.45rem; font-size: 0.85rem; line-height: 1.45; transition: visibility 0.5s; }
+.film-extra p::after { content: ""; display: block; height: 0.7rem; }
+.is-on .film-extra { grid-template-rows: 1fr; }
+.is-on .film-extra p { visibility: visible; }
+
+.film-hint { width: fit-content; margin: 0.4rem auto 1rem; text-align: center; font-size: 0.78rem; line-height: 1.4; text-wrap: balance; }
+
+/* Захід і ніч: світлий текст на темному склі */
+.film h2, .film-hint { transition: color 0.5s; }
+.film-dark { color: #FFFAF0; }
+.film-dark h2, .film-dark .film-hint { text-shadow: 0 1px 12px rgba(20, 18, 50, 0.7); }
+.film-dark .film-panel { background: rgba(28, 24, 58, 0.56); }
+.film-dark .film-panel { box-shadow: 0 20px 44px -22px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
+.film-dark .film-panel li.is-on { background: rgba(255, 255, 255, 0.17); }
+
+@media (min-width: 768px) {
+    .film-content { padding-bottom: 20rem; }
 }
 
-@media (max-height: 600px) {
-    .film-moment { top: 20vh; }
-    .film-moment p { font-size: 0.82rem; line-height: 1.4; }
-}
-
-.film-title, .film-moment { transition: color 0.5s; }
-
-.film-light-text { color: #FFFAF0; }
-.film-light-text .film-title, .film-light-text .film-moment { text-shadow: 0 1px 14px rgba(20, 18, 50, 0.55), 0 0 2px rgba(20, 18, 50, 0.35); }
-
-.film-dots { position: absolute; right: 0.8rem; top: 50%; z-index: 2; display: grid; gap: 0.6rem; transform: translateY(-50%); }
-.film-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.35; transition: all 0.3s; }
-.film-dot.is-on { opacity: 1; transform: scale(1.7); }
-
-.film-foam { position: absolute; left: 0; bottom: -1px; width: 100%; height: 5vh; }
-
-.film-note { background: linear-gradient(#F7F8F6, rgba(247, 248, 246, 0)); padding: 1.5rem 1.5rem 0; text-align: center; font-size: 0.75rem; color: #4B5563; }
-.film-list { max-width: 28rem; margin: 0.75rem auto 0; padding: 0 1.5rem; }
-.film-list summary { cursor: pointer; padding: 0.75rem; text-align: center; color: #556652; font-size: 0.95rem; text-decoration: underline; text-underline-offset: 4px; }
-.film-list li { display: flex; gap: 1rem; padding: 0.55rem 0; border-top: 1px solid #E2E8E1; font-family: var(--font-serif); font-size: 1.1rem; }
-.film-list b { flex: none; width: 4rem; font-weight: 600; color: #556652; }
+.film-foam { position: absolute; left: 0; bottom: -1px; width: 100%; height: 2.4rem; }

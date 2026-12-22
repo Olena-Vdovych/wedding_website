@@ -1,19 +1,17 @@
 import React, { useEffect, useRef, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { tr } from "./i18n";
 import { getProgramItems } from "./programItems";
 import { createFilm } from "./filmShader";
 import Program from "./Program";
 
-// Програма як короткий фільм: живе море на весь екран, моменти дня змінюються по одному.
-// Час доби (T) для кожного пункту: 0 — день, 1 — золота година, 2 — захід, 3 — ніч.
-const HOUR = { "13:30": 0, "14:00": 0.2, "15:00": 0.45, "17:30": 0.8, "19:30": 1.15, "20:00": 1.45, "20:30": 1.95, "23:10": 3, "23:45": 3.2, "00:00": 3.5 };
+// Програма дня на одному екрані: увесь розклад видно одразу, а за ним живе море.
+// Коли блок зʼявляється, день сам проходить від полудня до ночі; дотик до пункту показує його годину.
+// Час доби (T): 0 — день, 1 — золота година, 2 — захід, 3 — ніч.
+const HOUR = { "13:30": 0, "14:00": 0.2, "15:00": 0.45, "17:30": 0.8, "19:30": 1.15, "20:00": 1.45, "20:30": 2.12, "23:10": 3, "23:45": 3.2, "00:00": 3.5 };
 const PARTY = { "23:10": 1, "23:45": 0.45 };
+const STEP_MS = 1500; // скільки триває один пункт, поки день іде сам
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const at = (list, pos) => {
-  const i = Math.min(list.length - 1, Math.floor(pos));
-  const next = list[Math.min(list.length - 1, i + 1)];
-  return list[i] + (next - list[i]) * (pos - i);
-};
 
 // Гірлянда: лампочки на двох провислих дротах (координати 0…100 × 0…30)
 const BULBS = [[0, 4, 52, 9, 13], [48, 9, 100, 3, 12]].flatMap(([x0, y0, x1, y1, n]) =>
@@ -50,10 +48,19 @@ export default function ProgramFilm(props) {
   const { lang = "ua", title, isPartyOnly = false } = props;
   const sectionRef = useRef(null);
   const canvasRef = useRef(null);
+  const target = useRef(0); // пункт, до якого йде небо
+  const auto = useRef(true); // день іде сам, доки гість не торкнувся розкладу
+  const [active, setActive] = useState(0);
   const [plain, setPlain] = useState(
     () => typeof window === "undefined" || Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)
   );
   const items = getProgramItems(lang).filter((item) => (isPartyOnly ? item.forPartyOnly : true));
+
+  const choose = (i) => {
+    auto.current = false;
+    target.current = i;
+    setActive(i);
+  };
 
   useEffect(() => {
     if (plain) return undefined;
@@ -64,15 +71,15 @@ export default function ProgramFilm(props) {
       setPlain(true); // старий телефон без WebGL — звичайний розклад
       return undefined;
     }
-    const moments = [...section.querySelectorAll(".film-moment")];
-    const dots = [...section.querySelectorAll(".film-dot")];
-    const hours = moments.map((m) => HOUR[m.dataset.time]);
-    const party = moments.map((m) => PARTY[m.dataset.time] || 0);
+    const times = getProgramItems("en").filter((item) => (isPartyOnly ? item.forPartyOnly : true)).map((item) => item.time);
     let quality = Math.min(1.25, Math.max(0.75, (window.devicePixelRatio || 1) * 0.5));
     let raf = 0;
     let visible = false;
     let last = 0;
     let slow = 0;
+    let played = 0;
+    let T = HOUR[times[target.current]];
+    let party = 0;
     const resize = () => film && film.resize(quality);
 
     const frame = (now) => {
@@ -87,21 +94,25 @@ export default function ProgramFilm(props) {
         slow = 0;
         resize();
       }
-      const box = section.getBoundingClientRect();
-      const pos = clamp(-box.top / Math.max(1, box.height - window.innerHeight)) * (moments.length - 1);
-      const T = at(hours, pos);
-      film.draw((now / 1000) % 3600, T, at(party, pos));
-      moments.forEach((m, i) => {
-        const d = pos - i;
-        const o = clamp(1.7 - Math.abs(d) * 3.5);
-        m.style.opacity = o.toFixed(3);
-        m.style.visibility = o > 0 ? "visible" : "hidden";
-        m.style.transform = `translateY(${(-d * 70).toFixed(1)}px) scale(${(1 - Math.abs(d) * 0.08).toFixed(3)})`;
-      });
-      dots.forEach((dot, i) => dot.classList.toggle("is-on", Math.round(pos) === i));
+      const dt = Math.min(gap, 100);
+      if (auto.current) {
+        const box = section.getBoundingClientRect();
+        const seen = Math.min(box.bottom, window.innerHeight) - Math.max(box.top, 0);
+        if (seen > window.innerHeight * 0.55) played += dt;
+        const i = Math.min(times.length - 1, Math.floor(played / STEP_MS));
+        if (i !== target.current) {
+          target.current = i;
+          setActive(i);
+        }
+      }
+      const time = times[target.current];
+      const k = 1 - Math.exp(-dt / 650);
+      T += (HOUR[time] - T) * k;
+      party += ((PARTY[time] || 0) - party) * k;
+      film.draw((now / 1000) % 3600, T, party < 0.01 ? 0 : party);
       section.style.setProperty("--lights", clamp((T - 0.95) / 0.6).toFixed(3));
       section.style.setProperty("--dark", clamp((T - 2) / 0.9).toFixed(3));
-      section.classList.toggle("film-light-text", T > 1.7);
+      section.classList.toggle("film-dark", T > 1.7);
     };
 
     const io = new IntersectionObserver(([e]) => {
@@ -131,65 +142,65 @@ export default function ProgramFilm(props) {
       canvas.removeEventListener("webglcontextrestored", onRestored);
       if (film) film.dispose();
     };
-  }, [plain, lang, isPartyOnly]);
+  }, [plain, isPartyOnly]);
 
   if (plain) return <Program {...props} />;
 
   return (
     <div className="relative">
-      <section id="program" ref={sectionRef} className="film" style={{ height: `${items.length * 52 + 60}vh` }}>
-        <div className="film-stage">
-          <canvas ref={canvasRef} aria-hidden="true" />
-
-          <svg className="film-lights" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
+      <section id="program" ref={sectionRef} className="film">
+        <canvas ref={canvasRef} aria-hidden="true" />
+        <div className="film-sky-edge" aria-hidden="true" />
+        <div aria-hidden="true">
+          <svg className="film-lights" viewBox="0 0 100 30" preserveAspectRatio="none">
             <path d="M0 4 Q26 17.5 52 9 Q74 17 100 3" fill="none" stroke="#2C2A33" strokeOpacity=".45" strokeWidth="1" vectorEffect="non-scaling-stroke" />
           </svg>
-          <div className="film-bulbs" aria-hidden="true">
+          <div className="film-bulbs">
             {BULBS.map(([x, y], i) => (
-              <i key={i} style={{ left: `${x}%`, top: `${(y / 30) * 100}%`, animationDelay: `${(i * 0.37) % 3}s` }} />
+              <i key={i} style={{ left: `${x}%`, top: `${(y / 30) * 100}%` }} />
             ))}
           </div>
-          <div aria-hidden="true"><Arch /></div>
-
-          <h2 className="film-title">{title}</h2>
-          <div className="film-dots" aria-hidden="true">
-            {items.map((item) => <i key={item.time} className="film-dot" />)}
-          </div>
-
-          <ol className="film-moments">
-            {items.map((item) => (
-              <li key={item.time} className="film-moment" data-time={item.time} data-phase={item.phase}>
-                <time>{item.approx ? `~${item.time}` : item.time}</time>
-                <h3>{item.title}</h3>
-                {item.note && <p>{item.note}</p>}
-              </li>
-            ))}
-          </ol>
-
-          <svg className="film-foam" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0,28 C100,12 200,12 300,28 S500,44 600,28 S800,12 900,28 S1100,44 1200,28 L1200,61 L0,61Z" fill="#F7F8F6" />
-          </svg>
+          <Arch />
         </div>
+
+        <div className="film-content">
+          <h2>{title}</h2>
+          <p className="film-hint">
+            {tr(lang, {
+              ua: "Торкніться часу, щоб побачити цю годину. Розклад орієнтовний.",
+              nl: "Tik op een tijd om dat moment te zien. Tijden zijn indicatief.",
+              de: "Tippt auf eine Uhrzeit, um den Moment zu sehen. Zeiten sind Richtwerte.",
+              en: "Tap a time to see that moment. Times are approximate.",
+            })}
+          </p>
+          <ol className="film-panel">
+            {items.map((item, i) => {
+              const IconComponent = item.icon;
+              const on = i === active;
+              return (
+                <li key={item.time} data-phase={item.phase} className={on ? "is-on" : ""}>
+                  <button type="button" onClick={() => choose(i)} aria-pressed={on}>
+                    <IconComponent size={17} aria-hidden="true" />
+                    <time>{item.approx ? `~${item.time}` : item.time}</time>
+                    <span>{item.title}</span>
+                    {item.note && <ChevronDown size={16} aria-hidden="true" className="film-more" />}
+                  </button>
+                  {item.note && (
+                    <div className="film-extra">
+                      <p>{item.note}</p>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+
+        <svg className="film-foam" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,28 C100,12 200,12 300,28 S500,44 600,28 S800,12 900,28 S1100,44 1200,28 L1200,61 L0,61Z" fill="#F7F8F6" />
+        </svg>
       </section>
-      <p className="film-note">
-        {tr(lang, {
-          ua: "Орієнтовний розклад, час може трохи змінитися.",
-          nl: "Indicatief programma, tijden kunnen iets verschuiven.",
-          de: "Voraussichtlicher Ablauf, die Zeiten können sich leicht verschieben.",
-          en: "Approximate schedule, times may shift a little.",
-        })}
-      </p>
-      {/* Увесь розклад одним поглядом — для тих, кому потрібен лише час */}
-      <details className="film-list">
-        <summary>{tr(lang, { ua: "Увесь розклад списком", nl: "Hele programma als lijst", de: "Ganzes Programm als Liste", en: "Full schedule as a list" })}</summary>
-        <ul>
-          {items.map((item) => (
-            <li key={item.time}>
-              <b>{item.approx ? `~${item.time}` : item.time}</b> <span>{item.title}</span>
-            </li>
-          ))}
-        </ul>
-      </details>
+      <div className="absolute top-full left-0 right-0 h-24 pointer-events-none bg-gradient-to-b from-[#F7F8F6] to-[#F7F8F6]/0" aria-hidden="true" />
     </div>
   );
 }

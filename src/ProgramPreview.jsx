@@ -3,7 +3,7 @@ import Program from "./Program";
 import ProgramFilm from "./ProgramFilm";
 
 // Лише для прев'ю: перемикач варіантів програми
-const VARIANTS = [["На сайті зараз", Program], ["Новий: фільм", ProgramFilm]];
+const VARIANTS = [["На сайті зараз", Program], ["Новий", ProgramFilm]];
 export default function ProgramPreview(props) {
   const [i, setI] = useState(1);
   useEffect(() => {
