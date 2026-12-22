@@ -20,8 +20,8 @@ const CITIES = [
 const COUNTRIES = [
   { x: 548, y: 236, name: { ua: "Україна", nl: "Oekraïne", de: "Ukraine", en: "Ukraine" } },
   { x: 425, y: 226, name: { ua: "Польща", nl: "Polen", de: "Polen", en: "Poland" } },
-  { x: 250, y: 205, name: { ua: "Німеччина", nl: "Duitsland", de: "Deutschland", en: "Germany" } },
-  { x: 74, y: 140, name: { ua: "Нідерланди", nl: "Nederland", de: "Niederlande", en: "Netherlands" } },
+  { x: 262, y: 222, name: { ua: "Німеччина", nl: "Duitsland", de: "Deutschland", en: "Germany" } },
+  { x: 72, y: 146, size: 10.5, spacing: 1, name: { ua: "Нідерланди", nl: "Nederland", de: "Niederlande", en: "Netherlands" } },
 ];
 
 // Фонові крапки: детермінований «шум», щоб малюнок був однаковим у всіх гостей
@@ -156,7 +156,7 @@ export default function RouteMap({ lang = "ua" }) {
         </g>
 
         {COUNTRIES.map((c) => (
-          <text key={c.name.en} x={c.x} y={c.y} textAnchor="middle" fill="#8A9A86" fontSize="13" letterSpacing="2.5" style={{ textTransform: "uppercase" }}>
+          <text key={c.name.en} x={c.x} y={c.y} textAnchor="middle" fill="#8A9A86" fontSize={c.size || 13} letterSpacing={c.spacing || 2.5} style={{ textTransform: "uppercase" }}>
             {tr(lang, c.name)}
           </text>
         ))}

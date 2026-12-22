@@ -1,5 +1,7 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { tr } from './i18n';
+import { useScrollFrame } from './useParallax';
+import { ButterflyShape } from './Butterfly';
 import photo1 from './assets/story-1.webp';
 import photo2 from './assets/story-2.webp';
 import photo3 from './assets/story-3.webp';
@@ -88,6 +90,8 @@ const MOMENTS = [
     },
 ];
 
+const SAMPLE_STEP = 4; // px
+
 const TEXT = {
     intro: {
         ua: 'Кілька кадрів нашої історії',
@@ -103,6 +107,11 @@ const TEXT = {
         en: 'And the next chapter we’ll write together with you 🤍',
     },
 };
+
+// Пунктир «2 6», обрізаний на довжині len: решта стежки — один довгий пропуск.
+// Так дешевше для телефона, ніж маска на весь блок.
+const TRAIL_END = 99999;
+const dashUpTo = (len) => `${'2 6 '.repeat(Math.max(0, Math.floor(len / 8)))}0 ${TRAIL_END}`;
 
 // Поява елемента, коли він доходить до екрана (один раз)
 function useReveal() {
@@ -140,6 +149,7 @@ function Moment({ moment, index, lang, archRef }) {
             className={`story-item relative flex items-center gap-4 md:gap-8 ${even ? 'flex-row-reverse text-right' : 'text-left'} ${shown ? 'is-in' : ''}`}
         >
             <div ref={archRef} className={`story-arch ${even ? 'story-arch-r' : ''}`}>
+                <div className="story-photo">
                 <img
                     src={moment.src}
                     alt={title}
@@ -150,6 +160,7 @@ function Moment({ moment, index, lang, archRef }) {
                     style={{ objectPosition: moment.pos }}
                     className="w-full h-full object-cover"
                 />
+                </div>
             </div>
             <div className="story-text min-w-0">
                 <p className="text-[11px] tracking-[0.25em] uppercase font-semibold text-[#7A5F2C]">{tr(lang, moment.date)}</p>
@@ -164,6 +175,9 @@ export default function PhotoStory({ lang = 'ua' }) {
     const listRef = useRef(null);
     const archRefs = useRef([]);
     const [path, setPath] = useState('');
+    const trailRef = useRef(null);
+    const flyRef = useRef(null);
+    const samples = useRef([]); // точки стежки [x, y] через кожні SAMPLE_STEP px
     const [endRef, endShown] = useReveal();
     const [firstName, secondName] = tr(lang, TEXT.names).split(' & ');
 
@@ -194,6 +208,48 @@ export default function PhotoStory({ lang = 'ua' }) {
         return () => ro.disconnect();
     }, [lang]);
 
+    // Точки рахуємо один раз після зміни стежки, щоб не міряти SVG на кожному кадрі
+    useLayoutEffect(() => {
+        const trail = trailRef.current;
+        if (!trail || !path) return;
+        const total = trail.getTotalLength();
+        const pts = [];
+        for (let l = 0; l <= total; l += SAMPLE_STEP) {
+            const p = trail.getPointAtLength(l);
+            pts.push([p.x, p.y]);
+        }
+        samples.current = pts;
+        window.dispatchEvent(new Event('scroll')); // перемалювати під поточну прокрутку
+    }, [path]);
+
+    // Прокрутка: стежка домальовується до 62% висоти екрана, метелик летить на її кінці,
+    // а кожне фото зсувається у своїй арці до ±8% висоти
+    const onFrame = useCallback((list) => {
+        const vh = window.innerHeight;
+        const top = list.getBoundingClientRect().top;
+
+        const pts = samples.current;
+        if (pts.length > 1 && trailRef.current && flyRef.current) {
+            const targetY = vh * 0.62 - top;
+            let i = pts.findIndex((p) => p[1] > targetY);
+            if (i === -1) i = pts.length - 1;
+            trailRef.current.style.strokeDasharray = dashUpTo(i * SAMPLE_STEP);
+            const [x, y] = pts[i];
+            const [px, py] = pts[Math.max(0, i - 1)];
+            const [nx, ny] = pts[Math.min(pts.length - 1, i + 1)];
+            const angle = (Math.atan2(ny - py, nx - px) * 180) / Math.PI + 90;
+            flyRef.current.setAttribute('transform', `translate(${x} ${y}) rotate(${angle.toFixed(1)}) translate(-13 -13) scale(1.1)`);
+            flyRef.current.classList.toggle('is-on', i > 0 && i < pts.length - 1);
+        }
+
+        archRefs.current.filter(Boolean).forEach((arch) => {
+            const r = arch.getBoundingClientRect();
+            const p = Math.min(1, Math.max(-1, (r.top + r.height / 2 - vh / 2) / (vh / 2)));
+            arch.firstElementChild.style.translate = `0 ${(-p * r.height * 0.08).toFixed(1)}px`;
+        });
+    }, []);
+    useScrollFrame(listRef, onFrame);
+
     return (
         <div className="pt-4">
             <p className="font-serif italic text-[#556652] text-lg mb-8">{tr(lang, TEXT.intro)}</p>
@@ -201,7 +257,11 @@ export default function PhotoStory({ lang = 'ua' }) {
             <ol ref={listRef} className="relative space-y-10 md:space-y-14 text-left list-none p-0 m-0">
                 {/* Стежка лежить під арками (aria-hidden — суто декоративна) */}
                 <svg className="absolute inset-0 w-full h-full pointer-events-none overflow-visible" aria-hidden="true">
-                    <path d={path} fill="none" stroke="#C9A35A" strokeWidth="1.4" strokeDasharray="2 6" strokeLinecap="round" opacity="0.8" />
+                    <path d={path} fill="none" stroke="#C9A35A" strokeWidth="1.2" strokeDasharray="2 6" strokeLinecap="round" opacity="0.25" />
+                    <path ref={trailRef} d={path} fill="none" stroke="#C9A35A" strokeWidth="2" strokeDasharray="2 6" strokeLinecap="round" />
+                    <g ref={flyRef} className="trail-fly">
+                        <ButterflyShape />
+                    </g>
                 </svg>
                 {MOMENTS.map((moment, i) => (
                     <Moment

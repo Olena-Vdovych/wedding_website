@@ -22,7 +22,7 @@ function App() {
   }, [lang]);
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-hidden bg-[#F7F8F6]">
+    <div className="relative min-h-screen w-full clip-x bg-[#F7F8F6]">
       
       {/* 2. МЕНЮ ПЕРЕМИКАННЯ МОВИ (z-[60]: над конвертом, у якого z-50) */}
       <div
