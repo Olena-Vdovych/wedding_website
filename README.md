@@ -91,7 +91,7 @@ The local address is `http://localhost:5173/`.
 
 ## Personal links for guests
 
-Add `?guest=Name` to the link. The name appears on the envelope ("For: Name") and is pre-filled in the RSVP form. Spaces can be written as `+` or `%20`.
+Add `?guest=Name` to the link. The name appears on the envelope exactly as written and is pre-filled in the RSVP form. Spaces can be written as `+` or `%20`.
 
 ```
 https://YOUR-SITE/?guest=Ivan+Petrenko

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { playEnvelopeSound, stopEnvelopeSound } from "./envelopeSound";
+import { getGuestName } from "./Guest";
 
 // Кроки відкриття (класи на .ev додаються по черзі):
 // crack — сургуч тріскається → open — клапан відкривається → flapback — клапан ховається за картку →
@@ -108,6 +109,16 @@ const TEXT = {
   },
 };
 
+// Розмір напису з імʼям (px макета): короткі імена більші, довгі («Леся, Тетяна та Роман Глод») — у два рядки
+const guestFontSize = (name) => {
+  const n = name.length;
+  if (n <= 12) return 30;
+  if (n <= 18) return 29;
+  if (n <= 24) return 24;
+  if (n <= 44) return 21;
+  return 14;
+};
+
 // Масштаб конверта: щоб відкрита листівка (обкладинка + сторінка) повністю вміщалась на екрані
 function getScale() {
   if (typeof window === "undefined") return 1.2;
@@ -126,6 +137,7 @@ function MailScreen({ onOpen, lang = "ua" }) {
   const t = TEXT[lang] || TEXT.ua;
   const [firstName, secondName] = t.names.split(" & ");
   const isOpen = step > 0;
+  const guest = getGuestName(); // ?guest=… — як написано в таблиці, без відмінювання
 
   useEffect(() => {
     const onResize = () => setScale(getScale());
@@ -180,7 +192,7 @@ function MailScreen({ onOpen, lang = "ua" }) {
               handleTap();
             }
           }}
-          aria-label={`${t.invitation}: ${t.names}, ${t.date}. ${t.clickText}`}
+          aria-label={`${guest ? `${guest}. ` : ""}${t.invitation}: ${t.names}, ${t.date}. ${t.clickText}`}
           className={`ev ${stepClasses}`}
         >
           {/* Задня стінка з візерунком підкладки */}
@@ -224,6 +236,12 @@ function MailScreen({ onOpen, lang = "ua" }) {
             <div className="ev-w"><div className="ev-s ev-paper ev-l" /></div>
             <div className="ev-w"><div className="ev-s ev-paper ev-r" /></div>
             <div className="ev-w"><div className="ev-s ev-paper ev-b" /></div>
+            {guest && (
+              <p className="ev-guest" style={{ fontSize: guestFontSize(guest) }} aria-hidden="true">
+                {/* У Great Vibes велика кирилична «І» намальована з крапкою; латинська I — без неї */}
+                {guest.replace(/І/g, "I")}
+              </p>
+            )}
           </div>
 
           {/* Тінь від клапана */}

@@ -95,3 +95,22 @@ test('Глибина: з вимкненими анімаціями шари ст
   await page.evaluate(() => window.scrollTo(0, 200));
   await expect.poll(() => layer.evaluate((el) => el.style.translate)).toBe('0px 44px');
 });
+
+test('Імʼя гостя на конверті — як у посиланні; без імені напису немає', async ({ page }) => {
+  await page.goto(`./?lang=ua&guest=${encodeURIComponent('Леся, Тетяна та Роман Глод')}`);
+  await expect(page.locator('.ev-guest')).toHaveText('Леся, Тетяна та Роман Глод');
+  const fits = await page.locator('.ev-guest').evaluate((el) => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight);
+  expect(fits).toBe(true);
+  await page.goto('./?lang=ua');
+  await expect(page.locator('.ev[role="button"]')).toBeVisible();
+  await expect(page.locator('.ev-guest')).toHaveCount(0);
+});
+
+test('Програма від дня до ночі: небо є для денних і вечірніх гостей', async ({ page }) => {
+  await openSite(page, 'lang=nl');
+  await expect(page.locator('#program [data-phase]')).toHaveCount(10);
+  await expect(page.locator('#program')).toHaveCSS('background-image', /linear-gradient/);
+  await openSite(page, 'lang=nl&type=party');
+  await expect(page.locator('#program [data-phase]')).toHaveCount(6);
+  await expect(page.locator('#program')).toHaveCSS('background-image', /linear-gradient/);
+});
