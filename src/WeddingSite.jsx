@@ -25,7 +25,7 @@ import RouteMap from "./RouteMap";
 import PhotoStory from "./PhotoStory";
 import PalettePebbles from "./PalettePebbles";
 import Butterfly from "./Butterfly";
-import Program from "./Program";
+import Program from "./ProgramPreview";
 import { useScrollFrame, moveByDepth } from "./useParallax";
 import { isDeadlinePassed } from "./Dates";
 import { EVENT } from "./config";

@@ -1038,3 +1038,135 @@
     from { clip-path: inset(-10px 100% -10px -10px); }
     to { clip-path: inset(-10px -10px -10px -10px); }
 }
+
+/* ---------- Ніжний варіант: пастель, без темної ночі ---------- */
+.day-soft .day-dusk-gap { margin-top: 12rem; }
+.day-soft .day-sun { opacity: 0.8; }
+.day-soft .day-sun::after { background: linear-gradient(#FBE0B4, #F3B79A); box-shadow: 0 0 70px 30px rgba(245, 196, 165, 0.5); }
+.day-soft .day-star { background: #fff; }
+
+/* ===================== ПРОГРАМА: ЖИВА СЦЕНА (ProgramScene.jsx) ===================== */
+/* Значення за замовчуванням — захід сонця: таким сцену бачать гості з вимкненими анімаціями */
+.scene {
+    --golden: 1;
+    --sunset: 1;
+    --night: 0;
+    --sun: 0.8;
+    --moon: 0;
+    --moonlight: 0;
+}
+
+.scene-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100lvh;
+    overflow: hidden;
+}
+
+.scene-sky { position: absolute; inset: 0; }
+.scene-day { background: linear-gradient(#F7F8F6, #DCEBF0 45%, #EAF1EE 80%); }
+.scene-golden { background: linear-gradient(#F7F6EE, #F6E6C4 50%, #F9D79B 80%); opacity: var(--golden); }
+.scene-sunset { background: linear-gradient(#8E86A8, #DB9C97 38%, #F4AE7E 62%, #FBCB85 80%); opacity: var(--sunset); }
+.scene-night { background: linear-gradient(#141B36, #26335A 55%, #45527A 80%); opacity: var(--night); }
+
+.scene-sun,
+.scene-moon {
+    position: absolute;
+    border-radius: 50%;
+    will-change: transform;
+}
+
+/* Дуга сонця: з лівого верху через правий бік до обрію */
+.scene-sun {
+    left: 50%;
+    top: 0;
+    width: 104px;
+    height: 104px;
+    margin: 0 0 0 -52px;
+    background: radial-gradient(circle, #FFF8DC 30%, #FFE08F);
+    box-shadow: 0 0 90px 40px rgba(255, 226, 150, 0.55);
+    opacity: calc(1 - var(--night));
+    transform: translate(calc((var(--sun) - 0.45) * 34vw), calc(9vh + var(--sun) * var(--sun) * 74vh));
+}
+
+/* На заході сонце стає помаранчевим */
+.scene-sun::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: linear-gradient(#FFD58C, #F07F55);
+    box-shadow: 0 0 110px 50px rgba(247, 150, 98, 0.55);
+    opacity: var(--sunset);
+}
+
+.scene-moon {
+    right: 14%;
+    top: 0;
+    width: 64px;
+    height: 64px;
+    background: radial-gradient(circle at 36% 34%, #FFFDF3, #EFE3C2);
+    box-shadow: 0 0 60px 18px rgba(255, 243, 208, 0.3);
+    opacity: var(--moonlight);
+    transform: translateY(calc(62vh - var(--moon) * 46vh));
+}
+
+.scene-sea {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 22vh;
+}
+
+.scene-water { position: absolute; inset: 0; background: linear-gradient(#A9C6CC, #8FAAAE); }
+.scene-water-golden { background: linear-gradient(#E9D3A2, #A9B7A6); opacity: var(--golden); }
+.scene-water-sunset { background: linear-gradient(#E8A27E, #7C7391); opacity: var(--sunset); }
+.scene-water-night { background: linear-gradient(#34426A, #1D2747); opacity: var(--night); }
+
+/* Доріжка світла на воді */
+.scene-path {
+    position: absolute;
+    top: 0;
+    width: 120px;
+    height: 80%;
+    margin-left: -60px;
+    background: repeating-linear-gradient(rgba(255, 246, 214, 0.8) 0 2px, transparent 2px 9px);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 0, #000, transparent 70%);
+    mask-image: radial-gradient(ellipse at 50% 0, #000, transparent 70%);
+}
+.scene-path-sun { left: 50%; transform: translateX(calc((var(--sun) - 0.45) * 34vw)); opacity: calc(var(--sun) * (1 - var(--night))); }
+.scene-path-moon { left: calc(86% - 32px); width: 80px; margin-left: -40px; opacity: calc(var(--moonlight) * 0.7); }
+
+.scene-sea svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 6rem; }
+
+.scene-content { padding-top: 5rem; padding-bottom: 46vh; }
+
+/* Картки: темний текст на світлому папері читається за будь-якого неба */
+.scene-item {
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+    width: 86%;
+    margin-bottom: 4.5rem;
+    padding: 1rem 1.15rem;
+    border-radius: 1.1rem;
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 14px 30px -16px rgba(44, 53, 43, 0.5);
+}
+.scene-item-r { margin-left: auto; }
+/* Пауза, щоб захід над морем було видно без карток */
+.scene-dusk-gap { margin-top: 46vh; }
+
+.scene-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: #E2E8E1;
+    color: #556652;
+}
