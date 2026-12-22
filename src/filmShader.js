@@ -1,5 +1,5 @@
 // Небо й море для програми дня (WebGL). Усе малюється формулами, без фото й бібліотек.
-// Кольори — з палітри сайту: шавлія, пісок, льон, золото, море з першого екрана.
+// Кольори — з палітри сайту: шавлія, пісок, льон, золото, море з першого екрана; ніч — глибока синя.
 // uT: 0 — день, 1 — золота година, 2 — захід, 3 — ніч. uParty — світло вечірки.
 const VERT = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
 
@@ -29,9 +29,9 @@ vec2 moonPos(float asp){ return vec2(asp * (asp < .8 ? .68 : .76), mix(HOR + .03
 
 vec3 sky(vec2 p, float asp){
   float h = clamp((p.y - HOR) / (1. - HOR), 0., 1.);
-  vec3 zen = ramp(vec3(0.725,0.792,0.792), vec3(0.773,0.808,0.761), vec3(0.455,0.514,0.435), vec3(0.110,0.153,0.133));
-  vec3 mid = ramp(vec3(0.863,0.898,0.882), vec3(0.910,0.871,0.784), vec3(0.804,0.710,0.588), vec3(0.192,0.255,0.227));
-  vec3 low = ramp(vec3(0.965,0.957,0.925), vec3(0.949,0.867,0.690), vec3(0.902,0.745,0.502), vec3(0.384,0.455,0.416));
+  vec3 zen = ramp(vec3(0.725,0.792,0.792), vec3(0.773,0.808,0.761), vec3(0.455,0.514,0.435), vec3(0.071,0.110,0.188));
+  vec3 mid = ramp(vec3(0.863,0.898,0.882), vec3(0.910,0.871,0.784), vec3(0.804,0.710,0.588), vec3(0.145,0.204,0.302));
+  vec3 low = ramp(vec3(0.965,0.957,0.925), vec3(0.949,0.867,0.690), vec3(0.902,0.745,0.502), vec3(0.353,0.412,0.502));
   vec3 c = mix(low, mid, smoothstep(0., .38, h));
   c = mix(c, zen, smoothstep(.25, .95, h));
   float night = smoothstep(2.3, 2.95, uT);
@@ -43,7 +43,7 @@ vec3 sky(vec2 p, float asp){
   // хмари, підсвічені знизу сонцем
   float cl = fbm(vec2(p.x * 2.1 + uTime * .012, p.y * 6.5) + 3.);
   cl = smoothstep(.5, .82, cl) * smoothstep(.02, .2, h) * (1. - smoothstep(.6, 1., h));
-  vec3 cc = ramp(vec3(1.000,1.000,1.000), vec3(1.000,0.965,0.894), vec3(0.922,0.796,0.627), vec3(0.243,0.310,0.278));
+  vec3 cc = ramp(vec3(1.000,1.000,1.000), vec3(1.000,0.965,0.894), vec3(0.922,0.796,0.627), vec3(0.208,0.267,0.369));
   c = mix(c, cc + sc * .3 * exp(-d * 3.) * up, cl * mix(.75, .5, night));
   c = mix(c, ramp(vec3(1.5,1.5,1.4), vec3(1.05,1.,.90), vec3(1.04,.91,.74), vec3(1.6,1.,.5)), smoothstep(.056 * DISC, .05 * DISC, d) * up);
   // зорі, місяць, падаюча зірка
@@ -66,7 +66,7 @@ vec3 sky(vec2 p, float asp){
     for (int i = 0; i < 5; i++) {
       float f = float(i); vec2 b = p - vec2(-.05, HOR - .06);
       float an = atan(b.x, b.y), t = sin(uTime * (.55 + f * .13) + f * 1.9) * .5 + .72;
-      vec3 bc = mix(vec3(.96,.80,.48), vec3(.62,.76,.62), .5 + .5 * sin(f * 2.4 + uTime * .4)); // золото й шавлія
+      vec3 bc = mix(vec3(.96,.80,.48), vec3(.66,.76,.90), .5 + .5 * sin(f * 2.4 + uTime * .4)); // золото й місячне срібло
       c += bc * smoothstep(.045, 0., abs(an - t)) * exp(-length(b) * 1.5) * .55 * uParty * step(HOR, p.y);
     }
   }
@@ -86,7 +86,7 @@ void main(){
     float amp = smoothstep(0., .22, d);
     vec2 r = vec2(p.x + n * (.05 + .3 * amp), HOR + d * (.75 + n * 1.6) + .01);
     vec3 refl = sky(r, asp);
-    vec3 deep = ramp(vec3(0.498,0.612,0.620), vec3(0.545,0.612,0.565), vec3(0.369,0.431,0.384), vec3(0.078,0.114,0.098));
+    vec3 deep = ramp(vec3(0.498,0.612,0.620), vec3(0.545,0.612,0.565), vec3(0.369,0.431,0.384), vec3(0.059,0.094,0.157));
     c = mix(deep, refl, clamp(.78 - amp * .42 + n * .9, .12, .95));
     // доріжка світла
     vec2 s = mix(sunPos(asp), moonPos(asp), step(.5, night));
@@ -98,11 +98,11 @@ void main(){
     // берег: піна, що набігає, і мокрий пісок
     float shore = .115 + .012 * sin(uTime * .55) + .02 * (fbm(vec2(p.x * 4., uTime * .13)) - .5) + .012 * sin(p.x * 5. + 1.);
     float below = shore - p.y;
-    vec3 sand = ramp(vec3(0.902,0.847,0.761), vec3(0.878,0.796,0.667), vec3(0.659,0.569,0.478), vec3(0.165,0.192,0.169));
+    vec3 sand = ramp(vec3(0.902,0.847,0.761), vec3(0.878,0.796,0.667), vec3(0.659,0.569,0.478), vec3(0.169,0.176,0.208));
     sand *= .93 + .14 * noise(p * 210.);
     vec3 wet = mix(sand * .72, sky(vec2(p.x, HOR + .3 + d * .3), asp), .34);
     vec3 beach = mix(wet, sand, smoothstep(.015, .06, below));
-    vec3 foam = ramp(vec3(1.000,1.000,1.000), vec3(1.000,0.973,0.918), vec3(0.965,0.890,0.784), vec3(0.616,0.678,0.639));
+    vec3 foam = ramp(vec3(1.000,1.000,1.000), vec3(1.000,0.973,0.918), vec3(0.965,0.890,0.784), vec3(0.639,0.682,0.749));
     c = mix(c, beach, smoothstep(-.002, .003, below));
     float lace = fbm(vec2(p.x * 26., p.y * 60. - uTime * .5));
     c = mix(c, foam, smoothstep(.013, 0., abs(below + .006)) * smoothstep(.3, .55, lace + .12) * .95);

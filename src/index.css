@@ -1141,8 +1141,9 @@
 /* Захід і ніч: світлий текст на темному склі */
 .film h2, .film-hint { transition: color 0.5s; }
 .film-dark { color: #FFFAF0; }
-.film-dark h2, .film-dark .film-hint { text-shadow: 0 1px 12px rgba(28, 36, 28, 0.75); }
-.film-dark .film-panel { background: rgba(38, 48, 39, 0.58); }
+.film-dark h2, .film-dark .film-hint { text-shadow: 0 1px 12px rgba(24, 30, 36, 0.75); }
+/* від шавлії на заході до синього вночі разом із небом (--dark: 0…1) */
+.film-dark .film-panel { background: rgba(calc(38 - var(--dark, 0) * 16), calc(48 - var(--dark, 0) * 15), calc(39 + var(--dark, 0) * 15), 0.58); }
 .film-dark .film-panel { box-shadow: 0 20px 44px -22px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
 .film-dark .film-panel li.is-on { background: rgba(255, 255, 255, 0.17); }
 
