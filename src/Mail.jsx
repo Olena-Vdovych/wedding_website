@@ -238,7 +238,8 @@ function MailScreen({ onOpen, lang = "ua" }) {
             <div className="ev-w"><div className="ev-s ev-paper ev-b" /></div>
             {guest && (
               <p className="ev-guest" style={{ fontSize: guestFontSize(guest) }} aria-hidden="true">
-                {guest}
+                {/* У Great Vibes велика кирилична «І» намальована з крапкою; латинська I — без неї */}
+                {guest.replace(/І/g, "I")}
               </p>
             )}
           </div>
