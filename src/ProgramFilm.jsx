@@ -153,7 +153,7 @@ export default function ProgramFilm(props) {
         <div className="film-sky-edge" aria-hidden="true" />
         <div aria-hidden="true">
           <svg className="film-lights" viewBox="0 0 100 30" preserveAspectRatio="none">
-            <path d="M0 4 Q26 17.5 52 9 Q74 17 100 3" fill="none" stroke="#2C2A33" strokeOpacity=".45" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+            <path d="M0 4 Q26 17.5 52 9 Q74 17 100 3" fill="none" stroke="#2C352B" strokeOpacity=".45" strokeWidth="1" vectorEffect="non-scaling-stroke" />
           </svg>
           <div className="film-bulbs">
             {BULBS.map(([x, y], i) => (
