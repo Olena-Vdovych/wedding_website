@@ -9,6 +9,9 @@ import Program from "./Program";
 // Коли блок зʼявляється, день сам проходить від полудня до ночі; дотик до пункту показує його годину.
 // Час доби (T): 0 — день, 1 — золота година, 2 — захід, 3 — ніч.
 const HOUR = { "13:30": 0, "14:00": 0.2, "15:00": 0.45, "17:30": 0.8, "19:30": 1.15, "20:00": 1.45, "20:30": 2.12, "23:10": 3, "23:45": 3.2, "00:00": 3.5 };
+// Час змінили, а тут його ще немає: беремо небо за фазою пункту
+const PHASE = { day: 0.2, golden: 1.1, sunset: 2, night: 3 };
+const hourOf = (item) => HOUR[item.time] ?? PHASE[item.phase];
 const PARTY = { "23:10": 1, "23:45": 0.45 };
 const STEP_MS = 1500; // скільки триває один пункт, поки день іде сам
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -71,14 +74,14 @@ export default function ProgramFilm(props) {
       setPlain(true); // старий телефон без WebGL — звичайний розклад
       return undefined;
     }
-    const times = getProgramItems("en").filter((item) => (isPartyOnly ? item.forPartyOnly : true)).map((item) => item.time);
+    const moments = getProgramItems("en").filter((item) => (isPartyOnly ? item.forPartyOnly : true));
     let quality = Math.min(1.25, Math.max(0.75, (window.devicePixelRatio || 1) * 0.5));
     let raf = 0;
     let visible = false;
     let last = 0;
     let slow = 0;
     let played = 0;
-    let T = HOUR[times[target.current]];
+    let T = hourOf(moments[target.current]);
     let party = 0;
     const resize = () => film && film.resize(quality);
 
@@ -99,16 +102,16 @@ export default function ProgramFilm(props) {
         const box = section.getBoundingClientRect();
         const seen = Math.min(box.bottom, window.innerHeight) - Math.max(box.top, 0);
         if (seen > window.innerHeight * 0.55) played += dt;
-        const i = Math.min(times.length - 1, Math.floor(played / STEP_MS));
+        const i = Math.min(moments.length - 1, Math.floor(played / STEP_MS));
         if (i !== target.current) {
           target.current = i;
           setActive(i);
         }
       }
-      const time = times[target.current];
+      const moment = moments[target.current];
       const k = 1 - Math.exp(-dt / 650);
-      T += (HOUR[time] - T) * k;
-      party += ((PARTY[time] || 0) - party) * k;
+      T += (hourOf(moment) - T) * k;
+      party += ((PARTY[moment.time] || 0) - party) * k;
       film.draw((now / 1000) % 3600, T, party < 0.01 ? 0 : party);
       section.style.setProperty("--lights", clamp((T - 0.95) / 0.6).toFixed(3));
       section.style.setProperty("--dark", clamp((T - 2) / 0.9).toFixed(3));

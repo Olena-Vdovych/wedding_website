@@ -25,7 +25,7 @@ import RouteMap from "./RouteMap";
 import PhotoStory from "./PhotoStory";
 import PalettePebbles from "./PalettePebbles";
 import Butterfly from "./Butterfly";
-import Program from "./ProgramPreview";
+import Program from "./ProgramFilm";
 import { useScrollFrame, moveByDepth } from "./useParallax";
 import { isDeadlinePassed } from "./Dates";
 import { EVENT } from "./config";
@@ -347,7 +347,7 @@ export default function WeddingSite({ lang = "ua" }) {
         </section>
       </ScrollReveal>
 
-      {/* PROGRAM: без ScrollReveal — блок вищий за кілька екранів, поріг появи 15% не спрацював би */}
+      {/* PROGRAM: розклад над живим морем; без ScrollReveal — блок сам плавно виринає з кольору сторінки */}
       <Program lang={lang} title={t.programTitle} isPartyOnly={isPartyOnly} />
 
       {/* VENUE & MAP SECTION */}

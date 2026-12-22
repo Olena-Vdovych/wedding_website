@@ -44,6 +44,10 @@ The local address is `http://localhost:5173/`.
     ├── App.jsx           # Language selection, UA/NL/DE switcher, envelope → site
     ├── Mail.jsx          # Animated envelope
     ├── WeddingSite.jsx   # Main page: hero, story, programme, venue, dress code, gifts…
+    ├── programItems.js   # Day programme: times, titles, notes
+    ├── ProgramFilm.jsx   # Programme over the living sea (tap a time to see that hour)
+    ├── filmShader.js     # The sea and sky behind it (WebGL)
+    ├── Program.jsx       # Plain programme: reduced motion or no WebGL
     ├── Travel.jsx        # "How to get there & where to stay"
     ├── Faq.jsx           # Frequently asked questions (expandable)
     ├── PhotoShare.jsx    # QR code + button for the shared photo album
@@ -71,7 +75,7 @@ The local address is `http://localhost:5173/`.
 | **Photo album link (QR code)** | `src/config.js` → `PHOTO_UPLOAD_URL`. While empty, the photo section and its FAQ entry stay hidden |
 | **When the photo QR code appears** | `src/config.js` → `PHOTO_SHARE_FROM` (`YYYY-MM-DD`, currently one week before the wedding). Add `?photos=preview` to the link to see it earlier |
 | **Calendar event times** | `src/config.js` → `EVENT` (UTC; NL summer time = UTC+2). `startUtc` = guests gather (13:30), `partyStartUtc` = evening guests (19:30), `endUtc` = end (00:00). Event texts are in `src/CalendarButton.jsx` |
-| **Day programme (times and titles)** | `src/WeddingSite.jsx`, array in the "PROGRAM" section (`forPartyOnly: true` = evening guests only). If you change times, also update `src/Faq.jsx` ("What time…") and `src/CalendarButton.jsx` descriptions |
+| **Day programme (times and titles)** | `src/programItems.js` (`forPartyOnly: true` = evening guests only). The sky for each time is in `HOUR` in `src/ProgramFilm.jsx`. If you change times, also update `src/Faq.jsx` ("What time…") and `src/CalendarButton.jsx` descriptions |
 | **Countdown target** | `src/WeddingSite.jsx` (`targetDate` on `CountdownTimer`) and the default in `src/CountdownTimer.jsx` |
 | Main texts (story, venue, parking, dress code) | `src/WeddingSite.jsx`, the `translations` object (UA / NL / DE) |
 | Travel and hotels | `src/Travel.jsx` (check availability and bus info before sending invitations) |
