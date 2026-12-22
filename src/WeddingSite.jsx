@@ -25,7 +25,7 @@ import RouteMap from "./RouteMap";
 import PhotoStory from "./PhotoStory";
 import PalettePebbles from "./PalettePebbles";
 import Butterfly from "./Butterfly";
-import Program from "./Program";
+import Program from "./ProgramFilm";
 import { useScrollFrame, moveByDepth } from "./useParallax";
 import { isDeadlinePassed } from "./Dates";
 import { EVENT } from "./config";
@@ -347,10 +347,8 @@ export default function WeddingSite({ lang = "ua" }) {
         </section>
       </ScrollReveal>
 
-      {/* PROGRAM (TIMELINE): фон іде від дня до ночі разом із розкладом */}
-      <ScrollReveal>
-        <Program lang={lang} title={t.programTitle} isPartyOnly={isPartyOnly} />
-      </ScrollReveal>
+      {/* PROGRAM: розклад над живим морем; без ScrollReveal — блок сам плавно виринає з кольору сторінки */}
+      <Program lang={lang} title={t.programTitle} isPartyOnly={isPartyOnly} />
 
       {/* VENUE & MAP SECTION */}
       <ScrollReveal>

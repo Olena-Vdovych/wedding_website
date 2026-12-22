@@ -1038,3 +1038,117 @@
     from { clip-path: inset(-10px 100% -10px -10px); }
     to { clip-path: inset(-10px -10px -10px -10px); }
 }
+
+/* ===================== ПРОГРАМА НАД ЖИВИМ МОРЕМ (ProgramFilm.jsx) ===================== */
+/* --lights: гірлянди, --dark: темрява; обидва 0…1, змінює ProgramFilm.jsx */
+.film {
+    --lights: 0;
+    --dark: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: min(100vh, 60rem);
+    overflow: hidden;
+    background: #DCE5E1;
+    color: #2C352B;
+}
+
+.film canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Сторінка мʼяко переходить у небо */
+.film-sky-edge {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4.5rem;
+    background: linear-gradient(#F7F8F6, rgba(247, 248, 246, 0));
+}
+
+.film-lights, .film-bulbs { position: absolute; left: 0; top: 3.4rem; width: 100%; height: 6rem; }
+.film-lights { opacity: calc(0.35 + var(--lights) * 0.65); }
+
+.film-bulbs i {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    margin-left: -4px;
+    border-radius: 50%;
+    background: #FFE9B0;
+    box-shadow: 0 0 6px 2px #FFD98A, 0 0 26px 9px rgba(255, 196, 96, 0.55);
+    opacity: var(--lights);
+}
+
+.film-arch {
+    --drape: #FBF6EC;
+    --leaf: #71826D;
+    --petal: #FFFFFF;
+    --petal2: #F0CDB8;
+    position: absolute;
+    right: max(5%, calc(50% - 34rem));
+    bottom: 3.6rem;
+    height: 11.5rem;
+    color: #7A5B3C;
+    filter: brightness(calc(1 - var(--dark) * 0.62)) saturate(calc(1 - var(--dark) * 0.25));
+}
+
+/* Знизу лишаємо місце морю: обрій у шейдері на 26% висоти на телефоні й на 34% на широкому екрані */
+.film-content { position: relative; width: 100%; max-width: 36rem; margin: 0 auto; padding: 7.6rem 1rem 22rem; }
+
+.film h2 {
+    text-align: center;
+    font-family: var(--font-script);
+    font-size: 2.5rem;
+    line-height: 1.15;
+}
+
+.film-panel {
+    list-style: none;
+    margin: 0;
+    padding: 0.4rem;
+    border-radius: 1.4rem;
+    background: rgba(255, 255, 255, 0.62);
+    box-shadow: 0 20px 44px -22px rgba(44, 53, 43, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+    transition: background 0.8s, box-shadow 0.8s, color 0.5s;
+}
+
+.film-panel button {
+    display: grid;
+    grid-template-columns: 17px 3.7rem 1fr auto;
+    gap: 0.65rem;
+    align-items: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.3rem 0.7rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.film-panel li { border-radius: 1rem; transition: background 0.5s; }
+.film-panel li.is-on { background: rgba(255, 255, 255, 0.72); }
+.film-panel svg { opacity: 0.75; }
+.film-panel time { font-family: var(--font-serif); font-variant-numeric: lining-nums tabular-nums; font-size: 1.3rem; font-weight: 600; line-height: 1; }
+.film-panel span { font-family: var(--font-serif); font-variant-numeric: lining-nums; font-size: 1.12rem; font-weight: 500; line-height: 1.15; }
+.film-panel .film-more { transition: transform 0.4s; }
+.film-panel .is-on .film-more { transform: rotate(180deg); }
+
+.film-extra { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s ease; }
+.film-extra p { overflow: hidden; visibility: hidden; padding: 0 0.9rem 0 2.45rem; font-size: 0.85rem; line-height: 1.45; transition: visibility 0.5s; }
+.film-extra p::after { content: ""; display: block; height: 0.7rem; }
+.is-on .film-extra { grid-template-rows: 1fr; }
+.is-on .film-extra p { visibility: visible; }
+
+.film-hint { width: fit-content; margin: 0.4rem auto 1rem; text-align: center; font-size: 0.78rem; line-height: 1.4; text-wrap: balance; }
+
+/* Захід і ніч: світлий текст на темному склі */
+.film h2, .film-hint { transition: color 0.5s; }
+.film-dark { color: #FFFAF0; }
+.film-dark h2, .film-dark .film-hint { text-shadow: 0 1px 12px rgba(24, 30, 36, 0.75); }
+/* від шавлії на заході до синього вночі разом із небом (--dark: 0…1) */
+.film-dark .film-panel { background: rgba(calc(38 - var(--dark, 0) * 16), calc(48 - var(--dark, 0) * 15), calc(39 + var(--dark, 0) * 15), 0.58); }
+.film-dark .film-panel { box-shadow: 0 20px 44px -22px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
+.film-dark .film-panel li.is-on { background: rgba(255, 255, 255, 0.17); }
+
+@media (min-width: 768px) {
+    .film-content { padding-bottom: 20rem; }
+}
+
+.film-foam { position: absolute; left: 0; bottom: -1px; width: 100%; height: 2.4rem; }
