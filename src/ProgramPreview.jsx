@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from "react";
 import Program from "./Program";
-import ProgramSoft from "./ProgramSoft";
-import ProgramScene from "./ProgramScene";
+import ProgramFilm from "./ProgramFilm";
 
 // Лише для прев'ю: перемикач варіантів програми
-const VARIANTS = [["Нинішній", Program], ["Жива сцена", ProgramScene], ["Ніжний", ProgramSoft]];
+const VARIANTS = [["На сайті зараз", Program], ["Новий: фільм", ProgramFilm]];
 export default function ProgramPreview(props) {
   const [i, setI] = useState(1);
   useEffect(() => {

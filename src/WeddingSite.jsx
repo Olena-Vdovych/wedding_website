@@ -347,10 +347,8 @@ export default function WeddingSite({ lang = "ua" }) {
         </section>
       </ScrollReveal>
 
-      {/* PROGRAM (TIMELINE): фон іде від дня до ночі разом із розкладом */}
-      <ScrollReveal>
-        <Program lang={lang} title={t.programTitle} isPartyOnly={isPartyOnly} />
-      </ScrollReveal>
+      {/* PROGRAM: без ScrollReveal — блок вищий за кілька екранів, поріг появи 15% не спрацював би */}
+      <Program lang={lang} title={t.programTitle} isPartyOnly={isPartyOnly} />
 
       {/* VENUE & MAP SECTION */}
       <ScrollReveal>

@@ -1,0 +1,155 @@
+// Небо й море для програми дня (WebGL). Усе малюється формулами, без фото й бібліотек.
+// uT: 0 — день, 1 — золота година, 2 — захід, 3 — ніч. uParty — світло вечірки.
+const VERT = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+
+const FRAG = `
+precision highp float;
+uniform vec2 uRes;
+uniform float uTime, uT, uParty;
+
+float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float noise(vec2 p){
+  vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+  return mix(mix(hash(i), hash(i + vec2(1., 0.)), f.x), mix(hash(i + vec2(0., 1.)), hash(i + vec2(1., 1.)), f.x), f.y);
+}
+float fbm(vec2 p){ float v = 0., a = .5; for (int i = 0; i < 5; i++) { v += a * noise(p); p = p * 2.03 + 17.1; a *= .5; } return v; }
+
+vec3 ramp(vec3 a, vec3 b, vec3 c, vec3 d){
+  return mix(mix(mix(a, b, smoothstep(0., 1., uT)), c, smoothstep(1., 2., uT)), d, smoothstep(2.15, 2.9, uT));
+}
+const float HOR = .34;
+
+vec2 sunPos(float asp){
+  float k = clamp(uT / 2.35, 0., 1.);
+  return vec2(asp * mix(.2, .62, k), mix(.93, HOR - .07, k * k * .55 + k * .45));
+}
+vec2 moonPos(float asp){ return vec2(asp * (asp < .8 ? .8 : .76), mix(HOR + .03, asp < .8 ? HOR + .075 : .6, smoothstep(2.6, 3.4, uT))); }
+
+vec3 sky(vec2 p, float asp){
+  float h = clamp((p.y - HOR) / (1. - HOR), 0., 1.);
+  vec3 zen = ramp(vec3(.56,.76,.87), vec3(.66,.78,.83), vec3(.33,.31,.52), vec3(.025,.045,.12));
+  vec3 mid = ramp(vec3(.76,.88,.92), vec3(.95,.87,.70), vec3(.86,.48,.45), vec3(.07,.11,.24));
+  vec3 low = ramp(vec3(.94,.96,.94), vec3(1.,.83,.52), vec3(1.,.66,.33), vec3(.17,.22,.39));
+  vec3 c = mix(low, mid, smoothstep(0., .38, h));
+  c = mix(c, zen, smoothstep(.25, .95, h));
+  float night = smoothstep(2.3, 2.95, uT);
+  vec2 s = sunPos(asp); float d = length(p - s);
+  vec3 sc = ramp(vec3(1.,.97,.85), vec3(1.,.88,.58), vec3(1.,.55,.25), vec3(0.));
+  float up = 1. - night;
+  c += sc * (.42 * exp(-d * 4.5) + .35 * exp(-d * 13.)) * up;
+  // хмари, підсвічені знизу сонцем
+  float cl = fbm(vec2(p.x * 2.1 + uTime * .012, p.y * 6.5) + 3.);
+  cl = smoothstep(.5, .82, cl) * smoothstep(.02, .2, h) * (1. - smoothstep(.6, 1., h));
+  vec3 cc = ramp(vec3(1.), vec3(1.,.93,.80), vec3(1.,.56,.46), vec3(.13,.17,.31));
+  c = mix(c, cc + sc * .3 * exp(-d * 3.) * up, cl * mix(.75, .5, night));
+  c = mix(c, ramp(vec3(1.,1.,.96), vec3(1.,.99,.86), vec3(1.,.95,.70), vec3(1.,.8,.5)), smoothstep(.056, .05, d) * up);
+  // зорі, місяць, падаюча зірка
+  if (night > 0.) {
+    vec2 g = p * 62.; vec2 id = floor(g); float r = hash(id);
+    vec2 o = vec2(hash(id + 3.1), hash(id + 7.7)) * .7 + .15;
+    float st = smoothstep(.11, 0., length(fract(g) - o)) * step(.93, r);
+    c += st * night * (.55 + .45 * sin(uTime * (1. + r * 3.) + r * 60.)) * smoothstep(.04, .3, h) * (1. - cl);
+    vec2 m = moonPos(asp); float md = length(p - m);
+    c += vec3(.95,.88,.68) * (.26 * exp(-md * 7.)) * night;
+    float tex = .9 + .1 * noise(p * 40.);
+    c = mix(c, vec3(1.,.96,.84) * tex, smoothstep(.043, .039, md) * night);
+    float q = fract(uTime / 7.), len = .16;
+    vec2 a = vec2(asp * (.15 + .5 * hash(vec2(floor(uTime / 7.), 2.))), .97), dir = normalize(vec2(1., -.42));
+    vec2 v = p - (a + dir * q * 4.); float al = dot(v, -dir), pe = length(v + dir * al);
+    c += vec3(1.,.97,.88) * step(0., al) * smoothstep(len, 0., al) * smoothstep(.0035, 0., pe) * night * step(q, .3);
+  }
+  // промені вечірки з павільйону
+  if (uParty > 0.) {
+    for (int i = 0; i < 5; i++) {
+      float f = float(i); vec2 b = p - vec2(-.05, HOR - .06);
+      float an = atan(b.x, b.y), t = sin(uTime * (.55 + f * .13) + f * 1.9) * .5 + .72;
+      vec3 bc = .5 + .5 * cos(6.283 * (f * .21 + vec3(.0, .33, .67)) + uTime * .4);
+      c += bc * smoothstep(.045, 0., abs(an - t)) * exp(-length(b) * 1.5) * .4 * uParty * step(HOR, p.y);
+    }
+  }
+  return c;
+}
+
+void main(){
+  vec2 uv = gl_FragCoord.xy / uRes; float asp = uRes.x / uRes.y; vec2 p = vec2(uv.x * asp, uv.y);
+  float night = smoothstep(2.3, 2.95, uT);
+  vec3 c;
+  if (p.y > HOR) c = sky(p, asp);
+  else {
+    float d = HOR - p.y, z = .06 / (d + .006);
+    vec2 w = vec2((p.x - asp * .5) * z * 9., z * 17.);
+    float n1 = fbm(w + vec2(uTime * .12, uTime * .55)), n2 = fbm(w * 2.3 - vec2(uTime * .2, -uTime * .75));
+    float n = n1 * .65 + n2 * .35 - .49;
+    float amp = smoothstep(0., .22, d);
+    vec2 r = vec2(p.x + n * (.05 + .3 * amp), HOR + d * (.75 + n * 1.6) + .01);
+    vec3 refl = sky(r, asp);
+    vec3 deep = ramp(vec3(.24,.47,.53), vec3(.38,.49,.47), vec3(.24,.21,.36), vec3(.015,.03,.085));
+    c = mix(deep, refl, clamp(.78 - amp * .42 + n * .9, .12, .95));
+    // доріжка світла
+    vec2 s = mix(sunPos(asp), moonPos(asp), step(.5, night));
+    float gl = exp(-pow(abs(p.x - s.x) / (.035 + d * .42), 2.));
+    float sp = smoothstep(.03, .2, n) * 1.2 + smoothstep(.17, .28, n2 - .45) * .9;
+    vec3 gc = mix(ramp(vec3(1.,.98,.9), vec3(1.,.9,.62), vec3(1.,.62,.3), vec3(1.)), vec3(1.,.95,.78), night);
+    float vis = mix(smoothstep(HOR - .09, HOR + .02, s.y), .75, step(.5, night)) * (1. - smoothstep(0., .5, night) * step(night, .5));
+    c += gc * gl * (sp * .85 + .07) * vis;
+    // берег: піна, що набігає, і мокрий пісок
+    float shore = .115 + .012 * sin(uTime * .55) + .02 * (fbm(vec2(p.x * 4., uTime * .13)) - .5) + .012 * sin(p.x * 5. + 1.);
+    float below = shore - p.y;
+    vec3 sand = ramp(vec3(.90,.82,.69), vec3(.90,.75,.55), vec3(.60,.41,.38), vec3(.10,.11,.19));
+    sand *= .93 + .14 * noise(p * 210.);
+    vec3 wet = mix(sand * .72, sky(vec2(p.x, HOR + .3 + d * .3), asp), .34);
+    vec3 beach = mix(wet, sand, smoothstep(.015, .06, below));
+    vec3 foam = ramp(vec3(1.), vec3(1.,.96,.88), vec3(1.,.80,.72), vec3(.50,.56,.72));
+    c = mix(c, beach, smoothstep(-.002, .003, below));
+    float lace = fbm(vec2(p.x * 26., p.y * 60. - uTime * .5));
+    c = mix(c, foam, smoothstep(.013, 0., abs(below + .006)) * smoothstep(.3, .55, lace + .12) * .95);
+    float sh2 = shore + .055 + .012 * sin(p.x * 7. - uTime * .3);
+    c = mix(c, foam, smoothstep(.008, 0., abs(p.y - sh2)) * smoothstep(.42, .66, lace) * .7);
+  }
+  c += (hash(gl_FragCoord.xy + fract(uTime)) - .5) / 90.; // зерно: без смуг на градієнтах
+  gl_FragColor = vec4(c, 1.);
+}`;
+
+// Повертає { draw(time, T, party), resize(), dispose() } або null, якщо WebGL недоступний
+export function createFilm(canvas) {
+  const gl = canvas.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" });
+  if (!gl) return null;
+  const compile = (type, src) => {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : (console.warn(gl.getShaderInfoLog(s)), null);
+  };
+  const vs = compile(gl.VERTEX_SHADER, VERT);
+  const fs = compile(gl.FRAGMENT_SHADER, FRAG);
+  if (!vs || !fs) return null;
+  const prog = gl.createProgram();
+  gl.attachShader(prog, vs);
+  gl.attachShader(prog, fs);
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, "p");
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const u = Object.fromEntries(["uRes", "uTime", "uT", "uParty"].map((n) => [n, gl.getUniformLocation(prog, n)]));
+  return {
+    resize(quality) {
+      canvas.width = Math.max(1, Math.round(canvas.clientWidth * quality));
+      canvas.height = Math.max(1, Math.round(canvas.clientHeight * quality));
+      gl.viewport(0, 0, canvas.width, canvas.height);
+    },
+    draw(time, T, party) {
+      gl.uniform2f(u.uRes, canvas.width, canvas.height);
+      gl.uniform1f(u.uTime, time);
+      gl.uniform1f(u.uT, T);
+      gl.uniform1f(u.uParty, party);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    },
+    dispose() {
+      gl.deleteProgram(prog); // контекст лишаємо: той самий canvas потрібен після зміни мови
+    },
+  };
+}
