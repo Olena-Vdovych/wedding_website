@@ -111,7 +111,7 @@ To create many links at once, put the names in column A of a Google Sheet and us
 
 ## Evening-guests version
 
-Add `type=party` (e.g. `?type=party`). The programme shows only the evening items, the "Add to calendar" event starts at 19:30 and the FAQ gives the evening schedule.
+Add `type=party` (e.g. `?type=party`). The programme is titled "Evening Programme" and shows only the evening items, the "Add to calendar" event starts at 19:30 and the FAQ gives the evening schedule.
 
 ---
 

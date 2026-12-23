@@ -42,6 +42,7 @@ const translations = {
     storyText:
       "Часом доля обирає найнесподіваніші маршрути, щоб зʼєднати серця українки та нідерландця. Ми знайшли один в одному свій дім. І для нас немає більшої радості, ніж зібрати найрідніших людей на солоному узбережжі Північного моря, щоб разом розпочати нову главу нашого життя.",
     programTitle: "Програма дня",
+    programTitleParty: "Програма вечора",
     locationTitle: "Де все відбуватиметься",
     venueName: "Пляжний павільйон «Surf en Beach»",
     venueAddress: "Boulevard Zeezijde 9, Katwijk aan Zee, Нідерланди",
@@ -67,6 +68,7 @@ const translations = {
     storyText:
       "Soms kiest het lot de meest onverwachte wegen om de harten van een Oekraïense en een Nederlander te verbinden. We hebben ons thuis in elkaar gevonden. Er is voor ons geen groter geluk dan onze dierbaarsten te verzamelen aan de kust van de Noordzee om samen aan dit nieuwe hoofdstuk van ons leven te beginnen.",
     programTitle: "Dagprogramma",
+    programTitleParty: "Avondprogramma",
     locationTitle: "Locatie & Parkeren",
     venueName: "Strandpaviljoen «Surf en Beach»",
     venueAddress: "Boulevard Zeezijde 9, Katwijk aan Zee, Nederland",
@@ -92,6 +94,7 @@ const translations = {
     storyText:
       "Manchmal wählt das Schicksal die unerwartetsten Wege, um die Herzen einer Ukrainerin und eines Niederländers zu verbinden. Wir haben ineinander unser Zuhause gefunden. Es gibt für uns kein größeres Glück, als unsere Liebsten an der Nordseeküste zu versammeln, um gemeinsam dieses neue Kapitel unseres Lebens zu beginnen.",
     programTitle: "Tagesprogramm",
+    programTitleParty: "Abendprogramm",
     locationTitle: "Ort & Parken",
     venueName: "Strandpavillon «Surf en Beach»",
     venueAddress: "Boulevard Zeezijde 9, Katwijk aan Zee, Niederlande",
@@ -117,6 +120,7 @@ const translations = {
     storyText:
       "Sometimes fate chooses the most unexpected paths to bring together the hearts of a Ukrainian woman and a Dutchman. We found our home in each other. And there is no greater joy for us than gathering our dearest people on the salty North Sea coast to begin a new chapter of our lives together.",
     programTitle: "The Day's Programme",
+    programTitleParty: "Evening Programme",
     locationTitle: "Venue & Parking",
     venueName: "Beach pavilion «Surf en Beach»",
     venueAddress: "Boulevard Zeezijde 9, Katwijk aan Zee, the Netherlands",
@@ -348,7 +352,7 @@ export default function WeddingSite({ lang = "ua" }) {
       </ScrollReveal>
 
       {/* PROGRAM: розклад над живим морем; без ScrollReveal — блок сам плавно виринає з кольору сторінки */}
-      <Program lang={lang} title={t.programTitle} isPartyOnly={isPartyOnly} />
+      <Program lang={lang} title={isPartyOnly ? t.programTitleParty : t.programTitle} isPartyOnly={isPartyOnly} />
 
       {/* VENUE & MAP SECTION */}
       <ScrollReveal>
