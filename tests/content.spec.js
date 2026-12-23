@@ -114,3 +114,18 @@ test('Програма від дня до ночі: небо є для денн�
   await expect(page.locator('#program [data-phase]')).toHaveCount(6);
   await expect(page.locator('#program')).toHaveCSS('background-image', /linear-gradient/);
 });
+
+test('Назва програми: «дня» для денних гостей, «вечора» для вечірніх', async ({ page }) => {
+  const titles = {
+    ua: ['Програма дня', 'Програма вечора'],
+    nl: ['Dagprogramma', 'Avondprogramma'],
+    de: ['Tagesprogramm', 'Abendprogramm'],
+    en: ["The Day's Programme", 'Evening Programme'],
+  };
+  for (const [lang, [day, evening]] of Object.entries(titles)) {
+    await openSite(page, `lang=${lang}`);
+    await expect(page.locator('#program h2')).toHaveText(day);
+    await openSite(page, `lang=${lang}&type=party`);
+    await expect(page.locator('#program h2')).toHaveText(evening);
+  }
+});
