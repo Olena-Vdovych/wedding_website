@@ -1,5 +1,6 @@
 import { Heart, Clock, GlassWater, Camera, Utensils, Users, Cake, Music, Sparkles } from "lucide-react";
 import { tr } from "./i18n";
+import { DancingCouple } from "./DancingCouple";
 
 // Програма дня. phase — частина доби: від неї залежать небо за пунктом і колір тексту,
 // щоб він добре читався і на світлому, і на нічному тлі.
@@ -51,7 +52,7 @@ export const getProgramItems = (lang) => [
       time: "20:30",
       phase: "sunset",
       title: tr(lang, { ua: "Перший танець і вечірка", nl: "Openingsdans & feest", de: "Eröffnungstanz & Party", en: "First dance & party" }),
-      icon: Music,
+      icon: DancingCouple,
       forPartyOnly: true
     },
     {

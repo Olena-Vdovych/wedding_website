@@ -27,6 +27,9 @@ test('програма: весь розклад одразу, дотик пок�
   const film = await openProgram(page, 'lang=nl');
   const rows = film.locator('.film-panel li');
   await expect(rows).toHaveCount(10);
+  // У кожного пункту своя іконка
+  const icons = await rows.locator('button > svg:first-child').evaluateAll((els) => els.map((el) => el.innerHTML));
+  expect(new Set(icons).size).toBe(10);
 
   const hardstyle = rows.filter({ hasText: '23:10' });
   await expect(hardstyle.locator('.film-extra p')).toBeHidden();
