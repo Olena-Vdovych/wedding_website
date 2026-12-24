@@ -129,3 +129,12 @@ test('Назва програми: «дня» для денних гостей, 
     await expect(page.locator('#program h2')).toHaveText(evening);
   }
 });
+
+test('Браузер не перекладає сайт сам, мова сторінки збігається з обраною', async ({ page }) => {
+  for (const [lang, htmlLang] of Object.entries({ ua: 'uk', nl: 'nl', de: 'de', en: 'en' })) {
+    await page.goto(`./?lang=${lang}`);
+    await expect(page.locator('html')).toHaveAttribute('lang', htmlLang);
+    await expect(page.locator('html')).toHaveAttribute('translate', 'no');
+    await expect(page.locator('meta[name="google"]')).toHaveAttribute('content', 'notranslate');
+  }
+});
