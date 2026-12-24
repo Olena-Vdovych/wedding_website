@@ -18,9 +18,9 @@ const translations = {
             {
                 id: 'schedule',
                 q: 'О котрій починається і коли закінчується свято?',
-                a: 'Збір гостей о 13:30 на терасі, церемонія на пляжі о 14:00. Далі привітання, фото й аперитив, а о 17:30 святкове барбекю на пляжі. О 19:30 до нас приєднаються вечірні гості, потім торт, перший танець і вечірка. Наприкінці вечора ми всі разом вийдемо на один танець, а о 00:00 свято завершується.',
+                a: 'Збір гостей о 13:30 на терасі, церемонія на пляжі о 14:00. Далі привітання, фото й аперитив, а о 17:30 святкове барбекю в ресторані на пляжі. О 19:30 до нас приєднаються вечірні гості, потім торт, перший танець і вечірка. Наприкінці вечора ми всі разом вийдемо на один танець, а о 00:00 свято завершується. Розклад орієнтовний: час і деякі пункти ще можуть змінитися.',
                 aParty:
-                    'Вечірні гості збираються о 19:30, о 20:00 розрізання торта, о 20:30 перший танець і вечірка. Наприкінці вечора ми всі разом виходимо на один танець, завершення о 00:00.',
+                    'Вечірні гості збираються о 19:30, о 20:00 розрізання торта, о 20:30 перший танець і вечірка. Наприкінці вечора ми всі разом виходимо на один танець, завершення о 00:00. Розклад орієнтовний: час і деякі пункти ще можуть змінитися.',
             },
             { id: 'travel', q: 'Як дістатися та де заночувати?', a: 'Усе потрібне — у розділі «Як дістатися та де зупинитися» вище.' },
             {
@@ -54,9 +54,9 @@ const translations = {
             {
                 id: 'schedule',
                 q: 'Hoe laat begint en eindigt het feest?',
-                a: 'Ontvangst om 13:30 op het terras, ceremonie op het strand om 14:00. Daarna felicitaties, foto’s en borrel, en om 17:30 een feestelijke beach BBQ. Om 19:30 sluiten de avondgasten aan, daarna volgen de taart, de openingsdans en het feest. Aan het eind van de avond dansen we met z’n allen één dans en om 00:00 eindigt het feest.',
+                a: 'Ontvangst om 13:30 op het terras, ceremonie op het strand om 14:00. Daarna felicitaties, foto’s en borrel, en om 17:30 een feestelijke BBQ in het strandrestaurant. Om 19:30 sluiten de avondgasten aan, daarna volgen de taart, de openingsdans en het feest. Aan het eind van de avond dansen we met z’n allen één dans en om 00:00 eindigt het feest. Het programma is indicatief: tijden en sommige onderdelen kunnen nog wijzigen.',
                 aParty:
-                    'Avondgasten worden om 19:30 verwacht, om 20:00 wordt de bruidstaart aangesneden en om 20:30 volgen de openingsdans en het feest. Aan het eind van de avond dansen we met z’n allen één dans, einde om 00:00.',
+                    'Avondgasten worden om 19:30 verwacht, om 20:00 wordt de bruidstaart aangesneden en om 20:30 volgen de openingsdans en het feest. Aan het eind van de avond dansen we met z’n allen één dans, einde om 00:00. Het programma is indicatief: tijden en sommige onderdelen kunnen nog wijzigen.',
             },
             { id: 'travel', q: 'Hoe kom ik er en waar kan ik slapen?', a: 'Alles staat in het onderdeel “Route & overnachten” hierboven.' },
             {
@@ -90,9 +90,9 @@ const translations = {
             {
                 id: 'schedule',
                 q: 'Wann beginnt und endet die Feier?',
-                a: 'Empfang um 13:30 auf der Terrasse, Zeremonie am Strand um 14:00. Danach Glückwünsche, Fotos und ein Umtrunk, um 17:30 folgt ein festliches Beach-BBQ. Um 19:30 stoßen die Abendgäste dazu, danach folgen Torte, Eröffnungstanz und Party. Am Ende des Abends tanzen wir alle zusammen einen Tanz, um 00:00 endet die Feier.',
+                a: 'Empfang um 13:30 auf der Terrasse, Zeremonie am Strand um 14:00. Danach Glückwünsche, Fotos und ein Umtrunk, um 17:30 folgt ein festliches BBQ im Strandrestaurant. Um 19:30 stoßen die Abendgäste dazu, danach folgen Torte, Eröffnungstanz und Party. Am Ende des Abends tanzen wir alle zusammen einen Tanz, um 00:00 endet die Feier. Der Ablauf ist vorläufig: Zeiten und einzelne Programmpunkte können sich noch ändern.',
                 aParty:
-                    'Die Abendgäste werden um 19:30 erwartet, um 20:00 wird die Hochzeitstorte angeschnitten, um 20:30 folgen Eröffnungstanz und Party. Am Ende des Abends tanzen wir alle zusammen einen Tanz, Ende um 00:00.',
+                    'Die Abendgäste werden um 19:30 erwartet, um 20:00 wird die Hochzeitstorte angeschnitten, um 20:30 folgen Eröffnungstanz und Party. Am Ende des Abends tanzen wir alle zusammen einen Tanz, Ende um 00:00. Der Ablauf ist vorläufig: Zeiten und einzelne Programmpunkte können sich noch ändern.',
             },
             { id: 'travel', q: 'Wie komme ich hin und wo kann ich übernachten?', a: 'Alles Wichtige steht oben unter „Anreise & Übernachtung“.' },
             {
@@ -126,9 +126,9 @@ const translations = {
             {
                 id: 'schedule',
                 q: 'When does the celebration start and end?',
-                a: "Guests arrive at 13:30 on the terrace, and the ceremony on the beach starts at 14:00. Then congratulations, photos and drinks, and at 17:30 a festive beach BBQ. At 19:30 our evening guests join us, followed by the cake, the first dance and the party. At the end of the evening we all dance one dance together, and at 00:00 the celebration ends.",
+                a: "Guests arrive at 13:30 on the terrace, and the ceremony on the beach starts at 14:00. Then congratulations, photos and drinks, and at 17:30 a festive BBQ in the beach restaurant. At 19:30 our evening guests join us, followed by the cake, the first dance and the party. At the end of the evening we all dance one dance together, and at 00:00 the celebration ends. The schedule is provisional: times and some items may still change.",
                 aParty:
-                    "Evening guests arrive at 19:30. At 20:00 we cut the wedding cake, and at 20:30 the first dance opens the party. At the end of the evening we all dance one dance together, and the celebration ends at 00:00.",
+                    "Evening guests arrive at 19:30. At 20:00 we cut the wedding cake, and at 20:30 the first dance opens the party. At the end of the evening we all dance one dance together, and the celebration ends at 00:00. The schedule is provisional: times and some items may still change.",
             },
             { id: 'travel', q: 'How do I get there and where can I stay?', a: 'Everything you need is in the “Getting there & where to stay” section above.' },
             {

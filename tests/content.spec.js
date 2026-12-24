@@ -138,3 +138,19 @@ test('Браузер не перекладає сайт сам, мова сто�
     await expect(page.locator('meta[name="google"]')).toHaveAttribute('content', 'notranslate');
   }
 });
+
+test('Розклад: примітка про можливі зміни і вечеря в ресторані на пляжі', async ({ page }) => {
+  const texts = {
+    ua: ['деякі пункти ще можуть змінитися', 'в ресторані на пляжі'],
+    nl: ['sommige onderdelen kunnen nog wijzigen', 'in het strandrestaurant'],
+    de: ['einzelne Programmpunkte können sich noch ändern', 'im Strandrestaurant'],
+    en: ['some items may still change', 'in the beach restaurant'],
+  };
+  for (const [lang, [note, dinner]] of Object.entries(texts)) {
+    await openSite(page, `lang=${lang}`);
+    await expect(page.locator('#program')).toContainText(note);
+    await expect(page.locator('#program')).toContainText(dinner);
+    await expect(page.locator('#faq')).toContainText(note);
+    await expect(page.locator('#faq')).toContainText(dinner);
+  }
+});

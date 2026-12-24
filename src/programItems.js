@@ -30,7 +30,7 @@ export const getProgramItems = (lang) => [
     {
       time: "17:30",
       phase: "day",
-      title: tr(lang, { ua: "Святкове барбекю на пляжі", nl: "Feestelijke strand-BBQ", de: "Festliches Strand-BBQ", en: "Festive beach BBQ" }),
+      title: tr(lang, { ua: "Святкове барбекю в ресторані на пляжі", nl: "Feestelijke BBQ in het strandrestaurant", de: "Festliches BBQ im Strandrestaurant", en: "Festive BBQ in the beach restaurant" }),
       icon: Utensils,
       forPartyOnly: false
     },
