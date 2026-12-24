@@ -170,10 +170,10 @@ export default function ProgramFilm(props) {
           <h2>{title}</h2>
           <p className="film-hint">
             {tr(lang, {
-              ua: "Торкніться часу, щоб побачити цю годину. Розклад орієнтовний.",
-              nl: "Tik op een tijd om dat moment te zien. Tijden zijn indicatief.",
-              de: "Tippt auf eine Uhrzeit, um den Moment zu sehen. Zeiten sind Richtwerte.",
-              en: "Tap a time to see that moment. Times are approximate.",
+              ua: "Торкніться часу, щоб побачити цю годину. Розклад орієнтовний: час і деякі пункти ще можуть змінитися.",
+              nl: "Tik op een tijd om dat moment te zien. Het programma is indicatief: tijden en sommige onderdelen kunnen nog wijzigen.",
+              de: "Tippt auf eine Uhrzeit, um den Moment zu sehen. Der Ablauf ist vorläufig: Zeiten und einzelne Programmpunkte können sich noch ändern.",
+              en: "Tap a time to see that moment. The schedule is provisional: times and some items may still change.",
             })}
           </p>
           <ol className="film-panel">

@@ -147,10 +147,10 @@ export default function Program({ lang = "ua", title, isPartyOnly = false }) {
         </h2>
         <p className="text-center text-xs text-gray-600 font-light -mt-8 mb-12">
           {tr(lang, {
-            ua: "Орієнтовний розклад, час може трохи змінитися.",
-            nl: "Indicatief programma, tijden kunnen iets verschuiven.",
-            de: "Voraussichtlicher Ablauf, die Zeiten können sich leicht verschieben.",
-            en: "Approximate schedule, times may shift a little.",
+            ua: "Розклад орієнтовний: час і деякі пункти ще можуть змінитися.",
+            nl: "Het programma is indicatief: tijden en sommige onderdelen kunnen nog wijzigen.",
+            de: "Der Ablauf ist vorläufig: Zeiten und einzelne Programmpunkte können sich noch ändern.",
+            en: "The schedule is provisional: times and some items may still change.",
           })}
         </p>
 
