@@ -47,7 +47,7 @@ The local address is `http://localhost:5173/`.
     ├── programItems.js   # Day programme: times, titles, notes
     ├── ProgramFilm.jsx   # Programme over the living sea (tap a time to see that hour)
     ├── filmShader.js     # The sea and sky behind it (WebGL)
-    ├── Program.jsx       # Plain programme: reduced motion or no WebGL
+    ├── StillSea.jsx      # Still pictures of that sea: reduced motion or no WebGL (scripts/render-still-sea.mjs)
     ├── Travel.jsx        # "How to get there & where to stay"
     ├── Faq.jsx           # Frequently asked questions (expandable)
     ├── PhotoShare.jsx    # QR code + button for the shared photo album

@@ -106,13 +106,27 @@ test('Імʼя гостя на конверті — як у посиланні; 
   await expect(page.locator('.ev-guest')).toHaveCount(0);
 });
 
-test('Програма від дня до ночі: небо є для денних і вечірніх гостей', async ({ page }) => {
+test('Програма без анімацій: короткий розклад над нерухомим морем', async ({ page }) => {
   await openSite(page, 'lang=nl');
-  await expect(page.locator('#program [data-phase]')).toHaveCount(10);
-  await expect(page.locator('#program')).toHaveCSS('background-image', /linear-gradient/);
+  const film = page.locator('#program.film');
+  await expect(film.locator('canvas')).toHaveCount(0);
+  await expect(film.locator('.film-panel li')).toHaveCount(10);
+  const shown = film.locator('.film-still.is-shown');
+  await expect(shown).toHaveCount(1);
+  await expect.poll(() => shown.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
+  expect(await shown.evaluate((img) => img.currentSrc)).toContain('/day-');
+  await page.waitForTimeout(2000);
+  await expect(film.locator('li').first()).toHaveClass(/is-on/); // день сам не йде
+
+  const hardstyle = film.locator('li').filter({ hasText: '23:10' });
+  await hardstyle.getByRole('button').click();
+  await expect(film).toHaveClass(/film-dark/);
+  expect(await shown.evaluate((img) => img.currentSrc)).toContain('/night-');
+  await expect(hardstyle.locator('.film-extra p')).toBeVisible();
+
   await openSite(page, 'lang=nl&type=party');
-  await expect(page.locator('#program [data-phase]')).toHaveCount(6);
-  await expect(page.locator('#program')).toHaveCSS('background-image', /linear-gradient/);
+  await expect(film.locator('.film-panel li')).toHaveCount(6);
+  expect(await shown.evaluate((img) => img.currentSrc)).toContain('/golden-');
 });
 
 test('Назва програми: «дня» для денних гостей, «вечора» для вечірніх', async ({ page }) => {

@@ -2,7 +2,7 @@
 import { test, expect } from '@playwright/test';
 
 // Програма над живим морем: лише зі звичайними анімаціями та WebGL.
-// Без них сайт показує простий розклад, його перевіряє content.spec.js.
+// Без анімацій море нерухоме, це перевіряє content.spec.js.
 test.use({
   reducedMotion: 'no-preference',
   launchOptions: {
@@ -50,4 +50,16 @@ test('програма: день іде сам, вечірні гості бач
   const rows = film.locator('.film-panel li');
   await expect(rows).toHaveCount(6);
   await expect(rows.nth(1)).toHaveClass(/is-on/, { timeout: 15_000 });
+});
+
+test('програма: без WebGL той самий розклад над нерухомим морем', async ({ page }) => {
+  await page.addInitScript(() => {
+    HTMLCanvasElement.prototype.getContext = () => null;
+  });
+  const film = await openProgram(page, 'lang=nl');
+  await expect(film.locator('canvas')).toHaveCount(0);
+  await expect(film.locator('.film-panel li')).toHaveCount(10);
+  await film.locator('li').filter({ hasText: '20:30' }).getByRole('button').click();
+  await expect(film.locator('.film-still.is-shown')).toHaveCSS('opacity', '1');
+  expect(await film.locator('.film-still.is-shown').evaluate((img) => img.currentSrc)).toContain('/sunset-');
 });

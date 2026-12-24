@@ -3,10 +3,11 @@ import { ChevronDown } from "lucide-react";
 import { tr } from "./i18n";
 import { getProgramItems } from "./programItems";
 import { createFilm } from "./filmShader";
-import Program from "./Program";
+import StillSea from "./StillSea";
 
 // Програма дня на одному екрані: увесь розклад видно одразу, а за ним живе море.
 // Коли блок зʼявляється, день сам проходить від полудня до ночі; дотик до пункту показує його годину.
+// Без анімацій (prefers-reduced-motion) або без WebGL розклад той самий, але море нерухоме (StillSea.jsx).
 // Час доби (T): 0 — день, 1 — золота година, 2 — захід, 3 — ніч.
 const HOUR = { "13:30": 0, "14:00": 0.2, "15:00": 0.45, "17:30": 0.8, "19:30": 1.15, "20:00": 1.45, "20:30": 2.12, "23:10": 3, "23:45": 3.2, "00:00": 3.5 };
 // Час змінили, а тут його ще немає: беремо небо за фазою пункту
@@ -15,6 +16,9 @@ const hourOf = (item) => HOUR[item.time] ?? PHASE[item.phase];
 const PARTY = { "23:10": 1, "23:45": 0.45 };
 const STEP_MS = 1500; // скільки триває один пункт, поки день іде сам
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+// Гірлянди засвічуються, а арка й розклад темнішають разом із небом
+const skyVars = (T) => ({ "--lights": clamp((T - 0.95) / 0.6).toFixed(3), "--dark": clamp((T - 2) / 0.9).toFixed(3) });
+const isDark = (T) => T > 1.7;
 
 // Гірлянда: лампочки на двох провислих дротах (координати 0…100 × 0…30)
 const BULBS = [[0, 4, 52, 9, 13], [48, 9, 100, 3, 12]].flatMap(([x0, y0, x1, y1, n]) =>
@@ -47,14 +51,13 @@ function Arch() {
   );
 }
 
-export default function ProgramFilm(props) {
-  const { lang = "ua", title, isPartyOnly = false } = props;
+export default function ProgramFilm({ lang = "ua", title, isPartyOnly = false }) {
   const sectionRef = useRef(null);
   const canvasRef = useRef(null);
   const target = useRef(0); // пункт, до якого йде небо
   const auto = useRef(true); // день іде сам, доки гість не торкнувся розкладу
   const [active, setActive] = useState(0);
-  const [plain, setPlain] = useState(
+  const [still, setStill] = useState(
     () => typeof window === "undefined" || Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)
   );
   const items = getProgramItems(lang).filter((item) => (isPartyOnly ? item.forPartyOnly : true));
@@ -66,12 +69,12 @@ export default function ProgramFilm(props) {
   };
 
   useEffect(() => {
-    if (plain) return undefined;
+    if (still) return undefined;
     const section = sectionRef.current;
     const canvas = canvasRef.current;
     let film = createFilm(canvas);
     if (!film) {
-      setPlain(true); // старий телефон без WebGL — звичайний розклад
+      setStill(true); // старий телефон без WebGL — море на картинці
       return undefined;
     }
     const moments = getProgramItems("en").filter((item) => (isPartyOnly ? item.forPartyOnly : true));
@@ -113,9 +116,8 @@ export default function ProgramFilm(props) {
       T += (hourOf(moment) - T) * k;
       party += ((PARTY[moment.time] || 0) - party) * k;
       film.draw((now / 1000) % 3600, T, party < 0.01 ? 0 : party);
-      section.style.setProperty("--lights", clamp((T - 0.95) / 0.6).toFixed(3));
-      section.style.setProperty("--dark", clamp((T - 2) / 0.9).toFixed(3));
-      section.classList.toggle("film-dark", T > 1.7);
+      Object.entries(skyVars(T)).forEach(([name, value]) => section.style.setProperty(name, value));
+      section.classList.toggle("film-dark", isDark(T));
     };
 
     const io = new IntersectionObserver(([e]) => {
@@ -145,14 +147,20 @@ export default function ProgramFilm(props) {
       canvas.removeEventListener("webglcontextrestored", onRestored);
       if (film) film.dispose();
     };
-  }, [plain, isPartyOnly]);
+  }, [still, isPartyOnly]);
 
-  if (plain) return <Program {...props} />;
+  const phase = items[active].phase;
+  const stillT = PHASE[phase];
 
   return (
     <div className="relative">
-      <section id="program" ref={sectionRef} className="film">
-        <canvas ref={canvasRef} aria-hidden="true" />
+      <section
+        id="program"
+        ref={sectionRef}
+        className={still && isDark(stillT) ? "film film-dark" : "film"}
+        style={still ? skyVars(stillT) : undefined}
+      >
+        {still ? <StillSea phase={phase} /> : <canvas ref={canvasRef} aria-hidden="true" />}
         <div className="film-sky-edge" aria-hidden="true" />
         <div aria-hidden="true">
           <svg className="film-lights" viewBox="0 0 100 30" preserveAspectRatio="none">

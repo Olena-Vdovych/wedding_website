@@ -929,90 +929,6 @@
     100% { transform: scale(9); opacity: 0; }
 }
 
-/* ===================== ПРОГРАМА: ВІД ДНЯ ДО НОЧІ (Program.jsx) ===================== */
-/* Пауза перед першим нічним пунктом: тут сідає сонце */
-.day-sky .day-dusk-gap {
-    margin-top: 15rem;
-}
-
-/* --set: 0 — денне світле сонце, 1 — помаранчеве на заході */
-.day-sun {
-    --set: 1;
-    position: absolute;
-    right: 9%;
-    width: 84px;
-    height: 84px;
-    margin-top: -42px;
-    border-radius: 50%;
-    background: radial-gradient(circle, #FFF6D8, #FBE3A0);
-    box-shadow: 0 0 60px 26px rgba(253, 232, 170, 0.55);
-    will-change: translate;
-}
-
-.day-sun::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: linear-gradient(#FBD58A, #EE8A5E);
-    box-shadow: 0 0 80px 34px rgba(246, 160, 105, 0.6);
-    opacity: var(--set);
-}
-
-@media (min-width: 768px) {
-    .day-sun {
-        right: 16%;
-        width: 120px;
-        height: 120px;
-        margin-top: -60px;
-    }
-}
-
-.day-star {
-    position: absolute;
-    border-radius: 50%;
-    background: #FFF8E2;
-    opacity: 0.8;
-}
-
-.day-moon {
-    position: absolute;
-    right: 14%;
-    bottom: 10.5rem;
-    width: 58px;
-    height: 58px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 36% 34%, #FFFDF3, #EFE3C2);
-    box-shadow: 0 0 46px 14px rgba(255, 243, 208, 0.28);
-}
-
-.day-sea {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 8rem;
-}
-
-.day-sea svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-}
-
-/* Місячна доріжка на воді */
-.day-glitter {
-    position: absolute;
-    right: calc(14% + 29px - 30px);
-    top: 2.2rem;
-    width: 60px;
-    height: 2.7rem;
-    background: repeating-linear-gradient(to bottom, rgba(255, 244, 212, 0.55) 0 2px, transparent 2px 7px);
-    -webkit-mask-image: radial-gradient(ellipse at 50% 0, #000, transparent 72%);
-    mask-image: radial-gradient(ellipse at 50% 0, #000, transparent 72%);
-}
-
 /* ===================== ІМʼЯ ГОСТЯ НА КОНВЕРТІ (Mail.jsx) ===================== */
 /* Нижня частина конверта під сургучем; імʼя «пишеться» зліва направо */
 .ev-guest {
@@ -1053,7 +969,11 @@
     color: #2C352B;
 }
 
-.film canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.film canvas, .film-still { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Нерухоме море (StillSea.jsx): берег завжди внизу, зайве обрізається з боків і зверху */
+.film-still { object-fit: cover; object-position: 50% 100%; opacity: 0; transition: opacity 0.8s; }
+.film-still.is-shown { opacity: 1; }
 
 /* Сторінка мʼяко переходить у небо */
 .film-sky-edge {
