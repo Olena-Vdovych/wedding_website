@@ -22,6 +22,11 @@ const translations = {
                 aParty:
                     'Вечірні гості збираються о 19:30, о 20:00 розрізання торта, о 20:30 перший танець і вечірка. Наприкінці вечора ми всі разом виходимо на один танець, завершення о 00:00. Розклад орієнтовний: час і деякі пункти ще можуть змінитися.',
             },
+            {
+                id: 'dance',
+                q: "Що таке спільний танець двох родин?",
+                a: "Це українська весільна традиція: наприкінці вечора, приблизно о 23:45, обидві родини разом виходять на танцмайданчик, бо відтепер ми одна сімʼя. Вчити нічого не треба, і вміти танцювати не обовʼязково.\n1. Hey Jude (The Beatles): стаємо у велике коло, беремося за руки або обіймаємося за плечі, погойдуємося й разом співаємо «на-на-на».\n2. «Родина» (пісня братів Яремчуків): залишаємося в колі, беремося за руки й спокійно йдемо по колу під музику.\nХочете просто подивитися? Так теж можна.",
+            },
             { id: 'travel', q: 'Як дістатися та де заночувати?', a: 'Усе потрібне — у розділі «Як дістатися та де зупинитися» вище.' },
             {
                 id: 'kids',
@@ -57,6 +62,11 @@ const translations = {
                 a: 'Ontvangst om 13:30 op het terras, ceremonie op het strand om 14:00. Daarna felicitaties, foto’s en borrel, en om 17:30 een feestelijke BBQ in het strandrestaurant. Om 19:30 sluiten de avondgasten aan, daarna volgen de taart, de openingsdans en het feest. Aan het eind van de avond dansen we met z’n allen één dans en om 00:00 eindigt het feest. Het programma is indicatief: tijden en sommige onderdelen kunnen nog wijzigen.',
                 aParty:
                     'Avondgasten worden om 19:30 verwacht, om 20:00 wordt de bruidstaart aangesneden en om 20:30 volgen de openingsdans en het feest. Aan het eind van de avond dansen we met z’n allen één dans, einde om 00:00. Het programma is indicatief: tijden en sommige onderdelen kunnen nog wijzigen.',
+            },
+            {
+                id: 'dance',
+                q: "Wat is de gezamenlijke dans van de twee families?",
+                a: "Het is een Oekraïense bruiloftstraditie: aan het eind van de avond, rond 23:45, komen beide families samen op de dansvloer, omdat we vanaf nu één familie zijn. Je hoeft niets te oefenen en je hoeft niet te kunnen dansen.\n1. Hey Jude (The Beatles): we maken een grote kring, hand in hand of met de armen om elkaars schouders, wiegen rustig mee en zingen samen “na-na-na”.\n2. Rodyna (“Familie”, een Oekraïens lied van de broers Yaremchuk): we blijven in de kring en lopen hand in hand rustig rond op de muziek. Volg gewoon de Oekraïense gasten.\nLiever kijken? Dat mag natuurlijk ook.",
             },
             { id: 'travel', q: 'Hoe kom ik er en waar kan ik slapen?', a: 'Alles staat in het onderdeel “Route & overnachten” hierboven.' },
             {
@@ -94,6 +104,11 @@ const translations = {
                 aParty:
                     'Die Abendgäste werden um 19:30 erwartet, um 20:00 wird die Hochzeitstorte angeschnitten, um 20:30 folgen Eröffnungstanz und Party. Am Ende des Abends tanzen wir alle zusammen einen Tanz, Ende um 00:00. Der Ablauf ist vorläufig: Zeiten und einzelne Programmpunkte können sich noch ändern.',
             },
+            {
+                id: 'dance',
+                q: "Was ist der gemeinsame Tanz der beiden Familien?",
+                a: "Das ist eine ukrainische Hochzeitstradition: Am Ende des Abends, gegen 23:45, kommen beide Familien zusammen auf die Tanzfläche, weil wir von nun an eine Familie sind. Ihr müsst nichts üben und auch nicht tanzen können.\n1. Hey Jude (The Beatles): Wir bilden einen großen Kreis, Hand in Hand oder Arm in Arm, wiegen uns zur Musik und singen zusammen „na-na-na“.\n2. Rodyna („Familie“, ein ukrainisches Lied der Brüder Yaremchuk): Wir bleiben im Kreis und gehen Hand in Hand ruhig zur Musik herum. Folgt einfach den ukrainischen Gästen.\nIhr möchtet lieber zuschauen? Auch das ist völlig in Ordnung.",
+            },
             { id: 'travel', q: 'Wie komme ich hin und wo kann ich übernachten?', a: 'Alles Wichtige steht oben unter „Anreise & Übernachtung“.' },
             {
                 id: 'kids',
@@ -129,6 +144,11 @@ const translations = {
                 a: "Guests arrive at 13:30 on the terrace, and the ceremony on the beach starts at 14:00. Then congratulations, photos and drinks, and at 17:30 a festive BBQ in the beach restaurant. At 19:30 our evening guests join us, followed by the cake, the first dance and the party. At the end of the evening we all dance one dance together, and at 00:00 the celebration ends. The schedule is provisional: times and some items may still change.",
                 aParty:
                     "Evening guests arrive at 19:30. At 20:00 we cut the wedding cake, and at 20:30 the first dance opens the party. At the end of the evening we all dance one dance together, and the celebration ends at 00:00. The schedule is provisional: times and some items may still change.",
+            },
+            {
+                id: 'dance',
+                q: "What is the dance for both families?",
+                a: "It's a Ukrainian wedding tradition: at the end of the evening, around 23:45, both families come together on the dance floor, because from now on we are one family. There is nothing to practise, and you don't need to know how to dance.\n1. Hey Jude (The Beatles): we form a big circle, holding hands or with our arms around each other's shoulders, sway along and sing “na-na-na” together.\n2. Rodyna (“Family”, a Ukrainian song by the Yaremchuk brothers): we stay in the circle and walk round slowly to the music, hand in hand. Just follow the Ukrainian guests.\nWould you rather watch? That's fine too.",
             },
             { id: 'travel', q: 'How do I get there and where can I stay?', a: 'Everything you need is in the “Getting there & where to stay” section above.' },
             {
@@ -180,6 +200,8 @@ export default function Faq({ lang = 'ua', isPartyOnly = false }) {
                             ? item.aParty
                             : item.a;
                     const answer = base.replace('{deadline}', deadline).replace('{photosFrom}', formatPhotoShareFrom(lang));
+                    // «\n» у відповіді починає новий абзац
+                    const [firstLine, ...moreLines] = answer.split('\n');
                     return (
                         <details
                             key={item.id}
@@ -194,7 +216,12 @@ export default function Faq({ lang = 'ua', isPartyOnly = false }) {
                                 />
                             </summary>
                             <div className="px-5 pb-4 text-sm text-gray-600 font-light leading-relaxed">
-                                {answer}
+                                {firstLine}
+                                {moreLines.map((line) => (
+                                    <p key={line} className="mt-2.5">
+                                        {line}
+                                    </p>
+                                ))}
                                 {item.contact && !forKids && (
                                     <>
                                         {' '}
