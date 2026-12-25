@@ -25,7 +25,7 @@ const translations = {
             {
                 id: 'dance',
                 q: "Що таке спільний танець двох родин?",
-                a: "Це українська весільна традиція: наприкінці вечора, приблизно о 23:45, обидві родини разом виходять на танцмайданчик, бо відтепер ми одна сімʼя. Вчити нічого не треба, і вміти танцювати не обовʼязково.\n1. Hey Jude (The Beatles): стаємо у велике коло, беремося за руки або обіймаємося за плечі, погойдуємося й разом співаємо «на-на-на».\n2. «Родина» (українська пісня): залишаємося в колі, беремося за руки й спокійно йдемо по колу під музику.\nХочете просто подивитися? Так теж можна.",
+                a: "Це українська весільна традиція: наприкінці вечора, приблизно о 23:45, обидві родини разом виходять на танцмайданчик, бо відтепер ми одна сімʼя. Вчити нічого не треба, і вміти танцювати не обовʼязково.\n1. Hey Jude (The Beatles): стаємо у велике коло, беремося за руки або обіймаємося за плечі, погойдуємося й разом співаємо «на-на-на».\n2. «Родина» (пісня братів Яремчуків): залишаємося в колі, беремося за руки й спокійно йдемо по колу під музику.\nХочете просто подивитися? Так теж можна.",
             },
             { id: 'travel', q: 'Як дістатися та де заночувати?', a: 'Усе потрібне — у розділі «Як дістатися та де зупинитися» вище.' },
             {
@@ -66,7 +66,7 @@ const translations = {
             {
                 id: 'dance',
                 q: "Wat is de gezamenlijke dans van de twee families?",
-                a: "Het is een Oekraïense bruiloftstraditie: aan het eind van de avond, rond 23:45, komen beide families samen op de dansvloer, omdat we vanaf nu één familie zijn. Je hoeft niets te oefenen en je hoeft niet te kunnen dansen.\n1. Hey Jude (The Beatles): we maken een grote kring, hand in hand of met de armen om elkaars schouders, wiegen rustig mee en zingen samen “na-na-na”.\n2. Rodyna (een Oekraïens lied, de titel betekent “familie”): we blijven in de kring en lopen hand in hand rustig rond op de muziek. Volg gewoon de Oekraïense gasten.\nLiever kijken? Dat mag natuurlijk ook.",
+                a: "Het is een Oekraïense bruiloftstraditie: aan het eind van de avond, rond 23:45, komen beide families samen op de dansvloer, omdat we vanaf nu één familie zijn. Je hoeft niets te oefenen en je hoeft niet te kunnen dansen.\n1. Hey Jude (The Beatles): we maken een grote kring, hand in hand of met de armen om elkaars schouders, wiegen rustig mee en zingen samen “na-na-na”.\n2. Rodyna (“Familie”, een Oekraïens lied van de broers Yaremchuk): we blijven in de kring en lopen hand in hand rustig rond op de muziek. Volg gewoon de Oekraïense gasten.\nLiever kijken? Dat mag natuurlijk ook.",
             },
             { id: 'travel', q: 'Hoe kom ik er en waar kan ik slapen?', a: 'Alles staat in het onderdeel “Route & overnachten” hierboven.' },
             {
@@ -107,7 +107,7 @@ const translations = {
             {
                 id: 'dance',
                 q: "Was ist der gemeinsame Tanz der beiden Familien?",
-                a: "Das ist eine ukrainische Hochzeitstradition: Am Ende des Abends, gegen 23:45, kommen beide Familien zusammen auf die Tanzfläche, weil wir von nun an eine Familie sind. Ihr müsst nichts üben und auch nicht tanzen können.\n1. Hey Jude (The Beatles): Wir bilden einen großen Kreis, Hand in Hand oder Arm in Arm, wiegen uns zur Musik und singen zusammen „na-na-na“.\n2. Rodyna (ein ukrainisches Lied, der Titel bedeutet „Familie“): Wir bleiben im Kreis und gehen Hand in Hand ruhig zur Musik herum. Folgt einfach den ukrainischen Gästen.\nIhr möchtet lieber zuschauen? Auch das ist völlig in Ordnung.",
+                a: "Das ist eine ukrainische Hochzeitstradition: Am Ende des Abends, gegen 23:45, kommen beide Familien zusammen auf die Tanzfläche, weil wir von nun an eine Familie sind. Ihr müsst nichts üben und auch nicht tanzen können.\n1. Hey Jude (The Beatles): Wir bilden einen großen Kreis, Hand in Hand oder Arm in Arm, wiegen uns zur Musik und singen zusammen „na-na-na“.\n2. Rodyna („Familie“, ein ukrainisches Lied der Brüder Yaremchuk): Wir bleiben im Kreis und gehen Hand in Hand ruhig zur Musik herum. Folgt einfach den ukrainischen Gästen.\nIhr möchtet lieber zuschauen? Auch das ist völlig in Ordnung.",
             },
             { id: 'travel', q: 'Wie komme ich hin und wo kann ich übernachten?', a: 'Alles Wichtige steht oben unter „Anreise & Übernachtung“.' },
             {
@@ -148,7 +148,7 @@ const translations = {
             {
                 id: 'dance',
                 q: "What is the dance for both families?",
-                a: "It's a Ukrainian wedding tradition: at the end of the evening, around 23:45, both families come together on the dance floor, because from now on we are one family. There is nothing to practise, and you don't need to know how to dance.\n1. Hey Jude (The Beatles): we form a big circle, holding hands or with our arms around each other's shoulders, sway along and sing “na-na-na” together.\n2. Rodyna (a Ukrainian song, the title means “family”): we stay in the circle and walk round slowly to the music, hand in hand. Just follow the Ukrainian guests.\nWould you rather watch? That's fine too.",
+                a: "It's a Ukrainian wedding tradition: at the end of the evening, around 23:45, both families come together on the dance floor, because from now on we are one family. There is nothing to practise, and you don't need to know how to dance.\n1. Hey Jude (The Beatles): we form a big circle, holding hands or with our arms around each other's shoulders, sway along and sing “na-na-na” together.\n2. Rodyna (“Family”, a Ukrainian song by the Yaremchuk brothers): we stay in the circle and walk round slowly to the music, hand in hand. Just follow the Ukrainian guests.\nWould you rather watch? That's fine too.",
             },
             { id: 'travel', q: 'How do I get there and where can I stay?', a: 'Everything you need is in the “Getting there & where to stay” section above.' },
             {
