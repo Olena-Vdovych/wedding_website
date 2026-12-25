@@ -154,3 +154,19 @@ test('Розклад: примітка про можливі зміни і ве�
     await expect(page.locator('#faq')).toContainText(dinner);
   }
 });
+
+test('FAQ про спільний танець: обидві пісні чотирма мовами, також для вечірніх гостей', async ({ page }) => {
+  const texts = {
+    ua: ['Що таке спільний танець', 'Родина'],
+    nl: ['Wat is de gezamenlijke dans', 'Rodyna'],
+    de: ['Was ist der gemeinsame Tanz', 'Rodyna'],
+    en: ['What is the dance for both families', 'Rodyna'],
+  };
+  for (const [lang, [question, song]] of Object.entries(texts)) {
+    await openSite(page, `lang=${lang}&type=party`);
+    const item = await faqAnswer(page, question);
+    await expect(item).toContainText('Hey Jude');
+    await expect(item).toContainText(song);
+    await expect(item).toContainText('23:45');
+  }
+});
