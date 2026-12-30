@@ -4,7 +4,7 @@ import { DancingCouple } from "./DancingCouple";
 
 // Програма дня. phase — частина доби: від неї залежать небо за пунктом і колір тексту,
 // щоб він добре читався і на світлому, і на нічному тлі.
-// (Липень, Katwijk: сонце сідає близько 22:00, тож «ніч» починається після першого танцю.)
+// (Липень, Katwijk: сонце сідає близько 22:00, тож «ніч» починається після спільного танцю.)
 export const getProgramItems = (lang) => [
     {
       time: "13:30",
@@ -56,7 +56,21 @@ export const getProgramItems = (lang) => [
       forPartyOnly: true
     },
     {
-      time: "23:10",
+      time: "21:30",
+      phase: "sunset",
+      approx: true,
+      title: tr(lang, { ua: "Спільний танець двох родин", nl: "Gezamenlijke dans van de twee families", de: "Gemeinsamer Tanz der beiden Familien", en: "A dance for both families" }),
+      note: tr(lang, {
+        ua: "За українською весільною традицією ми всі разом виходимо на один танець як символ обʼєднання двох родин і різних країн.",
+        nl: "Naar Oekraïense bruiloftstraditie dansen we met z'n allen één dans, als symbool van de verbinding tussen twee families en verschillende landen.",
+        de: "Nach ukrainischer Hochzeitstradition tanzen wir alle zusammen einen Tanz, als Symbol für die Verbindung zweier Familien und verschiedener Länder.",
+        en: "Following a Ukrainian wedding tradition, we all dance one dance together, as a symbol of two families and different countries coming together.",
+      }),
+      icon: Sparkles,
+      forPartyOnly: true
+    },
+    {
+      time: "23:35",
       phase: "night",
       approx: true,
       title: tr(lang, { ua: "20 хвилин hardstyle для Денніса", nl: "20 minuten hardstyle voor Dennis", de: "20 Minuten Hardstyle für Dennis", en: "20 minutes of hardstyle for Dennis" }),
@@ -67,20 +81,6 @@ export const getProgramItems = (lang) => [
         en: "Especially for Dennis: at the end of the party, 20 minutes of hardstyle. Join in on the dance floor or take a little break with a drink, it's up to you.",
       }),
       icon: Music,
-      forPartyOnly: true
-    },
-    {
-      time: "23:45",
-      phase: "night",
-      approx: true,
-      title: tr(lang, { ua: "Спільний танець двох родин", nl: "Gezamenlijke dans van de twee families", de: "Gemeinsamer Tanz der beiden Familien", en: "A dance for both families" }),
-      note: tr(lang, {
-        ua: "За українською весільною традицією ми всі разом виходимо на один танець як символ обʼєднання двох родин і різних країн.",
-        nl: "Naar Oekraïense bruiloftstraditie dansen we met z'n allen één dans, als symbool van de verbinding tussen twee families en verschillende landen.",
-        de: "Nach ukrainischer Hochzeitstradition tanzen wir alle zusammen einen Tanz, als Symbol für die Verbindung zweier Familien und verschiedener Länder.",
-        en: "Following a Ukrainian wedding tradition, we all dance one dance together, as a symbol of two families and different countries coming together.",
-      }),
-      icon: Sparkles,
       forPartyOnly: true
     },
     {

@@ -31,7 +31,10 @@ test('програма: весь розклад одразу, дотик пок�
   const icons = await rows.locator('button > svg:first-child').evaluateAll((els) => els.map((el) => el.innerHTML));
   expect(new Set(icons).size).toBe(10);
 
-  const hardstyle = rows.filter({ hasText: '23:10' });
+  // Спільний танець до заходу сонця, hardstyle — фінал вечірки
+  await expect(rows.locator('time')).toHaveText(['13:30', '14:00', '15:00', '17:30', '19:30', '20:00', '20:30', '~21:30', '~23:35', '00:00']);
+
+  const hardstyle = rows.filter({ hasText: '23:35' });
   await expect(hardstyle.locator('.film-extra p')).toBeHidden();
   await hardstyle.getByRole('button').click();
   await expect(hardstyle.getByRole('button')).toHaveAttribute('aria-pressed', 'true');
