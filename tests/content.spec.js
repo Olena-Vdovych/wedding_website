@@ -167,6 +167,6 @@ test('FAQ про спільний танець: обидві пісні чоти
     const item = await faqAnswer(page, question);
     await expect(item).toContainText('Hey Jude');
     await expect(item).toContainText(song);
-    await expect(item).toContainText('23:45');
+    await expect(item).toContainText('21:30');
   }
 });

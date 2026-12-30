@@ -78,7 +78,7 @@ export default function Program({ lang = "ua", title, isPartyOnly = false }) {
     return () => ro.disconnect();
   }, [lang, isPartyOnly]);
 
-  // Сонце супроводжує гостя під час прокрутки, поволі опускається і сідає між першим танцем і ніччю.
+  // Сонце супроводжує гостя під час прокрутки, поволі опускається і сідає між спільним танцем і ніччю.
   // Без анімацій (prefers-reduced-motion) воно просто стоїть на своєму місці заходу.
   const sunsetY = sky ? sky.sunsetY : 0;
   const nightTop = sky ? sky.nightTop : 0;
